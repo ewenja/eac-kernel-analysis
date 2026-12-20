@@ -1,4 +1,4 @@
-# 加密實作與混淆手法 — 技術分析
+# 加密實作與混淆手法：技術分析
 
 > 本文是 [EAC Kernel Driver 靜態分析](README.md) 系列的一部分。
 
@@ -24,9 +24,9 @@ EAC 在讓這個 driver 難以分析這件事上下了很大的功夫。沒有 i
 
 EAC 在 kernel driver 中直接實作了一套完整的 **P-256 (secp256r1 / NIST P-256)** 橢圓曲線加密。這是 TLS 1.3、ECDSA 和現代程式碼簽名使用的同一條曲線。實作分三層：
 
-### 第一層：Field 運算 — 9-Limb 30-Bit Radix 多項式乘法
+### 第一層：Field 運算：9-Limb 30-Bit Radix 多項式乘法
 
-**`sub_FFFFF807C1E21280`** — 在 P-256 質數域上使用 **9-limb、30-bit radix** 表示法的 256-bit 多項式乘法：
+**`sub_FFFFF807C1E21280`**：在 P-256 質數域上使用 **9-limb、30-bit radix** 表示法的 256-bit 多項式乘法：
 
 ```c
 // P-256 field element = 9 × 30-bit limbs 存在 uint32[] 中
@@ -49,9 +49,9 @@ for (i = 0; i < 17; i++) {
 output[17] = carry;
 ```
 
-### 第二層：純量乘法 — Constant-Time Double-and-Add
+### 第二層：純量乘法：Constant-Time Double-and-Add
 
-**`sub_FFFFF807C1E226E0`** — **Mont-ladder / constant-time double-and-add** 點純量乘法。對純量中的每對 bits 進行迭代，使用**無分支 XOR 遮罩**在兩個候選點之間做條件選擇：
+**`sub_FFFFF807C1E226E0`**：**Mont-ladder / constant-time double-and-add** 點純量乘法。對純量中的每對 bits 進行迭代，使用**無分支 XOR 遮罩**在兩個候選點之間做條件選擇：
 
 ```c
 // Constant-time 條件交換 — 沒有時序洩漏：
@@ -64,9 +64,9 @@ output[17] = carry;
 
 每輪處理 **2 bits**（Möller 的 2-bit NAF window），執行 `floor(256/2) = 128` 次迭代。
 
-### 第三層：模化簡 — Montgomery/Barrett 化簡
+### 第三層：模化簡：Montgomery/Barrett 化簡
 
-**`sub_FFFFF807C1E1AF00`** — field 乘法後的大整數模化簡：
+**`sub_FFFFF807C1E1AF00`**：field 乘法後的大整數模化簡：
 
 ```c
 // 62-bit 模常數設置：
@@ -80,15 +80,15 @@ v52 = 4LL * *((uint64_t*)&v57 + 1);      // 提取高字（進位）
 ```
 
 用途：
-1. **簽名驗證** — 驗證 EAC 自身的程式碼沒有被篡改
-2. **遙測簽名** — 對遙測封包做加密簽名，讓 EAC 伺服器能驗證真實性
-3. **Challenge-response** — 回應來自 EAC 伺服器的加密挑戰
+1. **簽名驗證**：驗證 EAC 自身的程式碼沒有被篡改
+2. **遙測簽名**：對遙測封包做加密簽名，讓 EAC 伺服器能驗證真實性
+3. **Challenge-response**：回應來自 EAC 伺服器的加密挑戰
 
 ### EAC 簽名的內容
 
 每個遙測封包都用嵌入在 driver 中的 P-256 私鑰做 **ECDSA 簽名**。伺服器用對應的公鑰驗證。這意味著：
-- 無法偽造遙測封包 — 私鑰不在你手上
-- 無法重放舊封包 — 時間戳是簽名資料的一部分
+- 無法偽造遙測封包：私鑰不在你手上
+- 無法重放舊封包：時間戳是簽名資料的一部分
 - 對封包內容的任何修改都會讓簽名失效
 
 ---
@@ -119,20 +119,20 @@ EAC 在 kernel driver 中直接編譯了一套**完整的 Zstandard (Zstd) 壓�
 - 每次迭代處理兩個獨立的 bitstream
 
 ### AVX2 4-Stream Huffman（`sub_FFFFF807C1E13100`，大小 0x577）
-- 最高效能層 — 最多處理 **6 個平行串流**
+- 最高效能層：最多處理 **6 個平行串流**
 - 使用 `vpinsrb`、`vmovdqu`、`vpaddq`
 - 主迴圈每次迭代處理 **15 bytes**
 - 同時解碼正向和反向串流（雙向）
 
 ### 頻率表建構器（`sub_FFFFF807C1E11C00`，大小 0x2D1）
 - 建立用於 Huffman tree 建構的 byte 頻率直方圖
-- 也用作**熵估計器** — 高熵區域表示加密/壓縮的內容被修補進了合法 process
+- 也用作**熵估計器**：高熵區域表示加密/壓縮的內容被修補進了合法 process
 
 ### 為什麼要在 Kernel 空間做 Zstd？
 
 在 kernel 空間使用壓縮器意味著 EAC 可以：
 1. 在把大型遙測封包傳遞到 user-mode 之前先壓縮
-2. 壓縮後的資料看起來像隨機 bytes — 從網路封包更難逆向工程
+2. 壓縮後的資料看起來像隨機 bytes：從網路封包更難逆向工程
 3. 不依賴可能被 hook 或替換的 user-space 壓縮函式庫
 
 ---
@@ -194,9 +194,9 @@ IVs: 0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
 
 ## 6. 字串混淆
 
-EAC 在 binary 中**不存放任何明文字串**。globals 段包含命名為 `a41`、`a42`、... `a7e` 的 byte 陣列 — 這些是混淆字串表的索引。
+EAC 在 binary 中**不存放任何明文字串**。globals 段包含命名為 `a41`、`a42`、... `a7e` 的 byte 陣列：這些是混淆字串表的索引。
 
-在執行時，字串透過專用的反混淆函式按需解碼。編碼方式是**帶有位置相關金鑰的滾動 XOR 加密**。因為金鑰取決於位置，無法只用一個值 XOR 整個緩衝區 — 必須逆向反混淆函式。
+在執行時，字串透過專用的反混淆函式按需解碼。編碼方式是**帶有位置相關金鑰的滾動 XOR 加密**。因為金鑰取決於位置，無法只用一個值 XOR 整個緩衝區：必須逆向反混淆函式。
 
 這意味著：
 - 在 binary 中搜尋 `"NtReadVirtualMemory"` 這樣的字串什麼都找不到
@@ -221,13 +221,13 @@ __int128 v5;   // xmm0
 // 3. 手動 SSE2/AVX2 組合語言序列無法乾淨地映射到 C 抽象
 ```
 
-反編譯輸出在語法上看起來有效，但**語義上令人困惑** — 即使是有經驗的逆向工程師也需要時間手動追蹤資料流。
+反編譯輸出在語法上看起來有效，但**語義上令人困惑**：即使是有經驗的逆向工程師也需要時間手動追蹤資料流。
 
 ---
 
 ## 8. Driver 卸載 Canary
 
-`sub_FFFFF807C1E50D40` 是 **driver 清理 / 卸載處理器**，包含一個值得注意的 canary 檢查：
+`sub_FFFFF807C1E50D40` 是 **driver 清理 / 卸載處理器**，內含一個 canary 檢查：
 
 ```c
 // 在釋放主要 EAC 分配之前，驗證 canary：
@@ -251,6 +251,6 @@ magic 值 `0xBC44A31CA74B4AAF` 在建立時被寫入 **EAC 主要 pool 分配的
 
 ## 導航
 
-- 上一篇：[IOCTL 通訊與 Driver 追蹤 — 技術分析](ioctl_and_driver_tracking.md)
-- 下一篇：[遙測封包逐欄位分析 — 技術整理](telemetry.md)
+- 上一篇：[IOCTL 通訊與 Driver 追蹤：技術分析](ioctl_and_driver_tracking.md)
+- 下一篇：[遙測封包逐欄位分析：技術整理](telemetry.md)
 - 回主索引：[README.md](README.md)

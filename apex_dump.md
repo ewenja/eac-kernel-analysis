@@ -1,4 +1,4 @@
-# Apex dump 工具筆記 — `CApexDumpWasm`
+# Apex dump 工具筆記：`CApexDumpWasm`
 
 > 來源專案：[`ccdescipline/CApexDumpWasm`](https://github.com/ccdescipline/CApexDumpWasm)  
 > 本筆記整理時間：2026-05-07  
@@ -25,7 +25,7 @@
 
 ---
 
-## 這個專案最值得注意的點
+## 架構特點
 
 ### 1. 它是瀏覽器工具，不是傳統桌面 dump 工具
 
@@ -504,6 +504,6 @@
 
 ## 導航
 
-- 上一篇：[EAC 保護遊戲中的使用者模式技術 — 技術整理](usermode_techniques.md)
-- 下一篇：[EasyAntiCheat_EOS.sys 啟動路徑觀察 — Runtime 補充筆記](startup_runtime_analysis.md)
+- 上一篇：[EAC 保護遊戲中的使用者模式技術：技術整理](usermode_techniques.md)
+- 下一篇：[EasyAntiCheat_EOS.sys 啟動路徑觀察：Runtime 補充筆記](startup_runtime_analysis.md)
 - 回主索引：[README.md](README.md)

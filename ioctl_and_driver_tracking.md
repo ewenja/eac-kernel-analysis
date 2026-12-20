@@ -1,4 +1,4 @@
-# IOCTL 通訊與 Driver 追蹤 — 技術分析
+# IOCTL 通訊與 Driver 追蹤：技術分析
 
 > 本文是 [EAC Kernel Driver 靜態分析](README.md) 系列的一部分。
 
@@ -7,7 +7,7 @@
 ## 目錄
 1. [Device Object 與 IOCTL 架構](#1-device-object-與-ioctl-架構)
 2. [Ring3 到 Ring0 的資料流](#2-ring3-到-ring0-的資料流)
-3. [加密函式分派 — EAC 如何隱藏 API 呼叫](#3-加密函式分派)
+3. [加密函式分派：EAC 如何隱藏 API 呼叫](#3-加密函式分派)
 4. [Kernel Driver 列舉與黑名單](#4-kernel-driver-列舉與黑名單)
 5. [Dispatch Table Hook 偵測](#5-dispatch-table-hook-偵測)
 6. [Filter Driver 與裝置 Stack 偵測](#6-filter-driver-與裝置-stack-偵測)
@@ -82,7 +82,7 @@ EAC 在**廠商範圍（0x800+）**使用自訂 function code。IOCTL dispatch h
 
 ## 3. 加密函式分派
 
-這是 EAC 最聰明的防禦之一。**每一個 Windows kernel API 呼叫**都透過執行時解密層進行，而不是靜態 import table。這就是為什麼 EAC **沒有 import table** — 它自己解析所有東西。
+這是 EAC 最聰明的防禦之一。**每一個 Windows kernel API 呼叫**都透過執行時解密層進行，而不是靜態 import table。這就是為什麼 EAC **沒有 import table**：它自己解析所有東西。
 
 ### 分派機制
 
@@ -113,20 +113,20 @@ result = ((__int64 (*)(void))((0x936ACF702E4281A9uLL * v3) ^ 0xFA85638DCFA646E7u
 | `0xE462A05B3E35A30F` | `0x7D67C96867B51F90` | `KeQuerySystemTime` / `KeQueryInterruptTime` |
 | `0xE615DAFE9811D559` | `0x00A559FABE750D69` | 通用序列化器 / 封包寫入器 |
 
-4. **呼叫**：解密後的值立即被轉型為函式指標並呼叫 — 明文位址在變數中停留的時間不夠長，難以輕易 dump。
+4. **呼叫**：解密後的值立即被轉型為函式指標並呼叫：明文位址在變數中停留的時間不夠長，難以輕易 dump。
 
 ### 為什麼這很難繞過
 
-- 無法透過讀取 import table 找到「EAC 呼叫了哪些函式」— 根本沒有 import table
+- 無法透過讀取 import table 找到「EAC 呼叫了哪些函式」：根本沒有 import table
 - 無法透過典型的 IAT hooking 來 hook EAC 的內部呼叫
-- 每個 API 呼叫都有唯一的常數對 — 必須逐一解決
+- 每個 API 呼叫都有唯一的常數對：必須逐一解決
 - 這些常數很可能**每次 EAC 重新建置時都會重新生成**
 
 ---
 
 ## 4. Kernel Driver 列舉與黑名單
 
-EAC 不只檢查當前執行的 driver — 它維護一個看起來是**編譯進 binary 的黑名單**，儲存在 binary 資料段中。globals `aBin`（`0xFFFFF807C1FFEE10`）和 `aBin_0`（`0xFFFFF807C1FFEDF0`）包含編碼的二進位資料，作為特徵碼資料庫使用。
+EAC 不只檢查當前執行的 driver：它維護一個看起來是**編譯進 binary 的黑名單**，儲存在 binary 資料段中。globals `aBin`（`0xFFFFF807C1FFEE10`）和 `aBin_0`（`0xFFFFF807C1FFEDF0`）包含編碼的二進位資料，作為特徵碼資料庫使用。
 
 ### 列舉流程
 
@@ -194,13 +194,13 @@ for (int i = 0; i < IRP_MJ_MAXIMUM_FUNCTION; i++) {
 
 - **Storage driver hook**：作弊 hook `disk.sys` 或 `storport.sys` 的 MajorFunction 來攔截 IDENTIFY DEVICE 命令並偽造序號
 - **NDIS hook**：MAC 位址 spoofer hook NDIS miniport dispatch 來回傳假的 MAC
-- **合法的呼叫路由**：有時 filter 合法地擴展 stack — EAC 知道預期的 stack 佈局並標記異常
+- **合法的呼叫路由**：有時 filter 合法地擴展 stack：EAC 知道預期的 stack 佈局並標記異常
 
 ---
 
 ## 6. Filter Driver 與裝置 Stack 偵測
 
-Windows I/O 系統使用**分層裝置 stack** — 多個 driver 可以在彼此上下附加。例如：
+Windows I/O 系統使用**分層裝置 stack**：多個 driver 可以在彼此上下附加。例如：
 
 ```
 [遊戲 Process] → [NTFS] → [Volume Manager] → [Disk Class Driver] → [HDD 韌體]
@@ -246,6 +246,6 @@ IOCTL_NDIS_QUERY_GLOBAL_STATS
 
 ## 導航
 
-- 上一篇：[EAC 偵測機制 — 技術分析](detection_methods.md)
-- 下一篇：[加密實作與混淆手法 — 技術分析](crypto_and_obfuscation.md)
+- 上一篇：[EAC 偵測機制：技術分析](detection_methods.md)
+- 下一篇：[加密實作與混淆手法：技術分析](crypto_and_obfuscation.md)
 - 回主索引：[README.md](README.md)

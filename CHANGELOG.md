@@ -32,7 +32,7 @@
 
 ### 新增
 
-- 新增 [eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md) — **跨產品對照**：把 EAC / EOS 與 EA Javelin（EAAC）放在同一張表比，包含保護哲學（「一直檢查你」vs「讓你看不懂」）、成本結構、研究者入手點、可重現性，以及**兩邊不能互套**的地方（位址、版本、強弱比較），最後列出目前仍未解的問題。同一份內容也存在於並列的 `ea-javelin-anticheat` 資料夾，兩邊都刻意保持可單獨發布。
+- 新增 [eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md)：**跨產品對照**：把 EAC / EOS 與 EA Javelin（EAAC）放在同一張表比，包含保護哲學（「一直檢查你」vs「讓你看不懂」）、成本結構、研究者入手點、可重現性，以及**兩邊不能互套**的地方（位址、版本、強弱比較），最後列出目前仍未解的問題。同一份內容也存在於並列的 `ea-javelin-anticheat` 資料夾，兩邊都刻意保持可單獨發布。
 
 ### 修改
 
@@ -45,9 +45,9 @@
 
 ### 新增
 
-- 新增 [eos_driver_analysis_zh_tw.md](eos_driver_analysis_zh_tw.md) — 公開技術報告 #772181 那份長篇 EOS driver runtime 研究的中文導讀。內容包含來源標註、KEVLAR 模擬環境的實驗方式與三種證據等級、13 個主題的重點整理（初始化 61 秒時間預算、worker 樹、硬體與開機信任狀態、PCI/ACPI/MMIO、GPU 物件到 XXTEA 加密紀錄的鏈路、PiDDB 與 loader 視角、行程映像檢查、ETW 遙測、反虛擬化 CPU 探針、win32k 暫時 callback slot 與 stack walk 證據、裝置介面與 IOCTL 候選、卸載殘留、覆蓋率現況）、與本資料夾各章節的對照表，以及外部質疑與閱讀注意事項。
-- 新增 [SOURCES.md](SOURCES.md) — 上述研究的原文逐字封存（原作者四篇長文：主文、9/17 更新、9/22 兩篇補充章節），並附 72 篇完整索引。**這是外部來源，不是本資料夾的驗證結果。**
-- 新增 [eac_tiers_and_community_signal_zh_tw.md](eac_tiers_and_community_signal_zh_tw.md) — 把公開提問串 #772975（*EAC free version detection vectors*，提問串）做成**來源判讀**：9 條「串裡說法 vs 本資料夾證據」的逐條判定（一致／不符／未證實）、「裝了不等於開了」的實例（test-signing 觀測的真正解釋）、模擬器工具鏈現況（KEVLAR、kernemul），以及讀社群串的三個檢查點。
+- 新增 [eos_driver_analysis_zh_tw.md](eos_driver_analysis_zh_tw.md)：公開技術報告 #772181 那份長篇 EOS driver runtime 研究的中文導讀。內容包含來源標註、KEVLAR 模擬環境的實驗方式與三種證據等級、13 個主題的重點整理（初始化 61 秒時間預算、worker 樹、硬體與開機信任狀態、PCI/ACPI/MMIO、GPU 物件到 XXTEA 加密紀錄的鏈路、PiDDB 與 loader 視角、行程映像檢查、ETW 遙測、反虛擬化 CPU 探針、win32k 暫時 callback slot 與 stack walk 證據、裝置介面與 IOCTL 候選、卸載殘留、覆蓋率現況）、與本資料夾各章節的對照表，以及外部質疑與閱讀注意事項。
+- 新增 [SOURCES.md](SOURCES.md)：上述研究的原文逐字封存（原作者四篇長文：主文、9/17 更新、9/22 兩篇補充章節），並附 72 篇完整索引。**這是外部來源，不是本資料夾的驗證結果。**
+- 新增 [eac_tiers_and_community_signal_zh_tw.md](eac_tiers_and_community_signal_zh_tw.md)：把公開提問串 #772975（*EAC free version detection vectors*，提問串）做成**來源判讀**：9 條「串裡說法 vs 本資料夾證據」的逐條判定（一致／不符／未證實）、「裝了不等於開了」的實例（test-signing 觀測的真正解釋）、模擬器工具鏈現況（KEVLAR、kernemul），以及讀社群串的三個檢查點。
 
 ### 回復
 
@@ -68,7 +68,7 @@
   - `apex_dump.md` 的舊檔名自連結 `apex%20dump.md` 改為 `apex_dump.md`（2026-05-07 改名後漏改）
 - 去識別化：`eos_sys_2026_05_static_revalidation.md`（8 處）與 `eos_sys_beginner_walkthrough_zh_tw.md`（1 處）裡的本機樣本路徑，把 `C:\Users\<本機使用者>\...` 改成 `C:\Users\<user>\...`；六條驗證指令（`Get-FileHash`、`Get-AuthenticodeSignature`、`GetVersionInfo`、`llvm-readobj`、`rabin2`、`radare2`）的工具名、參數與檔名都沒有變動。
 - 修正 `usermode_techniques.md` 目錄的 2 條頁內錨點（目錄文字沒跟著標題更新，點了不會跳）：
-  - 第 4 項「ETW — 遊戲洩漏很多資訊」→ 對齊標題「ETW — 遊戲洩漏的資訊」
+  - 第 4 項「ETW：遊戲洩漏很多資訊」→ 對齊標題「ETW：遊戲洩漏的資訊」
   - 第 12 項「為什麼這些對 EAC 有效」→ 對齊標題「為什麼這些技術對 EAC 有效」
 
 ### 備註

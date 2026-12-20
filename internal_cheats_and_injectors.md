@@ -1,8 +1,8 @@
-# 內部作弊與 DLL 注入器 — 技術分析
+# 內部作弊與 DLL 注入器：技術分析
 
 > 本文是 [EAC Kernel Driver 分析](README.md) 系列的一部分。
 
-內部作弊對反作弊系統來說是最棘手的偵測目標。作弊 DLL 直接跑在遊戲 process 內部 — 共用同一塊位址空間、擁有相同權限、可以存取所有遊戲資料。注入器負責把它送進去而不留下痕跡。本文整理了目前已知的各種注入手法，以及 EAC 針對每種手法的具體偵測邏輯。
+內部作弊對反作弊系統來說是最棘手的偵測目標。作弊 DLL 直接跑在遊戲 process 內部：共用同一塊位址空間、擁有相同權限、可以存取所有遊戲資料。注入器負責把它送進去而不留下痕跡。本文整理了目前已知的各種注入手法，以及 EAC 針對每種手法的具體偵測邏輯。
 
 ---
 
@@ -14,7 +14,7 @@
 5. [Thread Hijacking 偵測](#5-thread-hijacking-偵測)
 6. [Process Hollowing / Doppelgänging 偵測](#6-process-hollowing--doppelgänging-偵測)
 7. [Kernel-Mode DLL 注入偵測](#7-kernel-mode-dll-注入偵測)
-8. [VAD Tree — 內部偵測的核心機制](#8-vad-tree--內部偵測的核心機制)
+8. [VAD Tree：內部偵測的核心機制](#8-vad-tree--內部偵測的核心機制)
 9. [PEB 模組列表完整性](#9-peb-模組列表完整性)
 10. [Code Cave 與 Shellcode 偵測](#10-code-cave-與-shellcode-偵測)
 11. [EAC 注入器偵測的已知缺口](#11-eac-注入器偵測的已知缺口)
@@ -23,7 +23,7 @@
 
 ## 1. 內部作弊的特殊性
 
-內部作弊在**遊戲的位址空間內**執行 — 它們以 DLL 或 shellcode 的形式載入在 `Fortnite.exe`/`PUBG.exe` 等裡面。這給了它們：
+內部作弊在**遊戲的位址空間內**執行：它們以 DLL 或 shellcode 的形式載入在 `Fortnite.exe`/`PUBG.exe` 等裡面。這給了它們：
 - 不需要 `ReadProcessMemory` 就能直接存取所有遊戲記憶體
 - 在組合語言層面 hook 遊戲函式的能力（inline hook、vtable hook）
 - 存取遊戲的 DirectX/Vulkan context 來渲染
@@ -148,7 +148,7 @@ EAC 使用基於 SIMD 的熵估計和模式匹配來識別沒有 header 的 PE i
 
 #### 偵測方式 3：RWX 記憶體區域標記
 
-`PAGE_EXECUTE_READWRITE`（`0x40`）是一個巨大的紅旗。合法的程式碼永遠不會是 RWX — 它要麼是 `RX`（可執行程式碼），要麼是 `RW`（可寫資料），永遠不會兩者都是。遊戲 process 中任何 RWX 區域都會：
+`PAGE_EXECUTE_READWRITE`（`0x40`）是一個巨大的紅旗。合法的程式碼永遠不會是 RWX：它要麼是 `RX`（可執行程式碼），要麼是 `RW`（可寫資料），永遠不會兩者都是。遊戲 process 中任何 RWX 區域都會：
 - 立即被標記
 - 被掃描 PE 特徵碼
 - 即使沒有找到 PE 也會在遙測中回報（RWX 本身就值得回報）
@@ -177,7 +177,7 @@ KeInsertQueueApc(apc, kernelRoutine, rundownRoutine, normalRoutine, normalCtx, m
 // EAC 也查看 OriginalApcContext，如果仍然存在的話可以揭露 DLL 路徑
 ```
 
-弱點：等 EAC 檢查時，APC 可能已經執行完畢，佇列是空的。這讓 APC 注入在事後更難抓到 — 主要是透過後續的模組列表變化來抓。
+弱點：等 EAC 檢查時，APC 可能已經執行完畢，佇列是空的。這讓 APC 注入在事後更難抓到：主要是透過後續的模組列表變化來抓。
 
 ---
 
@@ -196,9 +196,9 @@ ResumeThread(hThread);
 
 ### EAC 偵測
 
-Thread 建立 callback（`PsSetCreateThreadNotifyRoutine`）**不會**在 thread hijacking 時觸發 — 沒有建立新 thread。EAC 依賴：
+Thread 建立 callback（`PsSetCreateThreadNotifyRoutine`）**不會**在 thread hijacking 時觸發：沒有建立新 thread。EAC 依賴：
 
-1. **定期 thread 掃描**：遍歷遊戲 EPROCESS 中的所有 thread（`EPROCESS.ActiveThreads`），在掃描時檢查每個 thread 當前的 `Rip` — 如果 Rip 在所有已知模組之外，thread 被劫持了（或正在執行注入的程式碼）。
+1. **定期 thread 掃描**：遍歷遊戲 EPROCESS 中的所有 thread（`EPROCESS.ActiveThreads`），在掃描時檢查每個 thread 當前的 `Rip`：如果 Rip 在所有已知模組之外，thread 被劫持了（或正在執行注入的程式碼）。
 
 2. **Exception/trap callback**：`KiSetSystemAffinityThread` 和 context switch 期間的 trap frame 檢查可以暴露 thread 在意外位址執行的情況。
 
@@ -251,13 +251,13 @@ Thread 建立 callback（`PsSetCreateThreadNotifyRoutine`）**不會**在 thread
 
 1. EAC 的模組掃描（`PsLoadedModuleList` + 實體記憶體 PE 掃描）找到注入器 driver
 2. 注入器 driver 的 dispatch table 可能被 hook 或異常
-3. 注入器通常呼叫目標 process 上的 `ObReferenceObjectByName` — EAC 可以監控 object manager callback
+3. 注入器通常呼叫目標 process 上的 `ObReferenceObjectByName`：EAC 可以監控 object manager callback
 
 注入的 DLL 仍然出現在 VAD tree 和 PEB 掃描中，給 EAC 兩條獨立的偵測路徑。
 
 ---
 
-## 8. VAD Tree — 內部偵測的核心機制
+## 8. VAD Tree：內部偵測的核心機制
 
 **Virtual Address Descriptor** tree 是偵測內部作弊最關鍵的資料結構。EAC 在 `EPROCESS+240`（`VadRoot`）直接存取它。
 
@@ -302,9 +302,9 @@ Thread 建立 callback（`PsSetCreateThreadNotifyRoutine`）**不會**在 thread
 ## 9. PEB 模組列表完整性
 
 Windows PEB（Process Environment Block）維護三個已載入模組的雙向鏈結串列：
-- `Ldr.InLoadOrderModuleList` — 按載入時間排序
-- `Ldr.InMemoryOrderModuleList` — 按記憶體位址排序
-- `Ldr.InInitializationOrderModuleList` — 按初始化順序排序
+- `Ldr.InLoadOrderModuleList`：按載入時間排序
+- `Ldr.InMemoryOrderModuleList`：按記憶體位址排序
+- `Ldr.InInitializationOrderModuleList`：按初始化順序排序
 
 作弊有時會把自己從這些列表中移除來隱藏。EAC 交叉驗證：
 
@@ -342,7 +342,7 @@ ForEachImageVad {
 
 ## 10. Code Cave 與 Shellcode 偵測
 
-**Code cave** 是合法模組內未使用的 byte 序列（函式之間的間隙、填充 section），注入器用 shellcode 填充它們。這避免了分配新記憶體 — 程式碼在已白名單的區域內執行。
+**Code cave** 是合法模組內未使用的 byte 序列（函式之間的間隙、填充 section），注入器用 shellcode 填充它們。這避免了分配新記憶體：程式碼在已白名單的區域內執行。
 
 ### EAC 偵測
 
@@ -384,7 +384,7 @@ Code cave 注入：
 
 ### 缺口 1：VAD 操控（記憶體區域的 DKOM）
 
-有 kernel 權限的攻擊者可以直接修改 VAD tree — 移除注入區域的 VAD 節點，或把它的類型從 `VadNone` 改為帶有偽造 section 參考的 `VadImageMap`。這樣一來，RWX shellcode 看起來就像合法的映射 image。**操作難度極高且有藍屏風險**，但並非不可能。
+有 kernel 權限的攻擊者可以直接修改 VAD tree：移除注入區域的 VAD 節點，或把它的類型從 `VadNone` 改為帶有偽造 section 參考的 `VadImageMap`。這樣一來，RWX shellcode 看起來就像合法的映射 image。**操作難度極高且有藍屏風險**，但並非不可能。
 
 ### 缺口 2：PatchGuard 時序視窗
 
@@ -392,7 +392,7 @@ PatchGuard（KPP）定期驗證 kernel 結構。在兩次 PatchGuard 檢查之�
 
 ### 缺口 3：Thread Pool 執行劫持
 
-注入器不建立新 thread 或排隊明顯的 APC，而是劫持**現有的 thread pool thread**（EAC 把它們列入白名單，因為它們是正常的 `ntdll!TpCallbackMayRunLong` thread）。Pool thread 的**起始位址**在 ntdll 內 — 只有實際的工作項目 callback 是可疑的，而那更難被掃描到。
+注入器不建立新 thread 或排隊明顯的 APC，而是劫持**現有的 thread pool thread**（EAC 把它們列入白名單，因為它們是正常的 `ntdll!TpCallbackMayRunLong` thread）。Pool thread 的**起始位址**在 ntdll 內：只有實際的工作項目 callback 是可疑的，而那更難被掃描到。
 
 ### 缺口 4：Section-Backed Shellcode（不需要 RWX）
 
@@ -400,16 +400,16 @@ PatchGuard（KPP）定期驗證 kernel 結構。在兩次 PatchGuard 檢查之�
 
 ### 缺口 5：合法已簽名 DLL 濫用
 
-部分作弊載入完全合法的已簽名 DLL（如數學函式庫或壓縮函式庫），再利用那個 DLL 內的漏洞透過 ROP chain 執行任意程式碼。注入的 DLL 本身通過所有簽名檢查 — 漏洞利用程式碼是資料，不會被標記為可執行注入。
+部分作弊載入完全合法的已簽名 DLL（如數學函式庫或壓縮函式庫），再利用那個 DLL 內的漏洞透過 ROP chain 執行任意程式碼。注入的 DLL 本身通過所有簽名檢查：漏洞利用程式碼是資料，不會被標記為可執行注入。
 
 ### 缺口 6：早期啟動注入（在 PE Header 驗證之前）
 
-EAC 在遊戲啟動時初始化，但在遊戲自己的 loader 映射 DLL 和 EAC 完成初始掃描之間存在一個短暫視窗。在這個視窗關閉前完成的注入會被掃描 — 但如果注入的 DLL 是包含後續次要 payload 載入的合法已簽名 binary，初始掃描就會通過。注入的 DLL 只需要通過 hash 驗證 — 這意味著它必須是一個合法的已簽名 DLL，再從內部載入作弊 payload。
+EAC 在遊戲啟動時初始化，但在遊戲自己的 loader 映射 DLL 和 EAC 完成初始掃描之間存在一個短暫視窗。在這個視窗關閉前完成的注入會被掃描：但如果注入的 DLL 是包含後續次要 payload 載入的合法已簽名 binary，初始掃描就會通過。注入的 DLL 只需要通過 hash 驗證：這意味著它必須是一個合法的已簽名 DLL，再從內部載入作弊 payload。
 
 ---
 
 ## 導航
 
-- 上一篇：[外部作弊偵測 — 技術分析](external_cheat_detection.md)
-- 下一篇：[使用者模式 EAC 應用程式（Ring 3）— 技術分析](usermode_eac_app.md)
+- 上一篇：[外部作弊偵測：技術分析](external_cheat_detection.md)
+- 下一篇：[使用者模式 EAC 應用程式（Ring 3）：技術分析](usermode_eac_app.md)
 - 回主索引：[README.md](README.md)

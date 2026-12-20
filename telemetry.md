@@ -1,8 +1,8 @@
-# 遙測封包逐欄位分析 — 技術整理
+# 遙測封包逐欄位分析：技術整理
 
 > 本文是 [EAC Kernel Driver 靜態分析](README.md) 系列的一部分。
 
-這可能是整個分析中最有實際參考價值的部分。EAC 不只是偵測作弊就停下來 — 它靜靜地組裝一個關於你機器上每個 process 的詳細二進位封包，壓縮它，簽名它，然後傳回 Epic 的伺服器。以下是那個封包裡逐欄位的確切內容。
+這可能是整個分析中最有實際參考價值的部分。EAC 不只是偵測作弊就停下來：它靜靜地組裝一個關於你機器上每個 process 的詳細二進位封包，壓縮它，簽名它，然後傳回 Epic 的伺服器。以下是那個封包裡逐欄位的確切內容。
 
 但這邊有一個觀念很重要：**不是所有 IOCTL 或所有來回封包，都一定是同一條遙測通道。** 近年的外部分析有提到，有些固定長度封包更像 challenge-response 或 user-mode 驗證，有些才像真正搬資料的通道。換句話說，EAC 的「通訊」很可能是多層分工，不是單一水管做到底。
 
@@ -67,9 +67,9 @@ HTTPS POST 到 EAC 伺服器
 
 ## 2. 組裝器函式分析
 
-**`sub_FFFFF807C1E1DD80`** — 位址 `0xFFFFF807C1E1DD80`，大小 `0x844` bytes（早期程式碼段中最大的單一函式）。
+**`sub_FFFFF807C1E1DD80`**：位址 `0xFFFFF807C1E1DD80`，大小 `0x844` bytes（早期程式碼段中最大的單一函式）。
 
-這個函式接受**一個參數** — 指向 `EPROCESS` 結構的指標 — 並建構關於那個 process 的二進位遙測封包。對每個被監控的 process 呼叫一次。
+這個函式接受**一個參數**：指向 `EPROCESS` 結構的指標：並建構關於那個 process 的二進位遙測封包。對每個被監控的 process 呼叫一次。
 
 ### 執行流程
 
@@ -220,7 +220,7 @@ if (v26) {
 | **模組完整路徑** | 最多 461 bytes | DLL/driver 的完整檔案系統路徑 |
 | **模組二進位指紋** | 41 bytes | 從 PE binary 計算的自訂 hash/ID |
 
-**41-byte 二進位指紋**值得注意 — 這不是標準的 hash 長度。很可能是自訂的多重 hash：例如前 16 bytes = 前 64KB 的 MD5，接下來 20 bytes = entry point 區域的 SHA-1，最後 5 bytes = 自訂 metadata。
+41-byte 二進位指紋不是標準的 hash 長度，可能是自訂的多重 hash：例如前 16 bytes = 前 64KB 的 MD5，接下來 20 bytes = entry point 區域的 SHA-1，最後 5 bytes = 自訂 metadata。
 
 ---
 
@@ -252,7 +252,7 @@ if (v26) {
 //                                                       0x90 XOR 金鑰
 ```
 
-金鑰 `0x90` 逐 byte 應用到特定欄位（特別是鏈結串列節點資料）。這不是強加密 — 這是一個**防篡改措施**：如果有人修補 EAC driver 跳過 XOR 並發送明文，伺服器會注意到遙測解碼不正確並標記那個 session。
+金鑰 `0x90` 逐 byte 應用到特定欄位（特別是鏈結串列節點資料）。這不是強加密：這是一個**防篡改措施**：如果有人修補 EAC driver 跳過 XOR 並發送明文，伺服器會注意到遙測解碼不正確並標記那個 session。
 
 ---
 
@@ -298,6 +298,6 @@ if (v26) {
 
 ## 導航
 
-- 上一篇：[加密實作與混淆手法 — 技術分析](crypto_and_obfuscation.md)
-- 下一篇：[HWID 收集與 Spoofer 偵測 — 技術分析](spoofer_detection.md)
+- 上一篇：[加密實作與混淆手法：技術分析](crypto_and_obfuscation.md)
+- 下一篇：[HWID 收集與 Spoofer 偵測：技術分析](spoofer_detection.md)
 - 回主索引：[README.md](README.md)

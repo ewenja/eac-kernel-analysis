@@ -8,7 +8,7 @@
 ## 這篇在講什麼
 
 EA 的反作弊叫 **Javelin**（內部簡稱 EAAC）。它的核心不是東檢查一點、西檢查一點，而是把程式碼本身
-丟進一台**虛擬機器**裡跑 —— 那套工具叫 **Griffin**，是 EA 自己的虛擬化器。
+丟進一台**虛擬機器**裡跑，那套工具叫 **Griffin**，是 EA 自己的虛擬化器。
 
 2026 年 9 月有人把這件事推得很遠：**兩個受保護的模組都拿到手了**，一個在使用者模式、一個在核心模式，
 而且把反虛擬化推到相當程度。這篇就是那份工作的整理。
@@ -48,7 +48,7 @@ Javelin Journey 從 2025 年 10 月開始連載，用免費的 BF6 Beta 起步�
 - **字串解密自己做出來之後**，挖到了對外端點與服務字串，例如
   `dev-skyfall.dev.ac.ea.com:443`、`staging-skyfall.dev.ac.ea.com:443`、`eaanticheat.ac.ea.com:443`，
   以及 `EAAntiCheatService`、`Failed retrieving service path.`、`Game service executable missing.`。
-- 「skyfall」這個名字後來又出現一次 —— 在驅動的 PDB 路徑裡（後面會看到）。
+- 「skyfall」這個名字後來又出現一次，在驅動的 PDB 路徑裡（後面會看到）。
 
 封存：[SOURCES.md](SOURCES.md)
 
@@ -100,7 +100,7 @@ Javelin Journey 從 2025 年 10 月開始連載，用免費的 BF6 Beta 起步�
 - **UD2 陷阱：** 進入點 RVA `0xB030` 就是兩個位元組 `0F 0B`。unwind handler（RVA `0x2040`）改掉
   `ContextRecord->Rip`，回傳 `ExceptionContinueExecution`，落到 RVA `0x37E2` 的 trampoline，
   再進到位於 `0x2390` 的手動映射器。
-- 這份 build 只用了**一個 `VMCALL` 和一個 `VMMCALL`**，不是舊筆記寫的九個／兩個 —— 作者特別註明這個差異。
+- 這份 build 只用了**一個 `VMCALL` 和一個 `VMMCALL`**，不是舊筆記寫的九個／兩個，作者特別註明這個差異。
 
 ### 2. 字串加密比想像中簡單
 
@@ -113,7 +113,7 @@ Javelin Journey 從 2025 年 10 月開始連載，用免費的 BF6 Beta 起步�
 ### 3. `EAAntiCheat.cfg` 與 `stub.dll`
 
 - 手上的好幾份 `.cfg` 長得差很多。BF6 那份只是帶兩個 section 的空 DLL，裡面有 `bf6.exe`、`bf6Trial.exe`
-  和版本資源 —— 推測是不同時期的設計變更，或上傳的人命名不一致。
+  和版本資源，推測是不同時期的設計變更，或上傳的人命名不一致。
 - 真正重要的是社群叫 `stub.dll` 的那份：從字串可以認出 **gRPC 1.51.1、Protobuf 3.x 和一個 xDS client**；
   **唯一的 import 是 `preloader_l.dll` 的 ordinal 1**。
 - 在他的 stubdll 裡，`.grfn20` 有 **1,391 筆可變長度條目**，用 8 位元組標記
@@ -168,7 +168,7 @@ Javelin Journey 從 2025 年 10 月開始連載，用免費的 BF6 Beta 起步�
 
 （4、7、16 是空的。）
 
-**兩個例外值得一提：** `E111000D` 和 `E111000F` **在 preloader 裡找不到任何靜態的產生者** ——
+**兩個例外值得一提：** `E111000D` 和 `E111000F` **在 preloader 裡找不到任何靜態的產生者**，
 它們不像其他錯誤是寫死的，而是**執行時才算出來的**。
 錯誤往上拋的路徑在 `EAAntiCheat.GameServiceLauncher.dll` 的 RVA `0x373E24`，指令是 `FF 50 68`
 （`call [rax+0x68]`），`[rax+0x68]` 就是 preloader 的錯誤處理器 `0x35B0`。
@@ -192,7 +192,7 @@ mov     qword ptr [rsp+230h], rdx
 - 兩個 preloader 都是 **CHPEv2 混合體**：`Machine = 0x8664`，但 `CHPEMetadataPointer` 非零（version 2），
   code map 同時涵蓋兩種指令集。作者用腳本把範圍解出來（IDA 一次只顯示一種）：
   `0x1000–0x184C` 是 ARM64，`0x2000–0x3B76` 是 x64。
-- 進入點的 `0xB010`／`0xB030` 位元組**在 x64 解成 UD2、在 ARM64 解成 UDF** ——
+- 進入點的 `0xB010`／`0xB030` 位元組**在 x64 解成 UD2、在 ARM64 解成 UDF**，
   所以**同一個位元組在兩種 CPU 上都會 fault**，例外處理的開場因此跟 CPU 無關。
 - 兩種 ISA 各有一份 unwind info：x64 的在 `0x750C`（handler `0x2040`），ARM64 的在 `0x82C4`（handler `0x1060`）。
 
@@ -227,13 +227,13 @@ mov     qword ptr [rsp+230h], rdx
 | `pushfq; lea rsp,[rsp-0x210]` | 0 | 4 |
 
 - **回傳 shuttle：** `pop rbp/rdi/rsi/r12..r15; jmp reg` 這串出現 **449 次**，
-  代表虛擬化函式的返回 —— 它從 VM context 還原原生暫存器，再跳回呼叫端的返回位址。
+  代表虛擬化函式的返回，它從 VM context 還原原生暫存器，再跳回呼叫端的返回位址。
 
 ### 10. 反虛擬化之後看到的三個小片段
 
 - **序列化時序檢查**（block `0x111613c`）：先一個 opaque predicate 守衛，再用 `rdtscp` 讀 TSC 並存高位。
 - **CPUID 查詢**（block `0x1183bd1`）：查 hypervisor／CPU feature，前後**刻意保存與還原 RCX、RDX**。
-- **特權埠 I/O 探測**（block `0x11ab78d`）：`out 0x5D, al` 與 `in eax, dx` ——
+- **特權埠 I/O 探測**（block `0x11ab78d`）：`out 0x5D, al` 與 `in eax, dx`，
   使用者模式直接摸 I/O port，典型的反分析手法。
 
 ---

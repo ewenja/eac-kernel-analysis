@@ -1,8 +1,8 @@
-# 使用者模式 EAC 應用程式（Ring 3）— 技術分析
+# 使用者模式 EAC 應用程式（Ring 3）：技術分析
 
 > 本文是 [EAC Kernel Driver 分析](README.md) 系列的一部分。
 
-多數人把注意力全放在 kernel driver 上，卻忽略了 user-mode EAC 服務同樣在做實質工作。本文分析 `EasyAntiCheat.exe` / `EasyAntiCheat_EOS.exe` — 它的實際功能、與 driver 的通訊方式、後端認證流程，以及最脆弱的環節在哪裡。
+多數人把注意力全放在 kernel driver 上，卻忽略了 user-mode EAC 服務同樣在做實質工作。本文分析 `EasyAntiCheat.exe` / `EasyAntiCheat_EOS.exe`：它的實際功能、與 driver 的通訊方式、後端認證流程，以及最脆弱的環節在哪裡。
 
 先補一個很容易搞混的點：很多人以為 EAC 就是一個永遠常駐在背景的程式，但官方支援文件的說法其實比較接近「**有受保護遊戲啟動時才拉起服務元件，遊戲關掉後再停掉**」。所以 user-mode 服務不是純背景裝飾，它比較像是遊戲啟動流程中的中介、驗證者和網路出口。
 
@@ -45,7 +45,7 @@
 └─────────────────────────────────────────────────────────┘
 ```
 
-**Kernel driver** 是最終決策者 — 所有安全關鍵判斷都在那裡執行。**User-mode 服務**的職責是：
+**Kernel driver** 是最終決策者：所有安全關鍵判斷都在那裡執行。**User-mode 服務**的職責是：
 1. 遊戲和 driver 之間的中繼
 2. 收集 user-mode 可觀察的資料（視窗、process、overlay）
 3. 把遙測傳送到 EAC 伺服器的網路客戶端
@@ -173,11 +173,11 @@ t1 = __rdtsc();
 
 ## 5. Authenticode / 憑證驗證
 
-binary 中找到的最大函式之一 — `sub_FFFFF807C1EAD280`（大小 **0x264A bytes** = 約 9.8KB）— 是直接實作在 driver 內的**完整 X.509/DER 憑證解析與驗證引擎**（不呼叫 CryptoAPI）。
+binary 中找到的最大函式之一：`sub_FFFFF807C1EAD280`（大小 **0x264A bytes** = 約 9.8KB）：是直接實作在 driver 內的**完整 X.509/DER 憑證解析與驗證引擎**（不呼叫 CryptoAPI）。
 
 這個函式：
 1. 解析 DER 編碼的 X.509 憑證資料
-2. 驗證 `Magic` 值 `23117`（`0x5A4D` = 'MZ' — PE header 檢查）
+2. 驗證 `Magic` 值 `23117`（`0x5A4D` = 'MZ'：PE header 檢查）
 3. 檢查 `IMAGE_NT_SIGNATURE`（`17744` = `0x4550` = 'PE\0\0'）
 4. 驗證 PE optional header magic：
    - `267` = `0x10B` = PE32（32-bit）
@@ -222,7 +222,7 @@ binary 中找到的最大函式之一 — `sub_FFFFF807C1EAD280`（大小 **0x26
 // - Shader 快取（偵測預先計算的 aimbot shader）
 ```
 
-Manifest 本身以 EAC 的 P-256 私鑰簽名 — 因此無法偽造讓修改過的檔案看起來是乾淨的。
+Manifest 本身以 EAC 的 P-256 私鑰簽名：因此無法偽造讓修改過的檔案看起來是乾淨的。
 
 ---
 
@@ -265,7 +265,7 @@ User-mode 應用程式連接到 EAC 後端伺服器（`https://*.easyanticheat.n
   │    } ───────────────────────────┤
 ```
 
-`CLIENT_RESPONSE` 中的 **P-256 ECDSA 簽名**由 kernel driver（`sub_FFFFF807C1E226E0`）計算 — user-mode 應用程式只是透過 IOCTL 傳遞原始資料並取回簽名結果。私鑰永遠不離開 kernel。
+`CLIENT_RESPONSE` 中的 **P-256 ECDSA 簽名**由 kernel driver（`sub_FFFFF807C1E226E0`）計算：user-mode 應用程式只是透過 IOCTL 傳遞原始資料並取回簽名結果。私鑰永遠不離開 kernel。
 
 ---
 
@@ -307,7 +307,7 @@ User-mode 應用程式在 driver 之外另行執行一套環境檢查：
 
 ### 缺口 1：Ring3 反除錯可輕易繞過
 
-User-mode 元件執行的每個反除錯檢查都可以被繞過。`IsDebuggerPresent` 可以被修補 — 只需把 `0` 寫入 `PEB.BeingDebugged`。NtGlobalFlag 可以被清除。RDTSC 時序可以透過 hypervisor 攔截。這讓 Ring3 反除錯層主要只是增加摩擦，而非真正的屏障。
+User-mode 元件執行的每個反除錯檢查都可以被繞過。`IsDebuggerPresent` 可以被修補：只需把 `0` 寫入 `PEB.BeingDebugged`。NtGlobalFlag 可以被清除。RDTSC 時序可以透過 hypervisor 攔截。這讓 Ring3 反除錯層主要只是增加摩擦，而非真正的屏障。
 
 ### 缺口 2：IOCTL 冒充 / 中繼
 
@@ -315,7 +315,7 @@ User-mode 元件執行的每個反除錯檢查都可以被繞過。`IsDebuggerPr
 
 ### 缺口 3：網路層遙測攔截
 
-即使遙測是 ECDSA 簽名的（無法偽造），EAC.exe 和 EAC 伺服器之間的中間人可以**丟棄或延遲**遙測封包。如果伺服器不標記突然停止發送遙測的 session，斷電攻擊可能有效 — 但 EAC 很可能把連線中斷視為可疑行為。
+即使遙測是 ECDSA 簽名的（無法偽造），EAC.exe 和 EAC 伺服器之間的中間人可以**丟棄或延遲**遙測封包。如果伺服器不標記突然停止發送遙測的 session，斷電攻擊可能有效：但 EAC 很可能把連線中斷視為可疑行為。
 
 ### 缺口 4：Process 暫停時序
 
@@ -329,6 +329,6 @@ EAC 的 heartbeat 機制意味著你不能無限期暫停 EAC process。但 hype
 
 ## 導航
 
-- 上一篇：[內部作弊與 DLL 注入器 — 技術分析](internal_cheats_and_injectors.md)
-- 下一篇：[EAC 偵測缺口與弱點彙整 — 主要參考](vulnerabilities_and_gaps.md)
+- 上一篇：[內部作弊與 DLL 注入器：技術分析](internal_cheats_and_injectors.md)
+- 下一篇：[EAC 偵測缺口與弱點彙整：主要參考](vulnerabilities_and_gaps.md)
 - 回主索引：[README.md](README.md)

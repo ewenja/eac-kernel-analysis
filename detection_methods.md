@@ -1,4 +1,4 @@
-# EAC 偵測機制 — 技術分析
+# EAC 偵測機制：技術分析
 
 > 本文是 [EAC Kernel Driver 靜態分析](README.md) 系列的一部分。
 
@@ -6,11 +6,11 @@
 
 ## 目錄
 1. [EPROCESS 直接存取](#1-eprocess-直接存取)
-2. [VAD Tree 掃描 — 找出注入的記憶體](#2-vad-tree-掃描)
+2. [VAD Tree 掃描：找出注入的記憶體](#2-vad-tree-掃描)
 3. [Handle Table 遍歷](#3-handle-table-遍歷)
 4. [Thread 建立監控](#4-thread-建立監控)
 5. [Kernel 模組列舉](#5-kernel-模組列舉)
-6. [Kernel 完整性驗證 — SSDT 與 Inline Hook](#6-kernel-完整性驗證)
+6. [Kernel 完整性驗證：SSDT 與 Inline Hook](#6-kernel-完整性驗證)
 7. [時序分析與反 VM](#7-時序分析與反-vm)
 8. [Hash 驗證實作](#8-hash-驗證實作)
 9. [可疑行為指標彙整](#9-可疑行為指標彙整)
@@ -19,7 +19,7 @@
 
 ## 1. EPROCESS 直接存取
 
-EAC kernel driver 跑在 Ring-0，可以直接讀取每個 process 的 `EPROCESS` block，完全不需要經過任何 Windows API。這和依賴 user-mode API 的反作弊不同 — 那些 API 可以被 hook，但直接讀取 kernel 結構偏移就沒有這個問題。
+EAC kernel driver 跑在 Ring-0，可以直接讀取每個 process 的 `EPROCESS` block，完全不需要經過任何 Windows API。這和依賴 user-mode API 的反作弊不同：那些 API 可以被 hook，但直接讀取 kernel 結構偏移就沒有這個問題。
 
 ### 從反編譯結果看到的 EPROCESS 偏移
 
@@ -62,7 +62,7 @@ if ( (_DWORD)result || *(_DWORD *)(a1 + 556) )
 
 ### 觸發標記的條件
 
-EAC 把每個 process 和預期基準線比對。不符合的情況 — 例如 process 宣稱自己是系統 process 但父 process 是 user-mode 的，或在不應該有 `SeDebugPrivilege` 的情況下啟用了它 — 都會被標記並包含在遙測報告中。
+EAC 把每個 process 和預期基準線比對。不符合的情況：例如 process 宣稱自己是系統 process 但父 process 是 user-mode 的，或在不應該有 `SeDebugPrivilege` 的情況下啟用了它：都會被標記並包含在遙測報告中。
 
 ---
 
@@ -111,7 +111,7 @@ if ( v26 ) {
         v32 = (_BYTE *)v28[7];   // 二進位指紋（41 bytes）
 ```
 
-EAC 讀取 **60、64、52、461 和 41 bytes** 偏移處的鏈結結構 — 對應 Windows kernel 中 MMVAD 節點的內部大小、模組路徑 UNICODE_STRING 緩衝區，以及模組二進位 ID。
+EAC 讀取 **60、64、52、461 和 41 bytes** 偏移處的鏈結結構：對應 Windows kernel 中 MMVAD 節點的內部大小、模組路徑 UNICODE_STRING 緩衝區，以及模組二進位 ID。
 
 ---
 
@@ -119,9 +119,9 @@ EAC 讀取 **60、64、52、461 和 41 bytes** 偏移處的鏈結結構 — 對�
 
 外部作弊從外部讀取遊戲記憶體時，必須以至少 `PROCESS_VM_READ` 的權限對遊戲 process 開啟一個 **handle**。EAC 的偵測方式：
 
-1. **遍歷全域 handle table** — `ObpKernelHandleTable` 以及從 `EPROCESS.ObjectTable` 存取的每個 process handle table
-2. **確認持有者身份** — 對任何指向遊戲 process 的 handle，EAC 記錄**開啟者的 PID、process 名稱和請求的存取遮罩**
-3. **標記可疑的存取遮罩** — 來自非系統 process 的 `PROCESS_VM_READ (0x0010)`、`PROCESS_VM_WRITE (0x0020)`、`PROCESS_ALL_ACCESS (0x1FFFFF)` 都是自動紅旗
+1. **遍歷全域 handle table**：`ObpKernelHandleTable` 以及從 `EPROCESS.ObjectTable` 存取的每個 process handle table
+2. **確認持有者身份**：對任何指向遊戲 process 的 handle，EAC 記錄**開啟者的 PID、process 名稱和請求的存取遮罩**
+3. **標記可疑的存取遮罩**：來自非系統 process 的 `PROCESS_VM_READ (0x0010)`、`PROCESS_VM_WRITE (0x0020)`、`PROCESS_ALL_ACCESS (0x1FFFFF)` 都是自動紅旗
 
 ```
 觸發 EAC 標記的存取遮罩：
@@ -138,10 +138,10 @@ EAC 讀取 **60、64、52、461 和 41 bytes** 偏移處的鏈結結構 — 對�
 
 EAC 透過 `PsSetCreateThreadNotifyRoutine` 註冊 thread 通知 callback，系統上任何地方建立或銷毀 thread 時都會觸發。這讓 EAC 能夠：
 
-- 偵測**遠端 thread 注入** — 從外部 process 使用 `CreateRemoteThread` 或 `NtCreateThreadEx` 在遊戲 process 內啟動 thread
-- 記錄遊戲中每個新 thread 的**建立來源** — 如果建立者不是遊戲本身或已知系統元件，就是可疑的
-- 偵測 **Thread Hijacking** — 攻擊者暫停合法遊戲 thread 並將 `RIP` 暫存器重定向到 shellcode
-- 監控 **thread 起始位址** — 從不對應任何已載入模組程式碼段的位址啟動的 thread 會被標記
+- 偵測**遠端 thread 注入**：從外部 process 使用 `CreateRemoteThread` 或 `NtCreateThreadEx` 在遊戲 process 內啟動 thread
+- 記錄遊戲中每個新 thread 的**建立來源**：如果建立者不是遊戲本身或已知系統元件，就是可疑的
+- 偵測 **Thread Hijacking**：攻擊者暫停合法遊戲 thread 並將 `RIP` 暫存器重定向到 shellcode
+- 監控 **thread 起始位址**：從不對應任何已載入模組程式碼段的位址啟動的 thread 會被標記
 
 ---
 
@@ -165,7 +165,7 @@ EAC 透過 `PsLoadedModuleList` 雙向鏈結串列列舉每個已載入的 kerne
 進階作弊會**把自己的 driver 從 `PsLoadedModuleList` 中移除**。EAC 的反制方式：
 
 1. 獨立掃描**所有 kernel 記憶體頁面**尋找 PE header（`MZ` / `PE` magic bytes），不依賴模組列表
-2. 把找到的 PE image 集合與 `PsLoadedModuleList` 比對 — 不在列表中的 PE image 就是隱藏的 driver
+2. 把找到的 PE image 集合與 `PsLoadedModuleList` 比對：不在列表中的 PE image 就是隱藏的 driver
 3. 檢查 **MmSystemRange** 模組追蹤結構是否有異常
 
 ---
@@ -211,11 +211,11 @@ EAC 使用 SIMD hash 例程對關鍵 kernel 函式的前 N bytes 計算 checksum
 v48 = MEMORY[0xFFFFF78000000014];   // KUSER_SHARED_DATA.TickCountLow
 ```
 
-`0xFFFFF78000000014` 是 `KUSER_SHARED_DATA.TickCountLow` — Windows kernel 每約 15ms 更新一次的單調遞增計數器。EAC 用它來：
+`0xFFFFF78000000014` 是 `KUSER_SHARED_DATA.TickCountLow`：Windows kernel 每約 15ms 更新一次的單調遞增計數器。EAC 用它來：
 
 1. **為每條遙測記錄加上時間戳**
-2. **偵測時間操控** — 如果作弊或 VM 暫停了時間，tick count 會落後於實際牆鐘時間
-3. 與加密的 kernel 時間 API 呼叫**交叉比對**（`0xE462A05B3E35A30F * v9 ^ 0x7D67C96867B51F90LL` — 幾乎可以確定是 `KeQuerySystemTime` 或 `KeQueryInterruptTime`）
+2. **偵測時間操控**：如果作弊或 VM 暫停了時間，tick count 會落後於實際牆鐘時間
+3. 與加密的 kernel 時間 API 呼叫**交叉比對**（`0xE462A05B3E35A30F * v9 ^ 0x7D67C96867B51F90LL`：幾乎可以確定是 `KeQuerySystemTime` 或 `KeQueryInterruptTime`）
 
 ### VM 偵測訊號
 
@@ -258,9 +258,9 @@ switch (selector - 1):
 ```
 
 用於 hash 的對象：
-- **磁碟上的已載入模組** — 與已知良好的 hash 比對
-- **記憶體中的程式碼段** — 偵測執行時修補
-- **遙測封包內容** — 在用 ECC 簽名之前
+- **磁碟上的已載入模組**：與已知良好的 hash 比對
+- **記憶體中的程式碼段**：偵測執行時修補
+- **遙測封包內容**：在用 ECC 簽名之前
 
 ---
 

@@ -10,7 +10,7 @@
 ### 新增
 
 - 建立本資料夾，主題為 **EA Javelin（EAAC）** 反作弊，收錄兩份公開技術報告的整理與逐字封存。
-- 新增 [README.md](README.md) — 資料夾導覽、來源、閱讀順序與閱讀前需知。
+- 新增 [README.md](README.md)：資料夾導覽、來源、閱讀順序與閱讀前需知。
 - 新增 [javelin_analysis_zh_tw.md](javelin_analysis_zh_tw.md)：EA Javelin 反虛擬化分析的中文導讀。涵蓋前置研究、完整安裝鏈、分析管線（IDA + ghidrasql + Qiling + lift/simplify/emit），以及主要發現：
   - 進入點魔術參數 `0x25665CD7`、UD2 例外陷阱（RVA `0xB030` → handler `0x2040` → mapper `0x2390`）
   - 單一位元組滾動 XOR 的字串加密與可暴力還原的字串清單
@@ -22,8 +22,8 @@
   - 核心驅動（minifilter altitude `363250`、PDB 路徑、VMCALL/VMMCALL 數量、resolver）
   - 使用者模式 Griffin 的**解密映射擷取**（兩份 20 MB 映射、熵 8.0 vs 3.25、指紋計數 2,503／4／449）與 `.grfn20` 的 per-slot 描述子圖
   - 反分析片段（RDTSCP 時序、CPUID、特權埠 I/O 探測）
-- 新增 [apex_migration_zh_tw.md](apex_migration_zh_tw.md) — #773650《Apex will switch to EA Javelin Anticheat》的消息整理。**官方說法與本 repo 判讀分欄呈現**，並說明「Secure Boot 不要求 ≠ 不檢查」，附上線後可觀察的清單。
-- 新增 [eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md) — **跨產品對照**：把 EAC / EOS 與 EA Javelin（EAAC）放在同一張表比，包含保護哲學（「一直檢查你」vs「讓你看不懂」）、成本結構、研究者入手點、可重現性，以及**兩邊不能互套**的地方，最後列出仍未解的問題。同一份內容也存在於並列的 `eac-kernel-analysis` 資料夾，兩邊都保持可單獨發布。
+- 新增 [apex_migration_zh_tw.md](apex_migration_zh_tw.md)：#773650《Apex will switch to EA Javelin Anticheat》的消息整理。**官方說法與本 repo 判讀分欄呈現**，並說明「Secure Boot 不要求 ≠ 不檢查」，附上線後可觀察的清單。
+- 新增 [eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md)：**跨產品對照**：把 EAC / EOS 與 EA Javelin（EAAC）放在同一張表比，包含保護哲學（「一直檢查你」vs「讓你看不懂」）、成本結構、研究者入手點、可重現性，以及**兩邊不能互套**的地方，最後列出仍未解的問題。同一份內容也存在於並列的 `eac-kernel-analysis` 資料夾，兩邊都保持可單獨發布。
 ### 修改
 
 - 清理外部貼文作者名稱、網址與未發布快照參照，只保留技術整理與判讀。

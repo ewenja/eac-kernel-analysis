@@ -1,10 +1,10 @@
-# EAC 偵測缺口與弱點彙整 — 主要參考
+# EAC 偵測缺口與弱點彙整：主要參考
 
 > 本文是 [EAC Kernel Driver 分析](README.md) 系列的一部分。
 >
-> **注意：** 這是一份研究與教育用途的文件。以下弱點均透過靜態 binary 分析找出 — 目的是記錄偵測邏輯的缺口，而非提供利用指南。
+> **注意：** 這是一份研究與教育用途的文件。以下弱點均透過靜態 binary 分析找出：目的是記錄偵測邏輯的缺口，而非提供利用指南。
 
-老實說，EAC 是目前較強的反作弊系統之一。但沒有任何反作弊是完美的，這裡列出的缺口都是真實存在的 — 其中部分是 EAC 所依賴的 kernel 架構本身的根本性限制。以下是各子系統中找到的所有弱點，附嚴重程度評級與對實際利用難度的誠實評估。
+老實說，EAC 是目前較強的反作弊系統之一。但沒有任何反作弊是完美的，這裡列出的缺口都是真實存在的：其中部分是 EAC 所依賴的 kernel 架構本身的根本性限制。以下是各子系統中找到的所有弱點，附嚴重程度評級與對實際利用難度的誠實評估。
 
 ---
 
@@ -33,7 +33,7 @@
 ## 1. 外部作弊偵測缺口
 
 ### [嚴重] GAP-EXT-01：DMA（直接記憶體存取）硬體攻擊
-**摘要**：PCIe 裝置（FPGA 或專用 DMA 硬體）可以透過 PCIe 匯流排直接讀取主機的實體 RAM。受害機器上完全沒有軟體執行 — 沒有 driver、沒有 handle、沒有 kernel 模組。
+**摘要**：PCIe 裝置（FPGA 或專用 DMA 硬體）可以透過 PCIe 匯流排直接讀取主機的實體 RAM。受害機器上完全沒有軟體執行：沒有 driver、沒有 handle、沒有 kernel 模組。
 
 **EAC 為何漏掉它**：
 - 沒有 kernel driver 可偵測（DMA 裝置不出現在 `PsLoadedModuleList`）
@@ -61,7 +61,7 @@
 ### [高] GAP-EXT-03：在 EAC 初始化前預先開啟 Handle
 **摘要**：如果攻擊者在 EAC 開始監控之前就對遊戲 process 開啟 handle，並在讀取所需資料後立即關閉，EAC 的定期 handle table 掃描永遠看不到那個 handle。
 
-**利用難度**：中等 — 需要掌握 EAC 相對於遊戲啟動的確切初始化時機，並在那個視窗內準備好執行的程式碼。
+**利用難度**：中等：需要掌握 EAC 相對於遊戲啟動的確切初始化時機，並在那個視窗內準備好執行的程式碼。
 
 ---
 
@@ -73,23 +73,23 @@
 ---
 
 ### [中] GAP-EXT-05：僅使用 PROCESS_QUERY_LIMITED_INFORMATION
-**摘要**：僅以 `PROCESS_QUERY_LIMITED_INFORMATION` 開啟遊戲 process 不授予記憶體存取。作弊可以用這個透過 `NtQueryInformationProcess(ProcessBasicInformation)` 找到遊戲的模組基址，再用 kernel driver 進行實際的記憶體讀取 — 把攻擊分散在兩種技術上，每種單獨看起來都不那麼可疑。
+**摘要**：僅以 `PROCESS_QUERY_LIMITED_INFORMATION` 開啟遊戲 process 不授予記憶體存取。作弊可以用這個透過 `NtQueryInformationProcess(ProcessBasicInformation)` 找到遊戲的模組基址，再用 kernel driver 進行實際的記憶體讀取：把攻擊分散在兩種技術上，每種單獨看起來都不那麼可疑。
 
 ---
 
 ## 2. 內部作弊 / 注入器偵測缺口
 
 ### [嚴重] GAP-INJ-01：VAD 節點 DKOM（Kernel VAD 操控）
-**摘要**：kernel driver 可以直接操控 VAD tree 節點 — 完全移除注入區域的 VAD 節點，或把它的類型從「私有可執行」改為「映射 image」。看起來像帶有有效 section 物件的合法 file-backed image 的注入區域將通過 EAC 的 VAD 掃描。
+**摘要**：kernel driver 可以直接操控 VAD tree 節點：完全移除注入區域的 VAD 節點，或把它的類型從「私有可執行」改為「映射 image」。看起來像帶有有效 section 物件的合法 file-backed image 的注入區域將通過 EAC 的 VAD 掃描。
 
-**利用難度**：極高 — 不正確的 VAD 操控會立即導致藍屏。但複雜的攻擊者已展示在謹慎實作下這是可行的。
+**利用難度**：極高：不正確的 VAD 操控會立即導致藍屏。但複雜的攻擊者已展示在謹慎實作下這是可行的。
 
 **嚴重性**：嚴重，因為它擊敗了主要的內部偵測機制。
 
 ---
 
 ### [高] GAP-INJ-02：早期注入視窗（在 EAC 第一次掃描之前）
-**摘要**：EAC 在遊戲啟動時初始化，但在 Windows loader 映射遊戲 DLL 和 EAC 完成初始掃描之間存在一個視窗。在這個視窗關閉前完成的注入器會被掃描 — 但如果注入的 DLL 是包含後續次要 payload 載入的合法已簽名 binary，初始掃描就會通過。
+**摘要**：EAC 在遊戲啟動時初始化，但在 Windows loader 映射遊戲 DLL 和 EAC 完成初始掃描之間存在一個視窗。在這個視窗關閉前完成的注入器會被掃描：但如果注入的 DLL 是包含後續次要 payload 載入的合法已簽名 binary，初始掃描就會通過。
 
 ---
 
@@ -101,12 +101,12 @@
 ---
 
 ### [高] GAP-INJ-04：APC 注入執行後
-**摘要**：User-mode APC 在 thread 進入可警示等待時執行。等 EAC 輪詢並發現沒有待處理的 APC 時，APC 已經執行、載入了 DLL，佇列是空的。EAC 此時必須依賴模組出現在 PEB 中的偵測，這確實能抓到它 — 但只有在注入已經成功之後。
+**摘要**：User-mode APC 在 thread 進入可警示等待時執行。等 EAC 輪詢並發現沒有待處理的 APC 時，APC 已經執行、載入了 DLL，佇列是空的。EAC 此時必須依賴模組出現在 PEB 中的偵測，這確實能抓到它：但只有在注入已經成功之後。
 
 ---
 
 ### [中] GAP-INJ-05：已簽名 DLL 漏洞利用鏈（ROP/Heap Spray）
-**摘要**：載入一個完全合法的、已簽名的 DLL，恰好有可利用的漏洞。在那個 DLL 的程式碼中使用 ROP chain 或 heap spray 達成程式碼執行。從 EAC 的角度來看，只有合法的 DLL 被載入 — 沒有注入特徵碼。
+**摘要**：載入一個完全合法的、已簽名的 DLL，恰好有可利用的漏洞。在那個 DLL 的程式碼中使用 ROP chain 或 heap spray 達成程式碼執行。從 EAC 的角度來看，只有合法的 DLL 被載入：沒有注入特徵碼。
 
 ---
 
@@ -120,7 +120,7 @@
 ## 3. Spoofer 偵測缺口
 
 ### [嚴重] GAP-SPF-01：基於 DMA 的韌體重新燒錄（離線 Spoofer）
-**摘要**：實體重新燒錄儲存裝置的韌體（M.2 NVMe 磁碟使用自訂韌體工具很常見）來在 ATA 層面回傳自訂序號。EAC 的原始 ATA IDENTIFY 命令得到假值 — 沒有更高層可以抓到它，因為謊言發生在磁碟韌體中。
+**摘要**：實體重新燒錄儲存裝置的韌體（M.2 NVMe 磁碟使用自訂韌體工具很常見）來在 ATA 層面回傳自訂序號。EAC 的原始 ATA IDENTIFY 命令得到假值：沒有更高層可以抓到它，因為謊言發生在磁碟韌體中。
 
 **來自 IDA 的分析依據**：EAC 透過 `IOCTL_ATA_PASS_THROUGH` 讀取原始 ATA 序號，完全信任它。沒有對韌體完整性或已簽名磁碟憑證的交叉比對。
 
@@ -129,19 +129,19 @@
 ### [高] GAP-SPF-02：透過 Hypervisor 模擬 SMBIOS
 **摘要**：Type-1 hypervisor（在 Windows/EAC 下面執行）可以在 hypervisor 層面攔截並修改韌體表查詢（`SystemFirmwareTableInformation`），在 EAC 看到結果之前。即使 EAC 透過 `MmMapIoSpace` 對 ACPI 表的實體記憶體讀取，也可以被控制 EPT（Extended Page Tables）的 hypervisor 攔截。
 
-**利用難度**：需要建立自訂 hypervisor — 非常複雜但有充分文件（例如：HVPP、SimpleSvm）。
+**利用難度**：需要建立自訂 hypervisor：非常複雜但有充分文件（例如：HVPP、SimpleSvm）。
 
 ---
 
 ### [高] GAP-SPF-03：GPU PnP 實例 ID 未交叉驗證
-**摘要**：EAC 從 Windows 裝置樹（`DEVPKEY_Device_InstanceId`）讀取 GPU PnP 實例 ID。這個值來自 PnP manager 的 registry 快取 — 並非直接來自 PCI config space。修改對應 registry 鍵（`HKLM\SYSTEM\CurrentControlSet\Enum\PCI\...`）的 driver 可以在 EAC 讀取之前提供假的 GPU ID。
+**摘要**：EAC 從 Windows 裝置樹（`DEVPKEY_Device_InstanceId`）讀取 GPU PnP 實例 ID。這個值來自 PnP manager 的 registry 快取：並非直接來自 PCI config space。修改對應 registry 鍵（`HKLM\SYSTEM\CurrentControlSet\Enum\PCI\...`）的 driver 可以在 EAC 讀取之前提供假的 GPU ID。
 
 **緩解措施**：Registry 寫入可能需要 SYSTEM 權限和重啟才能生效；PnP manager 可能不會在即時 session 期間立即反映變更。
 
 ---
 
 ### [中] GAP-SPF-04：某些介面卡上的 NDIS PERMANENT_ADDRESS
-**摘要**：EAC 特別請求 `OID_802_3_PERMANENT_ADDRESS`（燒錄的 MAC）而非 `OID_802_3_CURRENT_ADDRESS`（軟體可設定的）。但部分 USB WiFi 介面卡和許多虛擬介面卡把它們的「永久」位址儲存在可透過介面卡自身管理軟體寫入的 EEPROM 中 — 讓 `PERMANENT_ADDRESS` 在那些平台上可以被偽造。
+**摘要**：EAC 特別請求 `OID_802_3_PERMANENT_ADDRESS`（燒錄的 MAC）而非 `OID_802_3_CURRENT_ADDRESS`（軟體可設定的）。但部分 USB WiFi 介面卡和許多虛擬介面卡把它們的「永久」位址儲存在可透過介面卡自身管理軟體寫入的 EEPROM 中：讓 `PERMANENT_ADDRESS` 在那些平台上可以被偽造。
 
 ---
 
@@ -155,7 +155,7 @@
 ### [嚴重] GAP-UM-01：所有 Ring3 反除錯均可輕易繞過
 **摘要**：每個 user-mode 反除錯檢查（PEB.BeingDebugged、NtGlobalFlag、heap 旗標、RDTSC 時序）都可以被繞過。`PEB.BeingDebugged` 可以被修補為 0。ScyllaHide 和類似工具會自動處理這件事。
 
-**影響**：Ring3 EAC 可以自由除錯，沒有 ring0 後果 — 對 IOCTL 協定和行為的偵察很有用。
+**影響**：Ring3 EAC 可以自由除錯，沒有 ring0 後果：對 IOCTL 協定和行為的偵察很有用。
 
 ---
 
@@ -198,9 +198,9 @@
 ---
 
 ### [中] GAP-KRN-04：Callback Table 註冊對外可見
-**摘要**：EAC 透過 `PsSetCreateProcessNotifyRoutine`、`PsSetCreateThreadNotifyRoutine` 等註冊 callback。這些 callback 註冊對其他 kernel 程式碼是可見的 — 複雜的攻擊者可以列舉 callback table 並找到 EAC 的 callback 函式位址，進而把它們修補為 no-op。
+**摘要**：EAC 透過 `PsSetCreateProcessNotifyRoutine`、`PsSetCreateThreadNotifyRoutine` 等註冊 callback。這些 callback 註冊對其他 kernel 程式碼是可見的：複雜的攻擊者可以列舉 callback table 並找到 EAC 的 callback 函式位址，進而把它們修補為 no-op。
 
-**緩解措施**：PatchGuard 監控 callback table — 修補它們有藍屏/bugcheck 的風險。
+**緩解措施**：PatchGuard 監控 callback table：修補它們有藍屏/bugcheck 的風險。
 
 ---
 
@@ -216,7 +216,7 @@
 ### [中] GAP-CRY-02：遙測重放在客戶端無法驗證
 **摘要**：EAC 的遙測簽名防止偽造，但一旦有效的已簽名封包被發送，伺服器無法判斷那個封包代表當前狀態還是從之前「乾淨」掃描重放的。如果攻擊者凍結 EAC 的遙測分派並重放舊的乾淨簽名，伺服器可能不會標記那個 session。
 
-**EAC 現有的緩解措施**：時間戳（`KUSER_SHARED_DATA.TickCountLow` + `KeQuerySystemTime`）與每個封包一起簽名 — 重放的封包有過時的時間戳。伺服器應該拒絕時間戳超過 N 秒的封包。
+**EAC 現有的緩解措施**：時間戳（`KUSER_SHARED_DATA.TickCountLow` + `KeQuerySystemTime`）與每個封包一起簽名：重放的封包有過時的時間戳。伺服器應該拒絕時間戳超過 N 秒的封包。
 
 ---
 
@@ -247,14 +247,14 @@
 1. **自訂 Type-1 hypervisor**（攔截 SMBIOS/韌體查詢並繞過 EAC 的 hypervisor 偵測）
 2. **BYOVD 漏洞利用**或硬體燒錄的儲存韌體（在硬體層面偽造 HWID）
 3. **DMA 硬體**（在受害機器上沒有任何軟體足跡的情況下讀取遊戲記憶體）
-4. **不使用 DKOM**（不隱藏任何 driver — 有 EAC 的實體記憶體掃描 + PatchGuard 太危險）
+4. **不使用 DKOM**（不隱藏任何 driver：有 EAC 的實體記憶體掃描 + PatchGuard 太危險）
 
-這個組合幾乎繞過了本 binary 中分析的每個偵測向量。這個組合的成本和複雜性正是 EAC 被認為是較強反作弊之一的原因 — 全面擊敗它需要硬體層級的資源。
+這個組合幾乎繞過了本 binary 中分析的每個偵測向量。這個組合的成本和複雜性正是 EAC 被認為是較強反作弊之一的原因：全面擊敗它需要硬體層級的資源。
 
 ---
 
 ## 導航
 
-- 上一篇：[使用者模式 EAC 應用程式（Ring 3）— 技術分析](usermode_eac_app.md)
-- 下一篇：[EAC 保護遊戲中的使用者模式技術 — 技術整理](usermode_techniques.md)
+- 上一篇：[使用者模式 EAC 應用程式（Ring 3）：技術分析](usermode_eac_app.md)
+- 下一篇：[EAC 保護遊戲中的使用者模式技術：技術整理](usermode_techniques.md)
 - 回主索引：[README.md](README.md)

@@ -1,8 +1,8 @@
-# 外部作弊偵測 — 技術分析
+# 外部作弊偵測：技術分析
 
 > 本文是 [EAC Kernel Driver 靜態分析](README.md) 系列的一部分。
 
-外部作弊和注入是不同的問題。遊戲裡沒有 DLL，沒有 thread 可以偵測，遊戲記憶體中也沒有分配 — 只是機器上另一個獨立的 process，用 `ReadProcessMemory` 或 kernel driver 從外部靜靜地讀取遊戲記憶體。大多數 ESP 和 aimbot 軟體實際上就是這樣運作的。以下是 EAC 如何應對。
+外部作弊和注入是不同的問題。遊戲裡沒有 DLL，沒有 thread 可以偵測，遊戲記憶體中也沒有分配：只是機器上另一個獨立的 process，用 `ReadProcessMemory` 或 kernel driver 從外部靜靜地讀取遊戲記憶體。大多數 ESP 和 aimbot 軟體實際上就是這樣運作的。以下是 EAC 如何應對。
 
 不過先提醒一件事：**不是每款 EAC 遊戲都一定把這些檢查開到一樣滿。** 近年的社群觀察普遍認為，熱門、對抗強、作弊多的遊戲，通常會把保護配得更重；一些小型遊戲則可能沒那麼兇。這不代表某項功能只存在於某款遊戲，但很適合用來理解「為什麼別人的研究結果跟你手上的樣本不同」。
 
@@ -10,7 +10,7 @@
 
 ## 目錄
 1. [外部作弊的運作方式](#1-外部作弊的運作方式)
-2. [Handle 偵測 — 主要偵測向量](#2-handle-偵測)
+2. [Handle 偵測：主要偵測向量](#2-handle-偵測)
 3. [低層 Handle Table 遍歷](#3-低層-handle-table-遍歷)
 4. [跨 Process 記憶體存取模式偵測](#4-跨-process-記憶體存取模式偵測)
 5. [Thread 與 Process 來源分析](#5-thread-與-process-來源分析)
@@ -45,7 +45,7 @@
 
 ### EAC 如何列舉 Handle
 
-EAC **不**使用像 `NtQuerySystemInformation(SystemHandleInformation)` 這樣的 user-mode API — 那些可以被 hook。它直接從 kernel 記憶體遍歷 kernel handle table：
+EAC **不**使用像 `NtQuerySystemInformation(SystemHandleInformation)` 這樣的 user-mode API：那些可以被 hook。它直接從 kernel 記憶體遍歷 kernel handle table：
 
 ```c
 // 對系統上的每個 process P：
@@ -80,7 +80,7 @@ if ((grantedAccess & SUSPICIOUS_ACCESS) && ownerProcess != gameProcess)
 
 EAC 維護一個合法開啟遊戲 handle 的 process 白名單：
 - Windows Error Reporting（`WerFault.exe`）
-- 防毒軟體（Intel/McAfee、Defender 等）— 透過可執行檔路徑 hash 比對
+- 防毒軟體（Intel/McAfee、Defender 等）：透過可執行檔路徑 hash 比對
 - NVIDIA overlay 系統（`nvcontainer.exe`、`nvoverlaycontainer.exe`）
 - Steam overlay（`GameOverlayRenderer64.dll` 父 process）
 
@@ -90,7 +90,7 @@ EAC 維護一個合法開啟遊戲 handle 的 process 白名單：
 
 ## 3. 低層 Handle Table 遍歷
 
-EAC 在內部直接存取 kernel 的 handle table 結構 — 和 `NtQuerySystemInformation(SystemHandleInformation)` 讀取的是同一個結構，但不經過 exported API。
+EAC 在內部直接存取 kernel 的 handle table 結構：和 `NtQuerySystemInformation(SystemHandleInformation)` 讀取的是同一個結構，但不經過 exported API。
 
 ### Handle Table 結構
 
@@ -118,7 +118,7 @@ EAC 透過以下方式遍歷這個表：
 2. 根據 `TableCode & 3` 遍歷三層表樹（`L1 → L2 → L3`）
 3. 對每個項目，解碼物件指標並與目標遊戲 EPROCESS 比對
 
-這是**純 kernel-mode 操作** — 沒有等效的 user-mode 方式可以在不被 hook 的情況下做到這件事。
+這是**純 kernel-mode 操作**：沒有等效的 user-mode 方式可以在不被 hook 的情況下做到這件事。
 
 ---
 
@@ -130,8 +130,8 @@ EAC 透過以下方式遍歷這個表：
 
 EAC 註冊了一個 process 建立 callback。當任何新 process 啟動時：
 1. 檢查 process 名稱/hash 是否在黑名單中
-2. 檢查 process 的**父 process** — 如果它是由已知的作弊啟動器生成的，標記它
-3. 檢查 process 的**數位簽名** — 在特定路徑下的未簽名可執行檔 = 可疑
+2. 檢查 process 的**父 process**：如果它是由已知的作弊啟動器生成的，標記它
+3. 檢查 process 的**數位簽名**：在特定路徑下的未簽名可執行檔 = 可疑
 4. 如果 process 隨後開啟遊戲 handle，開始監控
 
 ### WindowStation 和 Desktop 隔離繞過偵測
@@ -198,9 +198,9 @@ EAC 的 user-mode 元件透過 GDI 列舉偵測：
 
 ### 基於 DirectX/GDI Hook 的 Overlay
 
-一些 overlay hook 遊戲 process 內的 `IDXGISwapChain::Present`，直接使用遊戲的 GPU context 渲染。這讓它們對視窗列舉不可見 — 但這種技術需要 DLL 注入，所以屬於**內部作弊**偵測的範疇。
+一些 overlay hook 遊戲 process 內的 `IDXGISwapChain::Present`，直接使用遊戲的 GPU context 渲染。這讓它們對視窗列舉不可見：但這種技術需要 DLL 注入，所以屬於**內部作弊**偵測的範疇。
 
-### 近期值得注意的方向：不只看記憶體，也可能看輸出結果
+### 輸出層檢查：除了記憶體，也可能看畫面輸出
 
 近年的外部研究有提到，在某些 EAC 樣本中可以看到與 Win32k / GDI 相關的解析路徑，例如：
 
@@ -260,6 +260,6 @@ DMA（Direct Memory Access）攻擊使用第二個 PCIe 裝置透過 PCIe 讀取
 
 ## 導航
 
-- 上一篇：[函式位址對照表 — IDA 靜態分析結果](function_map.md)
-- 下一篇：[內部作弊與 DLL 注入器 — 技術分析](internal_cheats_and_injectors.md)
+- 上一篇：[函式位址對照表：IDA 靜態分析結果](function_map.md)
+- 下一篇：[內部作弊與 DLL 注入器：技術分析](internal_cheats_and_injectors.md)
 - 回主索引：[README.md](README.md)

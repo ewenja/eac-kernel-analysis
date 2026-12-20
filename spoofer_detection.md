@@ -1,8 +1,8 @@
-# HWID 收集與 Spoofer 偵測 — 技術分析
+# HWID 收集與 Spoofer 偵測：技術分析
 
 > 本文是 [EAC Kernel Driver 靜態分析](README.md) 系列的一部分。
 
-硬體封禁是 EAC 對連環作弊者的長期解決方案。整個系統依賴可靠地識別實體機器 — 不是帳號，不是 OS 安裝，是實際的硬體。這份文件拆解 EAC 讀取的每個硬體 ID 來源、它如何交叉比對不一致性，以及它如何在 spoofer driver 攔截查詢之前就抓到它們。
+硬體封禁是 EAC 對連環作弊者的長期解決方案。整個系統依賴可靠地識別實體機器：不是帳號，不是 OS 安裝，是實際的硬體。這份文件拆解 EAC 讀取的每個硬體 ID 來源、它如何交叉比對不一致性，以及它如何在 spoofer driver 攔截查詢之前就抓到它們。
 
 ---
 
@@ -60,7 +60,7 @@ ataPT.CurrentTaskFile[6] = 0xEC;  // ATA IDENTIFY DEVICE 命令
 // 韌體版本在 bytes [46..53]
 ```
 
-這繞過了 `WMI`、`IOCTL_STORAGE_QUERY_PROPERTY` 和 registry 路徑 — 這是一個**原始 ATA 命令**，很少有 spoofer 攔截它。
+這繞過了 `WMI`、`IOCTL_STORAGE_QUERY_PROPERTY` 和 registry 路徑：這是一個**原始 ATA 命令**，很少有 spoofer 攔截它。
 
 ### 來源 2：Storage Query Property（高層次）
 
@@ -132,9 +132,9 @@ composite_id = hash(
 ```
 
 複合值然後：
-1. **與伺服器對這個帳號的記錄比對** — 封禁查找
-2. **檢查內部一致性** — 如果 ATA 的磁碟序號與 storage query 不同，那就是 spoofer
-3. **檢查已知的假值模式** — 全零序號、重複值、可疑的短字串
+1. **與伺服器對這個帳號的記錄比對**：封禁查找
+2. **檢查內部一致性**：如果 ATA 的磁碟序號與 storage query 不同，那就是 spoofer
+3. **檢查已知的假值模式**：全零序號、重複值、可疑的短字串
 
 來源之間的任何不一致本身就是**偽造活動的強烈訊號**，即使個別的假值看起來合理。
 
@@ -142,14 +142,14 @@ composite_id = hash(
 
 ## 4. 偵測 Spoofer Driver 本身
 
-EAC 抓 spoofer 最可靠的方式不是檢查 ID — 而是在 **kernel 中找到 spoofer driver**。
+EAC 抓 spoofer 最可靠的方式不是檢查 ID：而是在 **kernel 中找到 spoofer driver**。
 
 ### 為什麼 Spoofer 需要 Driver
 
 要攔截對磁碟/NDIS driver 的 kernel-mode IOCTL 呼叫，spoofer **必須**載入自己的 kernel driver。在現代 Windows（有 Driver Signature Enforcement）中，這需要：
 - **洩漏/被盜的 WHQL 憑證**（Microsoft 明確撤銷這些）
-- **BYOVD 攻擊** — 利用合法簽名但有漏洞的 driver 來載入未簽名程式碼
-- **測試簽名模式** — 在 UEFI 變數中留下 `BcdBootMgr.TestSigningEnabled` 旗標
+- **BYOVD 攻擊**：利用合法簽名但有漏洞的 driver 來載入未簽名程式碼
+- **測試簽名模式**：在 UEFI 變數中留下 `BcdBootMgr.TestSigningEnabled` 旗標
 
 EAC 三個都檢查：
 
@@ -236,16 +236,16 @@ GPU spoofer 通常在 DXGI / 顯示 driver 層面運作。EAC 的偵測方式：
 
 ## 8. SMBIOS 韌體 Spoofer 偵測
 
-SMBIOS spoofer 在 EAC 讀取之前修改韌體表，通常透過 hook `NtQuerySystemInformation` 來做到。但 EAC 從 **kernel mode** 使用直接 syscall 或內部 API 呼叫這個 — 繞過任何 user-mode hook。
+SMBIOS spoofer 在 EAC 讀取之前修改韌體表，通常透過 hook `NtQuerySystemInformation` 來做到。但 EAC 從 **kernel mode** 使用直接 syscall 或內部 API 呼叫這個：繞過任何 user-mode hook。
 
 要抓 kernel-mode SMBIOS hook，EAC：
 1. 透過加密分派使用 `NtQuerySystemInformation(SystemFirmwareTableInformation)` 讀取韌體表
 2. **同時**透過 `MmMapIoSpace` 或類似方式從實體記憶體讀取原始 ACPI/SMBIOS 資料
-3. 比對兩次讀取 — 如果它們不同，表在傳輸過程中被修改了
+3. 比對兩次讀取：如果它們不同，表在傳輸過程中被修改了
 
 EAC 特別驗證的 SMBIOS 欄位：
-- **System UUID（Type 1，偏移 8）**：16-byte RFC 4122 UUID — 必須唯一且非零
-- **Board Serial（Type 2，偏移 4）**：ASCII 字串 — 與已知假值比對（"To be filled by O.E.M."、"None"、空字串）
+- **System UUID（Type 1，偏移 8）**：16-byte RFC 4122 UUID：必須唯一且非零
+- **Board Serial（Type 2，偏移 4）**：ASCII 字串：與已知假值比對（"To be filled by O.E.M."、"None"、空字串）
 - **Chassis Asset Tag（Type 3，偏移 8）**：spoofer 常常忽略這個
 
 ---
@@ -301,10 +301,10 @@ EAC 使用多個訊號來偵測新建立的虛擬機器設置：
 ### 什麼讓硬體封禁難以繞過
 
 EAC 的複合 hash 包含**極難同時偽造的來源**：
-- ATA 序號（硬體晶片 — 需要實體修改才能更改）
-- SMBIOS UUID（BIOS 晶片 — 需要重新燒錄）
-- GPU PCI 實例（PCIe config space — 軟體無法存取）
-- 永久 MAC（硬體熔絲 — 沒有韌體修改無法更改）
+- ATA 序號（硬體晶片：需要實體修改才能更改）
+- SMBIOS UUID（BIOS 晶片：需要重新燒錄）
+- GPU PCI 實例（PCIe config space：軟體無法存取）
+- 永久 MAC（硬體熔絲：沒有韌體修改無法更改）
 
 對有決心的 spoofer 開發者來說，更改一兩個是可行的，但在不觸發跨來源不一致偵測的情況下**同時**更改所有來源極其困難。
 
@@ -312,6 +312,6 @@ EAC 的複合 hash 包含**極難同時偽造的來源**：
 
 ## 導航
 
-- 上一篇：[遙測封包逐欄位分析 — 技術整理](telemetry.md)
-- 下一篇：[函式位址對照表 — IDA 靜態分析結果](function_map.md)
+- 上一篇：[遙測封包逐欄位分析：技術整理](telemetry.md)
+- 下一篇：[函式位址對照表：IDA 靜態分析結果](function_map.md)
 - 回主索引：[README.md](README.md)

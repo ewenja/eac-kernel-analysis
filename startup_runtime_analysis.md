@@ -1,4 +1,4 @@
-# EasyAntiCheat_EOS.sys 啟動路徑觀察 — Runtime 補充筆記
+# EasyAntiCheat_EOS.sys 啟動路徑觀察：Runtime 補充筆記
 
 > 這份筆記整理的是一篇 2026-05-08 的社群 runtime 觀察文，主題是 **EasyAntiCheat_EOS.sys 在啟動時到底做了哪些事**。  
 > 它不是我們自己動態 trace 出來的結果，所以本文會刻意把內容分成：
@@ -185,11 +185,9 @@ EAC 不只是後面在跑 HWID / anti-VM，
 
 ---
 
-## 4. 關於你提到的 `0xC5`，我的看法
+## 4. `0xC5` 查詢的意義
 
-你說最有趣的是 `0xC5` 這條，我也同意，它很值得注意。
-
-### 為什麼這條特別值得看
+### 為什麼要單獨看這一條
 
 因為如果 EAC 真的會去查一個和 **hypervisor shared page** 相關的系統資訊，
 那代表它不是只靠：
@@ -274,6 +272,6 @@ EAC 不只是後面在跑 HWID / anti-VM，
 
 ## 導航
 
-- 上一篇：[Apex dump 工具筆記 — `CApexDumpWasm`](apex_dump.md)
+- 上一篇：[Apex dump 工具筆記：`CApexDumpWasm`](apex_dump.md)
 - 下一篇：[EAC Kernel Driver 靜態分析筆記](README.md)
 - 回主索引：[README.md](README.md)

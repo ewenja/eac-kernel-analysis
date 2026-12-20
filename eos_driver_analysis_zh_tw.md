@@ -67,18 +67,18 @@
 
 | 面向 | 內容 |
 |---|---|
-| KEVLAR — Windows 環境 | 補上建模的 kernel state、行程、模組、registry、檔案、裝置與硬體回應，讓 EOS 能看到一個「講得通」的環境 |
-| KEVLAR — Kernel API | 補實作缺的呼叫，並修正結構、回傳值、輸出緩衝、handle 與物件生命週期 |
-| KEVLAR — Memory | 修正權限、lazy page 載入、行程掛載、physical-memory alias，以及不同映射之間的一致性 |
-| KEVLAR — Scheduling | 修正 worker 執行、阻塞等待、週期 timer、跨處理器 callback 與卸載順序 |
-| KEVLAR — CPU 行為 | 新增或修正特權指令、MSR、debug state、效能計數器、processor tracing、例外投遞 |
-| KEVLAR — Virtual time | 讓時戳、共享時鐘與排程 deadline 一致（含依時間而定的初始化行為） |
-| KEVLAR — OS 互動 | 實作 callback 投遞，修正 registry 通知、IRP dispatch/completion、cancellation 與 storage 回應 |
-| KEVLAR — 加速調查 | 降低 mapping／hook 開銷、加上受控最佳化；**durable checkpoint 仍未實作** |
-| Unicorn — 正確性 | 修正 AVX/SSE state、upper vector lanes、`PUSHF`、`CR8`、delivered-exception state 與時戳觀測邊界 |
-| Unicorn — 觀測與效能 | 加上 MSR hook、branch stepping、instruction-retirement 觀測；最佳化 memory-map 查找 |
+| KEVLAR：Windows 環境 | 補上建模的 kernel state、行程、模組、registry、檔案、裝置與硬體回應，讓 EOS 能看到一個「講得通」的環境 |
+| KEVLAR：Kernel API | 補實作缺的呼叫，並修正結構、回傳值、輸出緩衝、handle 與物件生命週期 |
+| KEVLAR：Memory | 修正權限、lazy page 載入、行程掛載、physical-memory alias，以及不同映射之間的一致性 |
+| KEVLAR：Scheduling | 修正 worker 執行、阻塞等待、週期 timer、跨處理器 callback 與卸載順序 |
+| KEVLAR：CPU 行為 | 新增或修正特權指令、MSR、debug state、效能計數器、processor tracing、例外投遞 |
+| KEVLAR：Virtual time | 讓時戳、共享時鐘與排程 deadline 一致（含依時間而定的初始化行為） |
+| KEVLAR：OS 互動 | 實作 callback 投遞，修正 registry 通知、IRP dispatch/completion、cancellation 與 storage 回應 |
+| KEVLAR：加速調查 | 降低 mapping／hook 開銷、加上受控最佳化；**durable checkpoint 仍未實作** |
+| Unicorn：正確性 | 修正 AVX/SSE state、upper vector lanes、`PUSHF`、`CR8`、delivered-exception state 與時戳觀測邊界 |
+| Unicorn：觀測與效能 | 加上 MSR hook、branch stepping、instruction-retirement 觀測；最佳化 memory-map 查找 |
 
-換句話說：**這套模擬環境本身就是被大量補強過的作品**；清單上沒寫的，就是它當時還做不到的事 ——
+換句話說：**這套模擬環境本身就是被大量補強過的作品**；清單上沒寫的，就是它當時還做不到的事，
 這也解釋了為什麼「modeled response」這條界線一直要強調。
 
 ### 三種證據，不要混在一起看
@@ -204,7 +204,7 @@ CPU vendor / signature
   （DMAR/IVRS 開了 IOMMU 設定的檢視路徑，但沒有取回最終判定）
 - HPET `0xFED00000`（value `0x0429B17F8086A201`）、local APIC `0xFEE000F0`（value `0x1FF`）
 - MMIO 觀察 6,118 筆（6,116 筆 `fixture=none`）、I/O-space map/unmap 各 2,298、physical-copy 操作 9,056
-  —— 作者提醒：大部分被歸類成 MMIO 的紀錄，其實只是透過 coherent physical alias 讀到的普通位元組，不是硬體暫存器
+，作者提醒：大部分被歸類成 MMIO 的紀錄，其實只是透過 coherent physical alias 讀到的普通位元組，不是硬體暫存器
 
 ### 5. 從 GPU 物件到「加密紀錄掛上受保護 list」
 
@@ -305,7 +305,7 @@ CR3 read/reload、替代頁表根實驗、APIC 效能中斷屏蔽
 
 EOS 會把 `eos.sys + 0x237A00` 暫時寫進 `win32kbase.sys + 0x28E058`（原始 store：`0294984A  mov qword ptr [r10], r11`），
 大約 **0.5000021 虛擬秒**之後原本的 0 值就回來了。對應 Windows 映像的 `LeaveCrit` 常式會載入這個 slot、
-檢查是否為 null，然後在非空時透過 Control Flow Guard helper 分派過去 —— 這解釋了為什麼一個放在那裡的資料指標
+檢查是否為 null，然後在非空時透過 Control Flow Guard helper 分派過去，這解釋了為什麼一個放在那裡的資料指標
 會變成執行 hook。作者同時劃了界線：**沒有觀察到 `LeaveCrit` 真的透過該指標被呼叫**，
 而且半秒的存活時間也不足以稱它為「常駐 hook」。
 
@@ -314,7 +314,7 @@ EOS 會把 `eos.sys + 0x237A00` 暫時寫進 `win32kbase.sys + 0x28E058`（原�
 EOS 的 kernel-call catalog 裡**零筆**名為 `RtlVirtualUnwind`、`RtlWalkFrameChain`、`RtlCaptureStackBackTrace`、
 `RtlLookupFunctionEntry`、`RtlCaptureContext` 的呼叫；C317 那 5 筆 unwind 紀錄來自 KEVLAR 的例外分派器。
 作者保留「可能是自製 inline walker」的可能，但明說現有證據不足以成立。
-（`RtlVirtualUnwind` 這個名字出現在 EOS 解析的 `um.exe` / `conhost.exe` import 清單裡 ——
+（`RtlVirtualUnwind` 這個名字出現在 EOS 解析的 `um.exe` / `conhost.exe` import 清單裡，
 那是它在讀別人的 import table，不是在呼叫這個函式。）
 
 這兩點特別放在這裡，是因為它們正好是本 repo [detection_methods.md](detection_methods.md) 與
