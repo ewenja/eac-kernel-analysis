@@ -63,6 +63,7 @@
 | [apex_dump.md](apex_dump.md) | Apex PE dump 與 offset 萃取工具筆記（與 EAC 本體分析分開） |
 | [eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md) | EAC / EOS 與 EA Javelin（EAAC）的保護模型與分析難度對照 |
 | [echo-detections/README.md](echo-detections/README.md) | Echo Tool (`v7.6.8`) 偵測規則與分析文件（非 EAC） |
+| `battleye-analysis/`（repo 根目錄） | BattlEye 核心驅動 `BEDaisy.sys` 與 `BEClient_x64.dll` 分析筆記 |
 | [CHANGELOG.md](CHANGELOG.md) | 更新紀錄 |
 
 ---
