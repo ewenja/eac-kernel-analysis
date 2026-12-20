@@ -6,11 +6,29 @@
 
 ---
 
+## 2026-12-20
+
+### 新增
+
+- 新增 [eac_tpm_usage_zh_tw.md](eac_tpm_usage_zh_tw.md)：Rust 執行期間攔截到的 TPM IOCTL 流程。
+- 新增 [hwid_and_manual_map_h1_zh_tw.md](hwid_and_manual_map_h1_zh_tw.md)：`h1.sys` 反虛擬化後的 9 大 HWID 蒐集面與 7 層手動映射偵測。
+- 新增 [eac_hwid_and_traces_zh_tw.md](eac_hwid_and_traces_zh_tw.md)：偵測項目總表、HWID 識別碼與系統殘留痕跡。
+- 新增 [eos_driver_probes_and_sites_zh_tw.md](eos_driver_probes_and_sites_zh_tw.md)：Fortnite `eos.sys` 平台探針、CPU 檢查與 API 呼叫點 RVA 附錄。
+- 新增 [echo-detections/README.md](echo-detections/README.md)：Echo Tool (`v7.6.8`) 偵測規則與分析文件（非 EAC 補充）。
+
+### 修改
+
+- 改寫 [README.md](README.md) 與 [eac_beginner_report_zh_tw.md](eac_beginner_report_zh_tw.md)，以初學者容易理解的方式重整內容並保留完整技術細節。
+- 清理 [eac_tiers_and_community_signal_zh_tw.md](eac_tiers_and_community_signal_zh_tw.md) 與各文件中的作者名稱、本機路徑與外部貼文網址。
+- 移除不適合公開的草稿檔案。
+
+---
+
 ## 2026-09-25
 
 ### 修改
 
-- **不再收錄原文，改為只放來源清單。** 原本放在資料夾內的逐字封存已移出發布範圍（移到 repo 根目錄的 `_sources_unpublished/`，本機保留供查證），改以 [SOURCES.md](SOURCES.md) 列出作者、時間、網址與用到的部分；相關連結與用語一併更新。這樣發布的內容就是自己的整理與判讀，不含轉貼。
+- 移除原文逐字封存，只保留整理後的技術分析與判讀。
 
 ### 新增
 

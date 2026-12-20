@@ -1,7 +1,6 @@
 # EA Javelin Anti-Cheat — 研究整理
 
-> **免責聲明：** 這個資料夾只做安全研究與教育用途。內容整理自公開技術報告，
-> 技術敘述以原始報告為準；出處請看 [SOURCES.md](SOURCES.md)。
+> **免責聲明：** 這個資料夾只做安全研究與教育用途。技術內容依公開資料交叉整理。
 > **這裡沒有作弊程式，也沒有任何繞過手法。** 商標歸各自所有者。
 
 ---
@@ -28,7 +27,6 @@
 | [`javelin_analysis_zh_tw.md`](javelin_analysis_zh_tw.md) | **主文**：載入鏈、Griffin、Secure Boot 的兩次檢查、E111 錯誤表、packer30、ARM64/CHPEv2、核心驅動、使用者模式的解密擷取與反虛擬化 |
 | [`apex_migration_zh_tw.md`](apex_migration_zh_tw.md) | Apex 換用 Javelin：官方說法與我們的判讀分開寫，附「上線後可以看什麼」 |
 | [`eac_vs_javelin_zh_tw.md`](eac_vs_javelin_zh_tw.md) | **跨產品對照**：EAC 與 Javelin 的保護模型、成本、可重現性放在同一張表比 |
-| [`SOURCES.md`](SOURCES.md) | **資料來源清單**：作者、時間、網址與各來源用到的部分 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 本資料夾的更新紀錄 |
 
 ---
@@ -38,10 +36,7 @@
 1. **先看** [`javelin_analysis_zh_tw.md`](javelin_analysis_zh_tw.md)。它是唯一有技術內容的一篇，
    開頭有「先讀這段」（前置研究）和「它是怎麼被載進去的」，沒讀過原始報告也跟得上。
 2. **再看** [`eac_vs_javelin_zh_tw.md`](eac_vs_javelin_zh_tw.md)，把兩套反作弊放在一起比。
-3. **然後看** [`apex_migration_zh_tw.md`](apex_migration_zh_tw.md) —— 2026-09-29 之後，Apex 就是最大的
-   Javelin 部署之一了。
-4. **想知道數字從哪來**就看 [SOURCES.md](SOURCES.md)，裡面有每個來源的網址；
-   本機也留了擷取當下的快照可以核對。
+3. **然後看** [`apex_migration_zh_tw.md`](apex_migration_zh_tw.md)。2026-09-29 之後，Apex 成為主要的 Javelin 部署之一。
 
 ---
 
@@ -49,11 +44,9 @@
 
 | 主題 | 時間 | 性質 |
 |---|---|---|
-| EA Javelin analysis and devirtualization | 2026-09-21 | 技術研究 |
-| Apex will switch to EA Javelin Anticheat | 2026-09-25 | 消息轉述 |
-| Javelin Journey | 2025-09 起連載 | 前置研究 |
-
-外部參考：Mowokuma 的 Griffin Notes（GitHub）—— 主文作者建議先讀那份筆記。
+| EA Javelin 靜態分析與反虛擬化 | 2026-09-21 | 技術研究 |
+| Apex 遷移至 EA Javelin | 2026-09-25 | 消息整理 |
+| 前期載入器與字串研究 | 2025-09 起 | 前置研究 |
 
 ---
 

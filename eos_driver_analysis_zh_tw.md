@@ -1,7 +1,6 @@
 # EOS kernel driver：硬體身分、遙測與 CPU 探針
 
-> **免責聲明：** 這裡只做安全研究與教育用途。內容是整理自公開技術報告的執行時觀察，
-> 出處集中在下方「來源資訊」。這裡沒有作弊程式，也沒有任何繞過手法。
+> **免責聲明：** 這裡只做安全研究與教育用途。內容整理自執行時追蹤觀察，不包含作弊程式或繞過手法。
 
 ---
 
@@ -16,8 +15,7 @@
 哪個 RVA 讀了什麼、資料被編碼進哪個結構、用什麼演算法加密、掛在哪條 list 上、什麼時候釋放。
 本 repo 原本都是靜態分析，這一篇剛好補上「**同一條路徑在執行時長什麼樣子**」。
 
-- 來源清單：[SOURCES.md](SOURCES.md)
-- 原始報告：<https://www.unknowncheats.me/forum/anti-cheat-research/772181-inside-eac-eos-driver-hardware-identity-collection-kernel-telemetry-cpu-probes.html>
+- 完整探針、組語與呼叫點附錄：[eos_driver_probes_and_sites_zh_tw.md](eos_driver_probes_and_sites_zh_tw.md)
 
 ---
 
@@ -25,16 +23,11 @@
 
 | 項目 | 內容 |
 |---|---|
-| 標題 | *Inside EAC/EOS driver: hardware identity collection, kernel telemetry and CPU probes* |
-| 作者 | `lauralex` |
-| 來源 | #772181 |
-| 發表時間 | 主文 2026-09-15；更新 2026-09-17；補充章節 2026-09-22（GMT） |
-| 規模 | 4 頁、72 篇；整理時最後活動為 2026-09-24 |
 | 分析對象 | `eos.sys`（Fortnite 版本），x64，44,666,520 bytes，Entry RVA `0x2594F8` |
 | 樣本 SHA-256 | `020d5da6b881408ced33be09b92dc45e12e641b8b3c91f3a327429e5027fef74` |
-| 方法 | 自製模擬器 KEVLAR（作者 `lolz5465az`）＋授權擷取 ＋ 舊 kernel dump ＋ 建模狀態 |
-| 規模 | 1,800 秒穩態觀察、8,538 萬筆事件、作者自述超過 1 TB log |
-| 後續 | 作者預告 pt. 2 會轉向 user-mode 服務（`EasyAntiCheat_EOS.exe`）與手動映射進遊戲的 EOS payload |
+| 方法 | 模擬環境 KEVLAR（搭配授權擷取、舊 kernel dump 與建模狀態） |
+| 規模 | 1,800 秒穩態觀察、8,538 萬筆事件（主 run C317） |
+| 整理日期 | 2026-09-22 版本 |
 
 ---
 
@@ -110,8 +103,7 @@
 | **C388 / C399** | 短時間診斷型 run（PCI 回應消費者、早期 comparator 的對照） |
 | **C401c / C402** | 帶「還原的歷史 PiDDB cache」的 run（注意：開機條件與主 run 不同） |
 
-另外作者自己註明：**這份 writeup 是 AI 協助撰寫的**（原句：*AI-written*），
-資料本身來自他的追蹤與 log。這件事不影響資料，但會影響你對行文精確度的期待。
+詳細的 PCI/ACPI/CPU 探針與呼叫點清單已拆成獨立附錄：[eos_driver_probes_and_sites_zh_tw.md](eos_driver_probes_and_sites_zh_tw.md)。
 
 ---
 
@@ -391,7 +383,7 @@ kernel-image 通知覆蓋、憑證／信任決策邏輯、正常 user-mode IOCTL
 
 一份研究值不值得讀，不只看作者說了什麼，也看別人怎麼挑戰它：
 
-- 有回覆者（`alexanderyy`，2026-09-16）主張真實環境下 EAC 會用 `RtlVirtualUnwind` 與
+- 有討論主張真實環境下 EAC 會用 `RtlVirtualUnwind` 與
   `RtlLookupFunctionEntry` 做 hook 檢查（連 EPT hook 都能抓），懷疑 KEVLAR 沒收到這些呼叫，
   並附上 Rust 版 EAC 的 RVAs。
 - 作者的回覆（貼文編號 **4801129** / **4801141**）比一般摘要寫得具體，值得完整看一次：
@@ -444,15 +436,9 @@ kernel-image 通知覆蓋、憑證／信任決策邏輯、正常 user-mode IOCTL
 
 ## 參考資料
 
-資料來源清單（作者、時間、網址、用到的部分）：
-
-- [SOURCES.md](SOURCES.md) — 作者、時間、網址，以及各來源用到的部分
-  - 本文引用的來源編號（`4800440` KEVLAR 改造清單、`4800179` AI 刪過內容、`4801129`／`4801141` unwinder 討論）都用本機快照核對過
-  - 原文不收錄在本資料夾；要對照請連到上面的網址
-
-原始出處：
-
-- <https://www.unknowncheats.me/forum/anti-cheat-research/772181-inside-eac-eos-driver-hardware-identity-collection-kernel-telemetry-cpu-probes.html>
+- [eos_driver_probes_and_sites_zh_tw.md](eos_driver_probes_and_sites_zh_tw.md)：完整探針、組語片段與 API 呼叫點對照
+- [eac_tpm_usage_zh_tw.md](eac_tpm_usage_zh_tw.md)：Rust 實測攔截的 TPM 呼叫流程
+- [hwid_and_manual_map_h1_zh_tw.md](hwid_and_manual_map_h1_zh_tw.md)：`h1.sys` 反虛擬化與手動映射偵測
 
 ---
 

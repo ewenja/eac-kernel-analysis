@@ -1,0 +1,1149 @@
+# Signed Echo rules — complete rule index (all 1089 rules)
+
+Every rule of the signed Echo rules bundle (`/tool/detection/rules`, version `538e7c2d`), rendered to plain English.
+Wire ids (`w`) rotate per delivery. Raw + enriched JSON: `layers/01_signed_echo_rules/rules.json` and `rules_enriched.json`.
+
+| Category | Rules | generic | minecraft |
+|---|---|---|---|
+| Process memory string | 523 | 417 | 106 |
+| Browser / web history | 370 | 265 | 105 |
+| YARA-X hit | 86 | 35 | 51 |
+| Overlay window | 28 | 26 | 2 |
+| Browser profile | 2 | 2 | 0 |
+| Go-coded check | 80 | 74 | 6 |
+| **Total** | **1089** | | |
+
+## Process memory string — 523 rules
+
+### generic (417)
+
+- `e000d766bada9211984e8` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:0099642a6d954380", "xxh:9c131b8770522f7b", "xxh:b8484962d16fca96", "xxh:718a3e4c31b79de1", "xxh:4c62e0ed33251aee", "xxh:bd24d858fefe7d59", "xxh:cc0932b3557774a0"]
+- `e002acc476833fc73bf24` · generic · windows — process == "svc:dps" AND memory string contains "2018/11/03:02:34:55"
+- `e0047e4592799f77e5d06` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:6f5f4836fc8b9c69", "xxh:dde4adf09a8c088a", "xxh:de030fd98a297b4c"]
+- `e010bf1d5743ee120fb17` · generic · windows — process == "svc:dps" AND memory string contains "2019/03/03:22:06:42"
+- `e012f15342f0cc2ca93ca` · generic · windows — process == "svc:dps" AND memory string contains "2019/08/28:08:48:48"
+- `e0134d7036ef367e668a1` · generic · windows — process == "svc:dps" AND memory string contains any of 13: ["2019/10/04:17:19:54", "2019/10/06:20:22:46", "2019/10/07:19:27:30", "2019/10/31:21:32:32", "2019/11/01:17:59:39", "2019/11/06:23:38:27", "2019/11/08:23:33:58", "2019/11/22:20:21:37", "2019/11/24:18:42:59", "2020/03/17:20:34:34", "2020/05/29:06:27:30", "2020/07/22:23:28:56", "2047/05/13:05:54:00"]
+- `e015d88819c6084d49103` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:12ce414dc7cbb010"
+- `e01d207b917f80f1f7c74` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:7f2a88b430b55ea6", "xxh:9f264cf2db8725b2", "xxh:8e8ad350803ea171", "xxh:1f064b8286646e39", "xxh:314571fc6aba9d35", "xxh:d055c4b157e2e2e4", "xxh:fbf5df0faa016d73"]
+- `e02064b94b8448649299f` · generic · windows — process == "svc:dps" AND memory string contains "2018/10/01:19:16:16"
+- `e020a92d4c6ebf46c92b1` · generic · windows — process == "svc:dps" AND memory string contains "2103/09/19:02:01:47"
+- `e026223a94596bcb2e68e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:b4385a9841a2f537", "xxh:06b5d03d72a72ccf", "xxh:02db300e5ed09c99"]
+- `e027e0d544603c62893f4` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:b3c6cf025553fd26", "xxh:eb53f4f8192d8674", "xxh:e064c37b7c6327fd", "xxh:0e948195477f34c7"]
+- `e033f18abefb0e6273dbf` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:a60ab55e197b8a92", "xxh:b45be2e912642bc0", "xxh:575ac77bb2098d67", "xxh:9e8bda7c7994b7a2", "xxh:df700f67930614cd"]
+- `e040bf7844aa92803f083` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:794bf3a4ce856ee8", "xxh:2f73088e55d8d3eb"]
+- `e0474a8928fcb5e233310` · generic · windows — process == "svc:dps" AND memory string contains any of 6: ["2019/06/29:22:00:28", "2019/10/12:04:46:42", "2019/10/12:04:46:42", "2020/01/22:08:09:26", "2020/06/16:03:13:43", "2020/06/22:10:32:38"]
+- `e05107fedcfcc78f37d76` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:c6b55342d75eadf5", "xxh:6234423e4df8a3b0", "xxh:f4b6a32fc481c529", "xxh:c1f30ae85a22b362"]
+- `e051edc3e6ebeec3199bf` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:188a93b941dd70ba", "xxh:48976aaaf0f29c58", "xxh:91e0c1eb368be3cb", "xxh:197ff4b80f55b001", "xxh:1077931a921229e6", "xxh:1fac494b625bc5a8", "xxh:70b099d3b636869b"]
+- `e0a15980c69e8c4d0daf9` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:d48999c3c4bb2772", "xxh:6861f9e939c92f07", "xxh:a2553d06259c5a04", "xxh:852492464ed7f909", "xxh:0f999c892692620e"]
+- `e0a759854246ab10ef301` · generic · windows — process == "svc:dps" AND memory string contains "2019/09/29:10:31:32"
+- `e0b69ad155000c6508b0b` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:90122dce6f478522", "xxh:d5545ebe6f48c2b6", "xxh:88b744513a13bc24", "xxh:db77b104e69d930b", "xxh:318b2b98568f437d"]
+- `e0baf647b9915a57bbbf1` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:d87b82af4df4f18f", "xxh:9f1fec55498d6cf9", "xxh:4db3596b149f6747", "xxh:d04020d0d78851b0", "xxh:c9cf2871ba741c33"]
+- `e0bed6045e3bd671d9815` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 6: ["xxh:15b86b70745722bc", "xxh:54f9748a4a771fd6", "xxh:8030614aea852af7", "xxh:0bf77c61301ff0ec", "xxh:36edaedf4471ff1a", "xxh:e337b9fa591a05bc"]
+- `e0c8da9033c9939c08522` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2020/04/19:14:54:10", "2020/04/03:17:34:47", "2020/04/17:11:30:16"]
+- `e0d00f6bb4188b8550b40` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 34: ["xxh:86252aa9dc178675", "xxh:2d5c566d1a21580e", "xxh:8a858bff6e6cba66", "xxh:e1aef41a4076c8d6", "xxh:0d9831ac3f003f32", "xxh:ecfca8323c4eb37d", "xxh:0401304c66f8f5f3", "xxh:37a2089327a6fa70", "xxh:0b1a1c41108fbfc6", "xxh:cf3df38ec3bcf6bf", "xxh:966e8027a796579a", "xxh:fdf1e96256f6b47c", "xxh:4fa9ed66a3056173", "xxh:855ec085727e1d07", "xxh:d4f1131c8bb4672a", "xxh:f69fb7352466ffdd", "xxh:094b43120a0c806f", "xxh:92e7537da6355436", "xxh:3d68461054a1c80f", "xxh:f3429ecaa0e6a450", "xxh:f9feb71281624be2", "xxh:f36728833a6477cf", "xxh:b23d13b69b798b04", "xxh:1086d2beb2818db6", "xxh:236e6a88d671734f", "xxh:32cbfa6f133d8e93", "xxh:7d4ef0bda664256b", "xxh:9fda565329388a4f", "xxh:a4909fe10f22e34b", "xxh:9cad60f6c9216176", "xxh:7165847e26cb3d99", "xxh:beb20e0d30aa415d", "xxh:9cad60f6c9216176", "xxh:a1990a503ade6634"]
+- `e0d0ea9185ebcf8dc3f42` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 30: ["xxh:ae045bb910003f68", "xxh:c53967bcfb275bc9", "xxh:04a659dc5fe0f476", "xxh:58db31b4be80a666", "xxh:7aba2ddcd06329cc", "xxh:b79f3db2bb30eec0", "xxh:7aba2ddcd06329cc", "xxh:b79f3db2bb30eec0", "xxh:f40dbc288088e8fe", "xxh:4d52c92e3a1cd754", "xxh:48f79c4f9eeed1d6", "xxh:dd94f1804c579d26", "xxh:911dd74ed99e46e5", "xxh:0d422f2a096b20c4", "xxh:deef3cc3fc9c8c62", "xxh:de3b007a8ccef619", "xxh:2fae873f4a597df7", "xxh:19ff79e2dfa880cd", "xxh:1c110c2249906664", "xxh:fc639b842c284d79", "xxh:41d22391f43bc2b2", "xxh:2ca2e230730396ef", "xxh:a5290b65499e13f0", "xxh:02b522bb76041059", "xxh:4f706c56a33e82d2", "xxh:d9282d3ab742ac2c", "xxh:47e1ecb7472170f0", "xxh:68426e4e026a3a68", "xxh:d1f7b5354a484b11", "xxh:558a2c33b7ef0f35"]
+- `e0e52f5a646e212371d4d` · generic · windows — process == "svc:dps" AND memory string contains "2022/03/27:18:48:08"
+- `e0fcbc82895db1cf83d4a` · generic · windows — process == "svc:dps" AND memory string contains "2056/05/25:06:57:41"
+- `e1105341863d5799d2d61` · generic · windows — process == "svc:dps" AND memory string contains "2021/03/16:09:52:22"
+- `e11237528f372e4c30945` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:e075769b85566c81", "xxh:85922c4e12e8f99b", "xxh:df46eaab90f0b24c", "xxh:26b622dfa1ef035b"]
+- `e11899c180fa7767e37d1` · generic · windows — process == "svc:dps" AND memory string contains "2022/06/22:21:06:50"
+- `e11c295aca8c7f201eb65` · generic · windows — process == "svc:dps" AND memory string contains "2019/08/08:12:21:09"
+- `e13f6351b60e2a03a9a4c` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:8aed0b2bb65a4365"
+- `e13ffb584077c657f1d69` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:1169fdbb538a94ce", "xxh:50a9ee613dfcf9dd", "xxh:3105384f4801e028", "xxh:677978f49651acd7"]
+- `e143f61a0b4237c1d38c1` · generic · windows — process == "svc:dps" AND memory string contains any of 5: ["2013/01/31:04:50:37", "2013/01/02:22:55:29", "2019/09/14:22:06:03", "2018/08/01:02:02:33", "2018/04/23:05:23:49"]
+- `e1497b7c50f7057df54b0` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:86529d7ffbc875db", "xxh:0ff9a168343713b7", "xxh:63040f7176553e87"]
+- `e15063ee0a7498f14e816` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 13: ["xxh:f5154bed12b36cd3", "xxh:7401c84dc7a5e66d", "xxh:a6d41181e980f997", "xxh:e3bf69a996e39ad4", "xxh:0ae7d7afc4279434", "xxh:3143494348953ec2", "xxh:dae11bedaa8c501c", "xxh:9e4213c8eb462f6c", "xxh:f7f0ad59bfde6048", "xxh:8a52e807deea0cfb", "xxh:a6e616d2a028090a", "xxh:0c50ec03c8ec854e", "xxh:71df16eab27aa740"]
+- `e161d3ed84b43e0c3778d` · generic · windows — process == "svc:diagtrack" AND memory string contains any of 38: ["reg delete hkey_current_user\\software\\microsoft\\windows\\currentversion\\explorer\\runmru /va /f", "start /MIN cmd.exe /C \"del %windir%\\Prefetch", "fsutil usn createjournal m=2147483648 a=1 C:\\", "cmd.exe /C \"del %windir%\\Prefetch", ".pf /f /q >nul & reg delete", "fsutil usn deletejournal", "fsutil usn deletejournal /d c:", "fsutil usn deletejournal /d d:", "fsutil usn deletejournal /d e:", "fsutil usn deletejournal /d f:", "/c ping 1.1.1.1 -n 1 -w 3000 > nul & del /f /q", "/c ipconfig /flushdns", "ipconfig/flushdns", "ipconfig /flushdns", "fsutil deletejournal", "fsutil usn createjournal m=2147483648 a=1 C", "vssadmin delete shadows /for=c: /all", "del /s /q C:\\Windows\\Prefetch\\*.pf", "del /s /q C:\\Users\\%USERNAME%\\AppData\\Local\\Temp\\*", "del /f /s /q %APPDATA%\\Microsoft\\Windows\\Recent\\*", "del /f /s /q %APPDATA%\\Microsoft\\Windows\\Recent\\AutomaticDestinations\\*", "del /f /s /q %APPDATA%\\Microsoft\\Windows\\Recent\\CustomDestinations\\*", "wevtutil cl Application", "wevtutil cl Security", "wevtutil cl System", "wevtutil el | ForEach-Object { wevtutil cl \"$_\" }", "reg delete HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU /f", "reg delete HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs /f", "del /s /q C:\\Windows\\Temp\\*", "cleanmgr /sagerun:1", "rd /s /q C:\\$Recycle.Bin", "rd /s /q C:\\Windows\\Temp", "net stop EventLog", "sc config EventLog start= disabled", "sc stop EventLog", "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" /v ClearPageFileAtShutdown /t REG_DWORD /d 1 /f", "powercfg -h off", "cmd /c del \"%~f0\""]
+- `e168d38d83a62db487a19` · generic · windows — process == "svc:dps" AND memory string contains "2019/08/19:19:01:21"
+- `e17147d7736539a4323ec` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 22: ["xxh:b64506ade3103478", "xxh:4428a0e5d46bd244", "xxh:ddeb7e28c61b5550", "xxh:2b2b477bccce5145", "xxh:4bfc81a215e71b61", "xxh:ab4451c808260eb9", "xxh:572ebe0a9f58dc65", "xxh:36fd284a83d5bdff", "xxh:6d8a4b57a0de5715", "xxh:6a7c454e396decf0", "xxh:b64d159701516d6e", "xxh:2892d3de31fc713e", "xxh:f3a3ab8cdfc9e20a", "xxh:20add1dc2c32a74f", "xxh:beb4cfd2c22da2b8", "xxh:264c7a37f29d1fff", "xxh:d03fce4ced8961c1", "xxh:67c64e8fec5103b2", "xxh:4e6e5c9e7b683805", "xxh:f5622741523c642a", "xxh:ec0f6e9ab42710ec", "xxh:ce6c783754c143ec"]
+- `e174b977f7e63e1f7bb62` · generic · windows — process == "svc:dps" AND memory string contains "2014/12/03:15:20:01"
+- `e17934b481054aa2c521d` · generic · windows — process == "svc:dps" AND memory string contains "2022/07/23:09:34:36"
+- `e17a233e36ac80d8b34a2` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:ff002a4103916f35", "xxh:2ef0335d1dbabc96", "xxh:b3147874d37afe4b"]
+- `e1847472df05ef36faf79` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2019/05/29:12:59:33", "2019/05/21:12:03:55"]
+- `e1913bdd59884e180dbdd` · generic · windows — process == "svc:dps" AND memory string contains "2088/02/06:17:05:04"
+- `e193bf16e07addd377bf4` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:ff3aa6a782fab51a", "xxh:3dce6beab6ee256f"]
+- `e1a16d03e4dcb16a7df48` · generic · windows — process == "svc:dps" AND memory string contains "2022/07/28:21:20:03"
+- `e1a967a42b19532802384` · generic · windows — process == "svc:dps" AND memory string contains "2059/03/21:22:25:22"
+- `e1adffe9939c526eb8af2` · generic · windows — process == "svc:dps" AND memory string contains "2022/01/07:07:56:00"
+- `e1b0a680ac9d05d49f704` · generic · windows — process == "svc:dps" AND memory string contains "2022/07/16:22:27:55"
+- `e1b513258e8b6d1df85ee` · generic · windows — process == "svc:dps" AND memory string contains "2018/11/08:21:27:56"
+- `e1beb59a9979a1ef6e509` · generic · windows — process == "svc:dps" AND memory string contains "2040/04/24:01:07:39"
+- `e1db5f3c4378a1a4f43b2` · generic · windows — process == "svc:dps" AND memory string contains any of 14: ["2019/07/25:11:07:17", "2019/08/13:17:36:54", "2019/08/03:19:04:12", "2019/08/13:17:56:41", "2019/08/15:05:10:58", "2082/03/13:22:47:58", "2019/08/15:05:10:58", "2019/08/02:17:04:52", "2019/08/15:03:44:06", "2019/07/11:05:11:52", "2019/07/25:17:41:42", "2019/09/24:15:29:27", "2019/09/24:14:26:21", "2020/02/06:14:25:48"]
+- `e1dc84c756a8e6ae53de1` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:611a428cdafe9131", "xxh:08f426f62975023f"]
+- `e1e09b4d9417530d05d25` · generic · windows — process == "svc:dps" AND memory string contains "2075/11/30:19:16:01!0!"
+- `e1e1521a349266cb79021` · generic · windows — process == "svc:dps" AND memory string contains "2019/08/22:00:24:57"
+- `e1f08dc5aa40688fa2007` · generic · windows — process == "svc:dps" AND memory string contains "2056/07/11:05:26:07"
+- `e217e1cc8e7241e440b97` · generic · windows — process == "svc:dps" AND memory string contains "2018/06/07:09:19:51"
+- `e2258f67ec584d016b646` · generic · windows — process == "svc:dps" AND memory string contains "2017/11/02:07:46:04"
+- `e226a7ec9280b62f5b640` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2018/05/05:19:29:38", "2019/03/14:17:46:40", "2019/09/28:13:42:53"]
+- `e23afbcb1f54c8fb11c04` · generic · windows — process == "svc:dps" AND memory string contains "2017/06/02:18:06:18"
+- `e25188f7aa5af47c855b2` · generic · windows — process == "svc:dps" AND memory string contains "2017/09/16;06:30:23"
+- `e252b7a6e0f0ef7fe59f8` · generic · windows — process == "svc:dps" AND memory string contains "2019/04/12:22:00:27"
+- `e2541938d0684bb33036a` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 6: ["xxh:6890626316513b9b", "xxh:ee123cc45cbae1bf", "xxh:42a87a984ba47dd3", "xxh:17d74a25aacc7c59", "xxh:7793fddab3f03ab5", "xxh:acb4ea4d06aeed83"]
+- `e267378e6b12892b84e9a` · generic · windows — process == "svc:dps" AND memory string contains any of 5: ["2019/08/14:14:09:06", "2019/08/19:02:23:36", "2019/09/05:21:42:19", "2019/10/06:07:26:28", "2019/10/23:03:20:32"]
+- `e26d671f7c5536377b9e9` · generic · windows — process == "svc:dps" AND memory string contains any of 133: ["2008/05/12:01:20:55", "2020/08/24:15:03:39", "2024/03/26:17:08:07", "2021/10/01:22:20:54", "2091/03/01:12:09:36", "2022/04/21:20:25:14", "2019/03/14:20:01:24", "2010/10/13:15:15:12", "1970/11/21:14:52:08", "2020/10/20:19:05:38", "2013/07/20:17:35:28", "2065/06/11:16:23:15", "2021/03/06:10:58:30", "2095/02/04:10:23:25", "2014/08/02:11:33:12", "2050/10/29:14:13:57", "2013/09/24:10:14:04", "2015/11/11:11:05:03", "2021/05/27:23:49:54", "2054/04/04:02:28:40", "2049/01/19:09:42:40", "2015/12/19:14:53:39", "2051/04/24:21:49:35", "2015/12/20:02:58:54", "2015/12/20:04:03:26", "2015/12/20:15:31:32", "2015/12/27:05:38:55", "2016/02/25:00:55:14", "2016/03/26:15:46:09", "2016/03/27:01:17:22", "2016/04/05:06:36:16", "2016/04/18:16:56:55", "2016/05/08:20:17:30", "2016/05/20:05:44:59", "2016/05/22:01:31:04", "2016/05/23:22:35:40", "2016/06/14:15:35:10", "2016/08/02:10:49:29", "2016/08/11:19:52:40", "2016/08/24:13:40:38", "2016/10/22:11:20:15", "2016/11/19:04:32:02", "2017/01/26:11:38:20", "2017/03/04:23:36:18", "2017/05/22:13:59:31", "2017/06/01:13:26:40", "2017/09/01:15:03:10", "2017/11/03:05:37:35", "2017/11/19:03:44:10", "2018/02/10:23:33:01", "2018/02/20:03:38:27", "2018/02/21:17:32:20", "2018/03/17:11:43:49", "2018/05/20:10:29:42", "2018/05/22:00:29:17", "2018/05/28:04:06:55", "2018/06/02:05:26:04", "2018/06/13:02:10:58", "2018/07/24:11:25:08", "2018/08/07:11:46:02", "2018/08/22:07:49:38", "2018/08/26:22:10:17", "2018/09/02:13:56:05", "2018/09/04:14:38:49", "2018/09/04:14:42:13", "2018/09/05:14:35:11", "2018/09/08:23:26:20", "2018/09/09:11:44:45", "2018/09/17:14:15:26", "2018/09/19:20:21:20", "2018/10/05:18:33:46", "2018/10/10:19:00:42", "2018/10/13:03:15:45", "2018/11/24:17:18:59", "2018/11/27:10:45:39", "2018/11/29:13:16:14", "2018/12/23:12:20:12", "2019/01/08:21:07:07", "2019/01/17:17:12:03", "2019/01/25:14:30:50", "2019/01/25:14:39:53", "2019/02/09:18:14:33", "2020/08/08:12:28:18", "2019/02/19:13:51:32", "2019/02/26:18:05:08", "2019/02/26:18:05:31", "2019/03/04:13:58:36", "2019/03/05:08:08:05", "2019/03/08:23:49:57", "2019/03/14:20:01:24", "2019/03/26:06:19:43", "2019/04/04:16:27:31", "2019/04/14:13:46:17", "2019/04/17:09:25:29", "2019/04/24:16:38:12", "2019/05/06:16:05:41", "2019/05/16:23:12:04", "2019/06/11:17:15:04", "2019/06/23:13:41:51", "2019/07/09:14:20:49", "2019/07/24:11:42:52", "2019/07/29:15:51:29", "2019/09/29:16:44:27", "2019/10/03:14:49:31", "2019/10/13:16:08:29", "2019/12/14:16:51:11", "2019/22/01:17:09:30", "2020/02/07:01:19:23", "2020/03/13:21:50:07", "2020/06/27:22:52:16", "2021/04/11:11:58:38", "2022/06/14:17:18:50", "2022/07/06:10:14:00", "2022/07/24:00:26:51", "2038/10/31:20:59:50", "2021/04/14:01:04:14", "2042/02/07:12:09:51", "2043/03/08:13:05:36", "2048/03/13:19:13:31", "2048/07/18:20:37:00", "2051/02/09:05:58:10", "2054/04/03:00:29:59", "2055/03/08:00:35:40", "2059/01/17:19:37:02", "2065/06/23:01:31:09", "2083/12/05:08:54:36", "2088/05/02:08:41:52", "2019/03/14:20:01:24", "2093/11/01:06:07:36", "2095/05/08:01:21:11", "2104/08/05:07:07:24", "2021/04/01:00:05:50", "2105/04/25:15:38:10"]
+- `e275d72400a545a4d8771` · generic · windows — process == "svc:dps" AND memory string contains "2022/06/21:20:13:46"
+- `e277a3be9cd9d9d4cfb9d` · generic · windows — process == "svc:dps" AND memory string contains any of 4: ["2017/07/16:01:17:57", "2016/01/16:06:28:01", "2052/06/09:23:26:37", "2020/06/03:20:14:12"]
+- `e28ba4953bf5d6f4e913b` · generic · windows — process == "svc:dps" AND memory string contains "2021/04/01:00:05:50"
+- `e28dfa9bdbac9478938b0` · generic · windows — process == "svc:dps" AND memory string contains "2025/02/19:19:19:52"
+- `e298b02456413ee82b849` · generic · windows — process == "svc:dps" AND memory string contains "2023/03/05:03:22:07"
+- `e2a8b26d58eecc60e0345` · generic · windows — process == "svc:dps" AND memory string contains any of 5: ["2018/09/23:12:59:44", "2019/02/03:07:48:55", "2091/09/16:06:33:22", "2093/11/01:06:07:36", "2093/11/01:07:07:36"]
+- `e2aa403b87750af5f4185` · generic · windows — process == "svc:dps" AND memory string contains "2018/04/07:02:36:19"
+- `e2bf942ffa6880b5bf94c` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 12: ["xxh:761d84b71a5c10e7", "xxh:03f7e75142eb7eaa", "xxh:c0530c33351927a5", "xxh:9ffbadd87e90b41e", "xxh:c88f62a7b451ea48", "xxh:af11298f0e58c63e", "xxh:7be5e764d2249b33", "xxh:4f46ba2aefa98d37", "xxh:5e0ada3b62ff5828", "xxh:9c0b98b15c3c30ca", "xxh:0bd19a38058a4902", "xxh:7e507fd7a0f5aa62"]
+- `e2c80930d404cbffeb692` · generic · windows — process == "svc:dps" AND memory string contains "2017/03/21:16:53:34"
+- `e2cc779d63f7aa80bd46b` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 11: ["xxh:512bfe035449dc3c", "xxh:865710909bde683c", "xxh:539d52154f04c12d", "xxh:708d5ab872d3a93e", "xxh:323775e3e29056d6", "xxh:b8bb0d618dd34d27", "xxh:a1135550b6a1ca51", "xxh:1fab3a14c6dd2685", "xxh:07d8bd522bc2e320", "xxh:1fab3a14c6dd2685", "xxh:0864934cffd805ef"]
+- `e2d01db8af8870a8d14e1` · generic · windows — process == "svc:dps" AND memory string contains "2019/04/15:12:11:37"
+- `e2d7ed08224be42323b83` · generic · windows — process == "svc:dps" AND memory string contains "2018/10/21:19:34:21"
+- `e2e045cc8beddfff0cca0` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:8bd95f61049a7a2f"
+- `e2eca93542fa55a81400b` · generic · windows — process == "svc:dps" AND memory string contains "2021/01/15:05:15:15:08"
+- `e2f953b38baf0f85e0518` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:b1cc36991076a9ac", "xxh:fcdcae931f47aea8", "xxh:1d476bf99ce14e3e", "xxh:7aac51b7dcfe8d96", "xxh:e8431e8150ad4181", "xxh:b760cd9226b0d2af", "xxh:f8db27d806ea86eb", "xxh:75bc50e5c9753b73", "xxh:b7f37358c07c28b8"]
+- `e2fd72a58ac8fb78a513d` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2017/10/10:22:19:31", "2017/10/13:16:07:41"]
+- `e31874769cbece5678be1` · generic · windows — process == "svc:dps" AND memory string contains any of 9: ["2017/11/19:17:14:16", "2018/04/28:15:32:22", "2019/05/12:18:09:20", "2019/05/12:17:52:09", "2019/05/12:17:51:39", "2019/05/12:17:30:38", "2018/07/13:17:44:10", "2017/06/09:21:39:27", "2019/05/12:17:52:42"]
+- `e32a35bccd28886a33d98` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:54d790bd320a017d", "xxh:e43743db329010c9", "xxh:c0d4fc260bc376d4", "xxh:078943c6a1dc0008", "xxh:41f66fb5c1a7489f"]
+- `e32bd85c74da241717131` · generic · windows — process == "svc:dps" AND memory string contains "2019/01/14:22:30:13"
+- `e32deea14dfbd5f2a4863` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 6: ["xxh:a8a1a3a3338e0dd6", "xxh:931048d5ef48e7d5", "xxh:ac34b68b8b9af27e", "xxh:522f77774729f5bf", "xxh:c046dc7173158d63", "xxh:bee703c7f2a612dd"]
+- `e3380e6c5e13d6bbc6190` · generic · windows — process == "svc:dps" AND memory string contains "2019/04/16:17:39:09"
+- `e3516ad60146aabe238d9` · generic · windows — process == "svc:dps" AND memory string contains "2021/04/05:22:42:45"
+- `e357867c7fb97109cdf6d` · generic · windows — process == "svc:dps" AND memory string contains "Clicker.exe!1970/01"
+- `e3584861fa23bc8d39d65` · generic · windows — process == "svc:dps" AND memory string contains "2020/10/21:06:47:57"
+- `e359c8a9a31a25157bd66` · generic · windows — process == "svc:dps" AND memory string contains "2070/06/12:10:58:41"
+- `e36197ff3e857c6d59960` · generic · windows — process == "svc:diagtrack" AND memory string contains any of 2: ["Penguin Macro Switcher", "Penguin_Switcher_DLL.dll"]
+- `e3625eb9a80c0a41c6c58` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 17: ["xxh:21863cc22847029e", "xxh:e6e59d80cec1ba9d", "xxh:da393c53b4157c90", "xxh:bcc0f6fed0496c78", "xxh:190b760cdd579da1", "xxh:2d7645a12200bc39", "xxh:b3a55f2d56fd1ed2", "xxh:5694182de917d8e2", "xxh:4aa8b78d0edf7785", "xxh:fdb0ec81ebf6e7da", "xxh:80751619ee2073ae", "xxh:dabd25b0744bb62b", "xxh:579209554bfc1a5f", "xxh:0db952361001d438", "xxh:e24b53c275ac0f5a", "xxh:4e3a0466a9b7857f", "xxh:3516f6bdbbb7412b"]
+- `e366642b5f1d0ad2c9f0e` · generic · windows — process == "svc:dps" AND memory string contains "2073/04/03:09:18:25"
+- `e3680134b5353a3ff8c55` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 21: ["xxh:80240e4073c9c72a", "xxh:e558a94bf454dac8", "xxh:3639509cce29d14f", "xxh:209aa7f85b183bf0", "xxh:3555f05c47cfad1e", "xxh:b3acf4ff6e762146", "xxh:7193087801f0acc5", "xxh:7483d6f75b1d10b8", "xxh:c7a11101f451dd17", "xxh:28ce89e5ba03916f", "xxh:b75055b44b5e5d07", "xxh:ffb00640ffe74595", "xxh:1c07a632566c730d", "xxh:930f6ffc4aef88ad", "xxh:105cd5dc42f2323d", "xxh:55605b5948b7ee3e", "xxh:2c32d722d407898d", "xxh:40991e483620d0e7", "xxh:e750fc774c602ac5", "xxh:6d9fcd60ce1abf8a", "xxh:be0cfd46261a41a9"]
+- `e369add4b253093cc1b83` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 13: ["xxh:a49009253d9ebcbf", "xxh:f2d7eb5e920b43b6", "xxh:6ca10aca07b9d88f", "xxh:87c36ad753b4b5b1", "xxh:fd7ee9717d310fda", "xxh:60060e09b5df406d", "xxh:718551c5d4cdbc97", "xxh:e7a6052f1448cc5e", "xxh:f49a93be133d6cbe", "xxh:02fc6f249702218b", "xxh:889a50131e699ffe", "xxh:8ea5d4d7abab4968", "xxh:5ea94e211579d4c0"]
+- `e3745689c22c23731a54b` · generic · windows — process == "svc:dps" AND memory string contains "2018/08/29:00:14:14"
+- `e37da357082fe0af3a61e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:bc2b2d8b13a5eb4a", "xxh:76e4af6ba0a132bf", "xxh:77786a091f0d3cc4", "xxh:ce64b243f87683a7", "xxh:ef1239bf19f5b11d", "xxh:4f1199d631c8b835", "xxh:19374e43011e82b5"]
+- `e385a1268980baf9a3923` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2012/02/14:16:12:40", "2016/04/07:19:35:35"]
+- `e3868fc9264d8c7f5d655` · generic · windows — process == "svc:dps" AND memory string contains "2020/08/08:12:28:18"
+- `e38dd51ef32da9ef35d59` · generic · windows — process == "svc:dps" AND memory string contains "2021/05/14:13:20:22"
+- `e39e58bcc1048a6fc8ee2` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 11: ["xxh:6811cc55187de880", "xxh:03d06458721d0c06", "xxh:0e9960def4e198c2", "xxh:a255102b38020957", "xxh:55066cbfb076a96a", "xxh:156659cb7f846530", "xxh:f7352b297ba179be", "xxh:3ac496e17e5f4420", "xxh:158d17438c25dc71", "xxh:2d81c260f634460e", "xxh:05654ac616b1f722"]
+- `e3a792a1db4bbbe1ceece` · generic · windows — process == "svc:dps" AND memory string contains "2025/02/12:17:53:38"
+- `e3aa203e726318ce96fd5` · generic · windows — process == "svc:dps" AND memory string contains "2021/01/06:21:03:51"
+- `e3adcc7a316d89e6705da` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:8a1f3a0a567c677e", "xxh:919002d36bb8f4c5", "xxh:b4f67a425aaa935b", "xxh:ce0d04ea80fd4968", "xxh:6ec81dac1c0477fa", "xxh:0bb110cc9f3938fd", "xxh:3bd0207ab867bcf4"]
+- `e3adee1d4625c6ff28796` · generic · windows — process == "svc:dps" AND memory string contains "2023/05/19:00:23:09"
+- `e3b03bf1bcafeb23789fa` · generic · windows — process == "svc:dps" AND memory string contains "2074/09/19:13:53:18"
+- `e3b3c3185fbfeff0ff482` · generic · windows — process == "svc:dps" AND memory string contains "2017/06/10:11:04:24"
+- `e3c6dbc11998d511df460` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2017/10/09:18:25:54", "2092/07/03:17:57:45"]
+- `e3cea5988f73d99adeeed` · generic · windows — process == "svc:dps" AND memory string contains "2022/05/24:20:40:07"
+- `e3d942e0e6117cb650024` · generic · windows — process == "svc:dps" AND memory string contains "2020/11/28:13:02:45"
+- `e3e51c975daa28e7b8f47` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:bd3eb4d40c8a8a4d", "xxh:0d2d6a15d2cbfd1e", "xxh:f74236acb16903f5", "xxh:5495f05952072462", "xxh:631edbae810ba3af"]
+- `e3f2a9110c67fea1b3565` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:62cca249235d050c", "xxh:1e2c0c8a9fd8866f", "xxh:e6d6c91e0aeeb10a", "xxh:b357a8a377a00519", "xxh:2643bb3e8de1ce0c"]
+- `e3f5cec86720874a6ee0a` · generic · windows — process == "svc:dps" AND memory string contains any of 12: ["2020/02/02:18:48:40", "2020/02/09:00:55:22", "2020/02/13:06:37:22", "2020/02/21:15:49:58", "2020/02/22:05:58:43", "2020/02/22:07:12:31", "2020/02/22:18:37:28", "2020/02/23:19:38:33", "2020/02/24:06:33:40", "2020/02/24:15:18:47", "2020/05/26:03:27:09", "2020/06/23:09:45:05"]
+- `e3f6f1d9e6e52a21f6bf6` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:b1e153f241d7c7fd", "xxh:a0893c4860649840", "xxh:9e1e97b68123a5d5"]
+- `e3f78fa1bb33fdbdf3ce7` · generic · windows — process == "svc:dps" AND memory string contains "2018/08/07:11:46:02"
+- `e3f9ec481abd613a80ff9` · generic · windows — process == "svc:dps" AND memory string contains "2019/04/12:17:45:17"
+- `e3fad83a2bd170b527089` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:b0fda1c18c53ec5d"
+- `e40450c79894080fbf391` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:f8cab3381cb3c47d", "xxh:6ec846aed7bc6cb4", "xxh:03f707c3ae421f22", "xxh:aa88c3ccc4839f70", "xxh:1d62edde2c9204ea", "xxh:63e9e1c93c35e2b7", "xxh:393349d4d43499ec", "xxh:fa68767dddf5196a", "xxh:15c67c7c4d047ec0"]
+- `e40742618036b8b2423c1` · generic · windows — process == "svc:dps" AND memory string contains "2019/04/29:18:45:25"
+- `e414006d142d2eaaf6724` · generic · windows — process == "svc:dps" AND memory string contains "2017/03/16:18:32:23"
+- `e4396f8000e5ffac5da29` · generic · windows — process == "svc:dps" AND memory string contains "2101/05/19:17:28:00"
+- `e44bd83ee25d8de9338be` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:c1c0c3c6e884eb1b", "xxh:c6fb2885c1f374c0", "xxh:0f576dc9af4dbba8"]
+- `e44ef7a9fd9f1ce0c27fb` · generic · windows — process == "svc:dps" AND memory string contains "2020/03/31:13:33:31"
+- `e457f16687f6dae1be05c` · generic · windows — process == "svc:dps" AND memory string contains "2049/06/25:06:15:53"
+- `e45cc77554100fcc19a5d` · generic · windows — process == "svc:dps" AND memory string contains "2095/02/04:10:23:25"
+- `e45fb6a4fb364adb12def` · generic · windows — process == "svc:dps" AND memory string contains "2018/12/09:17:58:13"
+- `e463bcda2941d45c440fb` · generic · windows — process == "svc:dps" AND memory string contains "2090/02/25:11:03:41"
+- `e4686227f772f5cb21b74` · generic · windows — process == "svc:dps" AND memory string contains "2018/09/19:00:19:15"
+- `e4690623ad7be81b9f6ba` · generic · windows — process == "svc:dps" AND memory string contains "2020/08/24:18:50:06"
+- `e4698a8ddaa08b397bd57` · generic · windows — process == "svc:dps" AND memory string contains "2017/12/23:20:26:05"
+- `e4722ff8c64b5e7770314` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2019/06/09:15:43:38", "2019/06/17:16:50:22", "2019/06/18:23:03:52"]
+- `e482e2b89e8c28d07af88` · generic · windows — process == "svc:dps" AND memory string contains "2019/02/03:00:20:25"
+- `e483da915c12d4b0d4676` · generic · windows — process == "ctfmon.exe" AND memory string contains any of 4: ["Press F11, if it still doesn't work, restart your minecraft and mango", "Go into the settings of mango, and check\"uninstall mouse hooks\"", "to Mango v5", "minecraft and mango"]
+- `e486e5e0498b36df71a24` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:a1facf3b3aab5191", "xxh:7ef0e3c66b4997de", "xxh:714a791edfdc066a", "xxh:a371a8f8d71a69df"]
+- `e48f2e7769177417a6e09` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 10: ["xxh:12490b1d62f1822e", "xxh:8002d453ac641b31", "xxh:2a4cd9a5d3bd78c6", "xxh:ff684c960cd42b53", "xxh:ed6f9b765e8a1068", "xxh:d28e4250242bdfb3", "xxh:3b26ab0ab81788ca", "xxh:0dc608a640c13aae", "xxh:46246b5967eb587f", "xxh:417cd2dd6c5f38b3"]
+- `e4ae2b1ad917f770710e2` · generic · windows — process == "svc:dps" AND memory string contains "2063/10/14:21:19:05"
+- `e4af8cd72c3f96754e6b3` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2015/11/17:13:12:02", "2015/08/05:22:23:04"]
+- `e4c547917e4c93f0ca7e2` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:45dd4ca5deb2463a", "xxh:e0c2bd5352af7411", "xxh:bb8905193b0de1db", "xxh:b98c9fca133aa85c", "xxh:59f83f4e9f7022cc", "xxh:b9d4466e4bb0edbb", "xxh:6a7c2097546cdd2a", "xxh:b901e5a555aa66e3", "xxh:a552412ed2dae438"]
+- `e4d30679c21e13d2b501c` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:3eff6ef645de4805", "xxh:db1a9fc0c6e95fb2", "xxh:cda735c9dcd3aa06", "xxh:1034534f9dec9e73", "xxh:aacbc390a081ed56"]
+- `e4da2b233bd2566b0ac59` · generic · windows — process == "svc:dps" AND memory string contains "2019/12/13:19:47:33"
+- `e4dcd1ef34038252bfb24` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:c5530b046de352a6", "xxh:8d93d83ff0c50900", "xxh:5eae093ec1f7039a"]
+- `e4e269682bad64ea9170d` · generic · windows — process == "svc:dps" AND memory string contains "2019/10/31:00:46:43"
+- `e4e549cdbeb80c6d1ac7f` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:e23adab2e79ad692", "xxh:ec6e76f87eaf5c54", "xxh:cff2fe59de6e159e"]
+- `e4fbae930732ebd64ca4f` · generic · windows — process == "svc:dps" AND memory string contains "2060/04/18:13:40:50"
+- `e504374e304811b1a35d2` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 10: ["xxh:3f1228b3324bf67b", "xxh:42e0eb28e89b5409", "xxh:861c974dd3cae5f9", "xxh:80fc3212178110bc", "xxh:397d536d60fd4aa1", "xxh:564d3b848fdf7880", "xxh:500033daf5c6187c", "xxh:826bb05e79ac9ad2", "xxh:24de525b4f87f365", "xxh:c26642e2753079b9"]
+- `e50d84d9418e38c9c830e` · generic · windows — process == "svc:dps" AND memory string contains "2018/02/20:01:21:06"
+- `e50e89819922260037bd2` · generic · windows — process == "svc:dps" AND memory string contains "2019/07/05:07:17:50"
+- `e518089613e8cc7b1b729` · generic · windows — process == "javaw.exe" AND memory string contains "pugware"
+- `e53087b5e4ee8ed414131` · generic · windows — process == "svc:dps" AND memory string contains "2020/12/03:21:09:20"
+- `e542bf78f1b59d42007b7` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:06d231190508b2b7", "xxh:add1b1d7a3633f17", "xxh:2ab2d9a2508f1871", "xxh:1dbf3ab9e1909cb0", "xxh:73ec4694c5151c65", "xxh:4c367cf4c6aa933c", "xxh:c6d4a95f142f6491", "xxh:d19b20ad04f63d85", "xxh:c8bf90e3c9b5199d"]
+- `e551dccc257e782ac4ea8` · generic · windows — process == "svc:dps" AND memory string contains "2022/04/20:00:08:17"
+- `e552bb30b56098fc112f5` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 8: ["xxh:95f0643b8dba4dff", "xxh:103fefb702399f3f", "xxh:022c0bbdc3643c58", "xxh:00b82a60c4b7ecc2", "xxh:f4fd984111122bb4", "xxh:34dfb515b7acacff", "xxh:9235600b8c23e606", "xxh:f4fd984111122bb4"]
+- `e5639b3508be381e72f79` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2019/07/27:03:53:43", "2019/05/04:00:00:16", "2019/02/02:22:13:22"]
+- `e567087aced1d59fd68e2` · generic · windows — process == "svc:dps" AND memory string contains "2101/10/22:03:01:28"
+- `e5719258331bf93a53bfd` · generic · windows — process == "svc:dps" AND memory string contains "2021/07/16:00:09:35"
+- `e576fa6e7c8cbef373103` · generic · windows — process == "lsass.exe" AND memory string contains "cortana-analytics.com"
+- `e57ff8352516f10da969f` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:acfaae7f0e6f5119", "xxh:8446e283a7bd5ed8", "xxh:e6792b229fd24954", "xxh:73fd7d0662e81f12", "xxh:08e8b2af1656f59f"]
+- `e58dfde114bcf1ee42bbf` · generic · windows — process == "svc:dps" AND memory string contains any of 9: ["2048/10/03:10:35:59", "2018/12/29:20:42:34", "2018/10/04:04:03:12", "2019/08/21:18:16:11", "2019/04/17:13:55:05", "2018/11/09:23:12:52", "2018/02/08:02:14:32", "2019/01/14:02:48:08", "2066/12/31:16:19:19"]
+- `e5a8429c4759b391a0e25` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:fd180a8b998eb189", "xxh:d07f2a3d122f0042", "xxh:68ae9b16d1da700e", "xxh:6f2f31735d320ee6"]
+- `e5ad5c780a20e8dc806de` · generic · windows — process == "svc:dps" AND memory string contains "2022/02/12:17:18:54"
+- `e5b41ca083019652d3c04` · generic · windows — process == "msmpeng.exe" AND memory string contains "sc stop DPS"
+- `e5ba75cc243ae97d470b1` · generic · windows — process == "svc:dps" AND memory string contains "2021/03/23:12:46:25"
+- `e5bb2cfc22ee63d963b57` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 40: ["xxh:76aafd45bc7e27b2", "xxh:24636610f8aa08f9", "xxh:8254a4feba44b6ce", "xxh:512ec4a644423b53", "xxh:d33687a32620e1e0", "xxh:16b65defdc8e1880", "xxh:5e0ada3b62ff5828", "xxh:29d5fc75183eca34", "xxh:8527f22b6eeb1cb1", "xxh:b566e3bdd9e540e3", "xxh:9fd5075376512f45", "xxh:9f2da2519f0d509d", "xxh:f6802372eaa0915f", "xxh:1194caa2a9141f42", "xxh:29815a6c4514eb77", "xxh:8f1828d952e793b5", "xxh:4829c83793ec51a1", "xxh:70436b2b89e5aa03", "xxh:4b2f6e4695a1a908", "xxh:5f7d7f7eaea518ff", "xxh:b3cb72acec794926", "xxh:64c77ab8e08f4287", "xxh:ea743e9c5eef33eb", "xxh:4b635bccbda0d42f", "xxh:31d75bdd3a87ea26", "xxh:341306283304141c", "xxh:9e6f73efec21820f", "xxh:a0e77a139c043cbf", "xxh:068f2c7a4bbf0d8f", "xxh:89fd7b51b7a28f05", "xxh:bbeb5ef61d00fd02", "xxh:6cf38ca2aea5d4c2", "xxh:b3b25e928af7c6b8", "xxh:01c7cf82d16cc55c", "xxh:45f9d40690a3cbc4", "xxh:ea8df0b94604d336", "xxh:2dd6590013dd7b1b", "xxh:2154d13210a96ada", "xxh:d96cbcf445ca5adf", "xxh:7c0f67d94827234d"]
+- `e5c27f280ac20d33dd096` · generic · windows — process == "svc:dps" AND memory string contains "2018/11/09:01:13:38"
+- `e5c2e2e22b31c8d010231` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 10: ["xxh:5b02a2b6605b25e1", "xxh:4242dd2e99ee8c9d", "xxh:188c4750817832fc", "xxh:d3d21b5f2528bf5c", "xxh:7d3b552156653330", "xxh:bb753d993cc3b87c", "xxh:27b1a3aa0b7d6e06", "xxh:db976c1f04e15325", "xxh:7b025d1f380f4c4f", "xxh:1a6d409da222cbd2"]
+- `e5c38d1b9476dcef5adf9` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:5535b0a131867769", "xxh:868715f66d649d51"]
+- `e5c3fc26f5d4e72d1f1fc` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:f3921bea865e89f1", "xxh:79daa6c4e3f0fa4b", "xxh:3912cd9c37d6a26b", "xxh:1f06808a5768f4b0"]
+- `e5cf891aabad355ddf0ac` · generic · windows — process == "svc:dps" AND memory string contains any of 5: ["2017/06/01:13:26:40", "2017/05/31:21:36:14", "2018/02/21:17:49:50", "2017/06/01:13:20:56", "2017/05/31:21:40:56"]
+- `e5dfee37fed47ccb864a2` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2021/03/28:11:02:50", "2021/07/16:13:08:45"]
+- `e5e2d5bdd414fea1a0206` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 15: ["xxh:a4fc5e6761182b8d", "xxh:80f5f40e6e5b2e75", "xxh:87fcdc3963047423", "xxh:880a54ec5ed0109e", "xxh:879f4060a3966646", "xxh:8b41021206a86858", "xxh:4f275cb681bfecdf", "xxh:ecec67c5f452cda3", "xxh:0512d0f2011ba218", "xxh:dc7406f1aa1d8d60", "xxh:2700a928b98d33af", "xxh:e23fbcf4d8b2c3d0", "xxh:c4cb698560dec5d3", "xxh:24b24aebe2d2b4b8", "xxh:c94eebf0d6fc840f"]
+- `e5ee94030c9e661fd9f65` · generic · windows — process == "svc:dps" AND memory string contains "2018/05/27:02:18:10"
+- `e5eeae8740bebef6d1c95` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 14: ["xxh:9bc00e886f162a7d", "xxh:3590d718f13f217b", "xxh:a87d039adacee964", "xxh:515d98c599cb620b", "xxh:2d340273dc7e76d2", "xxh:698984e114f8736c", "xxh:ca3494f9381e2f6a", "xxh:bf0f837a0262c5a9", "xxh:4829c83793ec51a1", "xxh:4cfe2a0ae0eecfae", "xxh:cc56025dfeed4d81", "xxh:095d747a35844575", "xxh:595859caf969f3e8", "xxh:4debc092a683ba05"]
+- `e5f72eec320d03fecd0ac` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:fdbf855e783affd4", "xxh:06d2a88898c73a15", "xxh:57aaa8cf5b06e31b", "xxh:2042225b99d03c72", "xxh:80afd1cb1c3bdbdb", "xxh:1b933c74e53022e4", "xxh:97b9b4f8ad19a631", "xxh:b3738b1db5d043c4", "xxh:2dba7687508e72fd"]
+- `e60ba84c60fd780ef781b` · generic · windows — process == "svc:dps" AND memory string contains "2021/03/03:13:04:39"
+- `e6101a71e95ef1c0a9ac5` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:c5ee4b31ee0c77c9"
+- `e61567aded455d0b47882` · generic · windows — process == "svc:dps" AND memory string contains "2016/09/03:17:05:25"
+- `e63128ef33c75254c1e70` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:f623f3cb4308e820", "xxh:bb6dcea6d7b11742", "xxh:745edfeec0f2d374", "xxh:faa4d46d04924e9c"]
+- `e640b6a8011ed22db0ec4` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:cb65b54c13859136", "xxh:2c10b4997df6fe5b", "xxh:c4afece6abfac7c2", "xxh:89ac42e35aa85cfa"]
+- `e65edb3fccf69a9fdd278` · generic · windows — process == "svc:dps" AND memory string contains "2021/05/20:05:51:06"
+- `e66137b711cad368d2dd5` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2020/06/24:13:14:48", "2020/06/23:21:14:50"]
+- `e66e847eb594c2b0ce81f` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:c10abe864b4f2019", "xxh:949f00423319c8d1", "xxh:0bdb705304b03935", "xxh:e12ae01b815f11c7", "xxh:4fe039336185b02a", "xxh:dd3c03a6822bbb1e", "xxh:a8db01bc382b254f"]
+- `e671dbec03f9ee74fd694` · generic · windows — process == "svc:dps" AND memory string contains "2073/05/19:20:28:04"
+- `e67336fcdeb29527812de` · generic · windows — process == "svc:dps" AND memory string contains "2091/09/20:13:26:18"
+- `e6749a9613f62c705763e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:c0488485253d1ba2", "xxh:1c29c585831ef0c6", "xxh:847c57278704f3bc"]
+- `e67923aaa8bab1ead0aa7` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 18: ["xxh:24fa72ec20ecbb03", "xxh:3f2e90bcede39587", "xxh:64f7cff72e99fe88", "xxh:79c33c451439bc7e", "xxh:1a7cf15492ed2d9a", "xxh:1a979977cc135f0a", "xxh:fbc46b9c242ea080", "xxh:1ef8f49f1ba4e974", "xxh:1d40b10c9ee92c33", "xxh:a6b1bd147eb41ac4", "xxh:cb2378026ad696c3", "xxh:600b6c0daf78c1b5", "xxh:d004e456744986c4", "xxh:b7be0988b3e12932", "xxh:a10d5d85a0b60660", "xxh:3048c874822c996f", "xxh:77a28f9fd9f3432e", "xxh:ea743e9c5eef33eb"]
+- `e67a8eb00740d33785c27` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:c43c531b40b21f6b", "xxh:f9a00733f47b79c7", "xxh:625e8e2b25ed5798", "xxh:5b5abb61b16f0812", "xxh:5b7ad1356a361de5", "xxh:79dd8af64f7a23cf", "xxh:7c2ae13279bd706e"]
+- `e67ac27f936885be97b72` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:c9bd02a603bff3d8", "xxh:fdba29909ede9eeb", "xxh:ae00ebe111c5f8ca"]
+- `e68de38adcdc8cae78366` · generic · windows — process == "svc:dps" AND memory string contains "2017/07/11:00:20:34"
+- `e69fb1cd8dcfd1f1929c7` · generic · windows — process == "svc:dps" AND memory string contains "2022/08/09:17:20:14"
+- `e6a2e008ec175e11cf492` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 8: ["xxh:6168708c010a1105", "xxh:2282309cf0e74277", "xxh:7c3478dfc282736b", "xxh:04830fab6b5ee951", "xxh:2479d09e9cbeeb65", "xxh:613ce6ee7b560e22", "xxh:c10542804c95d57c", "xxh:4b89320c3e12241c"]
+- `e6a42bc3fe0caa0648775` · generic · windows — process == "svc:dps" AND memory string contains "2074/05/03:14:17:45"
+- `e6a63901bc87d9fa0a5e0` · generic · windows — process == "svc:dps" AND memory string contains "2023/02/24:15:35:37"
+- `e6b0483970fda83d8497c` · generic · windows — process == "svc:dps" AND memory string contains "2021/04/13:17:07:45"
+- `e6b91f9b8f6307292e4c6` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:2d2e124a332d263b", "xxh:ed6912ce1af061a4"]
+- `e6c6ff64d630bdc4cc38a` · generic · windows — process == "svc:dps" AND memory string contains "2019/08/28:09:51:54"
+- `e6d31aa5e57fa129bf310` · generic · windows — process == "svc:dps" AND memory string contains "2018/09/03:01:51:27"
+- `e6d728380c477e99f6aff` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2017/11/18:12:47:33", "2016/09/22:18:37:52"]
+- `e6dacdcd471f911efaa0a` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:cfef2b5222ba67b5"
+- `e6ee8a66a1a4f605a1849` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:c7a1b8855c494846", "xxh:1b09d2b5f7f5426c", "xxh:513717144d51face", "xxh:b9ba5efa0e0ec3be", "xxh:eef6278fcec668f5", "xxh:cb002ec67b9c49c6", "xxh:66425402910ca753", "xxh:84dcd7685fe5e7f7", "xxh:85fbe3f98243efc0"]
+- `e7011c12ecda41a556024` · generic · windows — process == "svc:dps" AND memory string contains "2022/08/29:11:52:18"
+- `e702570ccc6b1ba4e8952` · generic · windows — process == "svc:dps" AND memory string contains "2020/09/13:06:43:19"
+- `e71940022ed1bb883b8ed` · generic · windows — process == "svc:dps" AND memory string contains "2020/05/30:11:22:28"
+- `e71d81f28df94191401e2` · generic · windows — process == "lsass.exe" AND memory string contains any of 2: ["51.91.73.40", "YV@bOO!"]
+- `e7310c5ab3b70479519ae` · generic · windows — process == "svc:dps" AND memory string contains "2020/08/17:20:36:44"
+- `e73fecbf77226da440bb8` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 10: ["xxh:5c66d0b0b1a77f37", "xxh:ed6540dd6f37af30", "xxh:40c8aed5c1994940", "xxh:c283da8cb63f42ad", "xxh:d1f526672b618fe1", "xxh:9df65215e8f1bb22", "xxh:2b8d43580e9a8303", "xxh:3588c4261c1eecf9", "xxh:97bfbe5f3a4b2ce4", "xxh:64adccf304ae79da"]
+- `e7477cc03279cd0b84c8f` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2019/03/12:10:57:34", "2019/03/12:10:57:07"]
+- `e748be808bb695c503331` · generic · windows — process == "svc:dps" AND memory string contains "2017/08/25:23:45:12"
+- `e756e883844e06b247b60` · generic · windows — process == "lsass.exe" AND memory string contains any of 2: ["*.skript.gg", "HO07*.skript.gg"]
+- `e75b98a9feabef9a47461` · generic · windows — process == "svc:dps" AND memory string contains "2018/07/07:17:40:56"
+- `e77dbf9acb37e08ffb3e3` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:e7e455f4f7b10f97", "xxh:a3f0e0fd74d3ccf8", "xxh:5f6d5fc134da0563"]
+- `e7828665f186d6ad38ccd` · generic · windows — process == "svc:dps" AND memory string contains "2019/03/08:20:08:59"
+- `e79080aaf4d968193fe13` · generic · windows — process == "svc:dps" AND memory string contains "2039/11/04:19:22:48"
+- `e7b32a7583dfb8fcbac20` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 11: ["xxh:634299b5c5a26576", "xxh:3d0174a13de3c52f", "xxh:c4d0a9df1fbe76c8", "xxh:f3429ecaa0e6a450", "xxh:f9feb71281624be2", "xxh:901f9783826875af", "xxh:2aaa1b086e8ffe66", "xxh:f59ef677db81c5a1", "xxh:0d157a3d5523a260", "xxh:ee7ba65ba78e53b9", "xxh:68f8ddb38829dd90"]
+- `e7b53992bb224b4c5979e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 17: ["xxh:e1983c8a24fd5943", "xxh:807e19acd81b971a", "xxh:339b5c49542a9a41", "xxh:283523b1189ea0b1", "xxh:0c22e93584f52bc6", "xxh:5836f47bfe0fcf74", "xxh:fd4ab865b4dfc7d9", "xxh:68173d9c3b255c71", "xxh:59f57d7dd3114ffa", "xxh:08cb517d88840407", "xxh:6ab574ed506d3005", "xxh:6f18660cf2278e4f", "xxh:e9d16cd4542e0f7a", "xxh:e8700ea4c0f2ebad", "xxh:e78ffa27c2d37155", "xxh:f3d53fe0a9452e84", "xxh:12a3a5c11c856189"]
+- `e7b66d5b58094edac3410` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:715d33861781239e", "xxh:0812939b8f333668"]
+- `e7c4097f3062e1db31769` · generic · windows — process == "svc:dps" AND memory string contains "2061/10/26:03:51:38"
+- `e7c503b3d5204dc91fb6e` · generic · windows — process == "svc:dps" AND memory string contains "2021/01/13:09:45:06"
+- `e7d4abdf71c80def8a4b6` · generic · windows — process == "svc:dps" AND memory string contains "2018/11/19:14:36:14"
+- `e7df2aca3821bda79e0ea` · generic · windows — process == "svc:dps" AND memory string contains "2022/06/14:17:18:50"
+- `e7e5e82896d2e18aa8c8a` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2018/08/28:00:51:43", "2018/07/22:19:54:10", "2018/07/21:22:48:53"]
+- `e7eab54a7e26ff3b76456` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:38821a5f3a8848a1", "xxh:bc3b992f9fd14a8c", "xxh:dd794ccf8a35dccd", "xxh:fb4e901defaa058d", "xxh:b619558d2102ea0f", "xxh:fb6869c5a8619b05", "xxh:1da1fddda32b9d61"]
+- `e7f5fb071be4e83b614ce` · generic · windows — process == "svc:dps" AND memory string contains "2021/06/20:15:21:22"
+- `e7f72dc94450de8bb73fe` · generic · windows — process == "svc:dps" AND memory string contains "2024/03/26:17:08:07"
+- `e800f2e4b960d66914d5c` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:f797e6a75cb8d1a2"
+- `e815d86ce1ae163c97998` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:61558078940d4a69"
+- `e82851c4a45a8506b1509` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["!2023/07/23:10:47:34", "!2023/08/04:06:49:45"]
+- `e838dfc657a1dbcf2e918` · generic · windows — process == "svc:dps" AND memory string contains "2065/06/12:16:32:49"
+- `e83bdc40c766a3b84e9a7` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 32: ["xxh:85430cfd5c3c7d08", "xxh:80b6c8fc474677e2", "xxh:b468264a05d02194", "xxh:40743cd682137efe", "xxh:f03aa3cacdfdfd5f", "xxh:3d3d02e130ce474b", "xxh:7fb051299bb87a2d", "xxh:6add924af7e4263a", "xxh:523614f68a8a7115", "xxh:abb7c8a75abf81ae", "xxh:987aaefcc49392bc", "xxh:b967aaf4813bc01a", "xxh:2f1811ebfb21796e", "xxh:077d47cea872e13c", "xxh:041297cae4e2ea4a", "xxh:d1a6b32daa1a3510", "xxh:6a6589976eff7589", "xxh:6eb9b15883f9103f", "xxh:f3f9b020d31f59dc", "xxh:fb3ff1d3b2cd6797", "xxh:3ede36839fcb1caf", "xxh:1e048c49e820d839", "xxh:5011946bdb4b7610", "xxh:03ac0b8508cea079", "xxh:2dc5542920bea4e3", "xxh:60bb2f3b1224e3c4", "xxh:0d7c0db8d780e124", "xxh:1c1ad2a76dc8a86c", "xxh:679d73a3ee9bcfd7", "xxh:ac8c1cbf36db33c8", "xxh:3502e990e9fc58f1", "xxh:c9dc32486204d15b"]
+- `e83cdcc2f3543676cc96b` · generic · windows — process == "svc:dps" AND memory string contains "2062/04/19:20:26:30"
+- `e841f53103e24a4d9b10f` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 10: ["xxh:fc5a24a7cfe3c841", "xxh:10268c6f3653b74f", "xxh:3464f66fcfde5d2d", "xxh:d502319e0cbe7dc5", "xxh:7bc229f49914d343", "xxh:7bc229f49914d343", "xxh:647f9739286bfce6", "xxh:82adc5e115f54529", "xxh:839a8acbf1ab2d2a", "xxh:91f5c25b0fa48520"]
+- `e85362698ee28742b1017` · generic · windows — process == "svc:dps" AND memory string contains "2018/10/05:16:48:51"
+- `e85881a46e8fcb624ecb1` · generic · windows — process == "svc:dps" AND memory string contains "2018/06/09:06:47:44"
+- `e859a58d35f7f65657857` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:5b89ea32e57719c6", "xxh:9e608d50039f22a5", "xxh:f6683abe34bafd8d", "xxh:b4c177391bee4952", "xxh:1c7623ec21e301d2", "xxh:c8368f3ccb95ae3f", "xxh:8942dcacac16f50b"]
+- `e8654b4a4dbadbbdb636d` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2020/05/21:23:13:01", "2020/06/12:11:12:12"]
+- `e865e65bbb0e4df2f9b6b` · generic · windows — process == "svc:dps" AND memory string contains "2020/01/26:16:17:47"
+- `e8690ba0ce4425271f1b6` · generic · windows — process == "svc:dps" AND memory string contains "2020/05/01:21:31:01"
+- `e873c288ddbd9e5849971` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 19: ["xxh:56eb6504c010009f", "xxh:fdc2a28f014ec1b3", "xxh:c946ea004477a05f", "xxh:bb0675dd304c09b2", "xxh:0d038f9efb64a83e", "xxh:665da464651d829e", "xxh:1e16479068822c1e", "xxh:672076289ae3932d", "xxh:59d9925fbb9aa6f5", "xxh:1739063efc9d29d2", "xxh:fd40992554e3fe9e", "xxh:7f1a0a91fb249e65", "xxh:53ed88a4e0239fa9", "xxh:c917e209505786c5", "xxh:887aacc8a12dcbae", "xxh:96a3698b1a05cba8", "xxh:fe577ce9ffff794b", "xxh:f8c9225ff9bde12a", "xxh:f8a021e4a45d4405"]
+- `e87f03185135a503bad7b` · generic · windows — process == "svc:dps" AND memory string contains "2018/01/13:17:09:54"
+- `e88351b5020ad3a99435e` · generic · windows — process == "svc:dps" AND memory string contains "2019/06/29:20:04:09"
+- `e888acd06c875ecf462db` · generic · windows — process == "svc:dps" AND memory string contains "2022/07/17:06:16:16"
+- `e88fc43e39ef22e96b989` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:59f563c8bdfb34c1", "xxh:5ebcc3082ff22ccb", "xxh:88aed7dc88958ff1"]
+- `e893a17d18a34b3b9b30b` · generic · windows — process == "svc:dps" AND memory string contains "2017/02/13:00:44:51"
+- `e8a011dc5d00c19f21c1e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:1438c859aceb87b4", "xxh:152e750891223bcb", "xxh:e668bf07fc4c4011", "xxh:de030fd98a297b4c", "xxh:0fbaa60068886a74", "xxh:11275e5cb0f6f980", "xxh:9cbb915414ef7024", "xxh:a713ca254bbb04a6", "xxh:38390c9a32d22dee"]
+- `e8adda72c8e26cab17a51` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:f021793a48ddf341", "xxh:691aafa88b5cc643", "xxh:80df8814d4d24eff"]
+- `e8b902cc3213800c6cb90` · generic · windows — process == "svc:dps" AND memory string contains "2016/01/24:01:39:0"
+- `e8c6b9dd0b7f86504ec9b` · generic · windows — process == "svc:dps" AND memory string contains "2099/06/28:14:57:00"
+- `e8d000714fce0056cd550` · generic · windows — process == "svc:dps" AND memory string contains "2014/08/02:11:33:12"
+- `e8dbb839d39f5ea9dfad0` · generic · windows — process == "svc:dps" AND memory string contains "2008/06/02:02:49:05"
+- `e8e16c6dbbee3d3e92b81` · generic · windows — process == "svc:dps" AND memory string contains "2023/04/12:20:04:07"
+- `e8ee2141ef1aa5aabb1fd` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 8: ["xxh:d78856a01388e17e", "xxh:d49b2c4b0f71d5fe", "xxh:143012bdc59c94f4", "xxh:fb4cc841f5e2a57c", "xxh:073359f2e63d67be", "xxh:475ce0e54270b88c", "xxh:fb2a743fd8b5d051", "xxh:c3b52cdf9962566a"]
+- `e8f66b6f16988d9a4c89b` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2019/10/24:04:22:08", "2019/10/02:05:05:38", "2019/10/09:07:51:32"]
+- `e8fd192200c9f87328f7e` · generic · windows — process == "svc:dnscache" AND memory string contains "cortana-analytics.com"
+- `e8fdc73b32ceb3aa29fb3` · generic · windows — process == "svc:dps" AND memory string contains "2019/05/12:19:42:01"
+- `e90a265c744833b45f293` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:41ca52f2231af3e5", "xxh:e49cb062d7e80e29"]
+- `e90ea06b7abf83dd63084` · generic · windows — process == "lsass.exe" AND memory string contains "dropsy.cc"
+- `e911bca69040e76f4cc0d` · generic · windows — process == "svc:diagtrack" AND memory string contains any of 2: ["Penguin Macro Switcher", "Penguin_Switcher_DLL.dll"]
+- `e938b0bf9bbf5e5fed8b8` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:0451d82fa1875af1", "xxh:91d489cf2c266cd8", "xxh:75e06eba60213497", "xxh:0302fa48792426f6"]
+- `e951984a4c1450596022b` · generic · windows — process == "svc:dps" AND memory string contains "2042/02/07:12:09:51"
+- `e97dd8c3141f49077d612` · generic · windows — process == "svc:dps" AND memory string contains "2063/06/29:15:54:00"
+- `e984a2d09734bd16a0a90` · generic · windows — process == "svc:dps" AND memory string contains "2049/09/04:09:02:35"
+- `e98821bbc538e75bbc40c` · generic · windows — process == "svc:dps" AND memory string contains "2020/02/04:11:50:07"
+- `e9903e1f373b33d63864f` · generic · windows — process == "svc:dps" AND memory string contains "2041/03/09:04:59:00"
+- `e99249670f5780bac563e` · generic · windows — process == "svc:dps" AND memory string contains "2018/04/05:16:00:31"
+- `e9af2bdc26ea05f463025` · generic · windows — process == "svc:dps" AND memory string contains "2103/11/11:07:39:06"
+- `e9bcb86491ef82cecd2fd` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 7: ["xxh:a45baddfde29461c", "xxh:0b2c7f2f5273f9fe", "xxh:a07cda0d50e91fca", "xxh:d7536c78bfc10a79", "xxh:9f6a8225c264279c", "xxh:4b7f932b8e519db2", "xxh:4c81c96206dba0ba"]
+- `e9cc915ef53308a7d2dbd` · generic · windows — process == "svc:dps" AND memory string contains "2017/10/08:19:20:26"
+- `e9dad814d6a141b1db8be` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2018/09/05:14:35:11", "2019/08/06:09:29:08", "2019/08/05:09:16:40"]
+- `e9e565158c22392e14722` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 11: ["xxh:21edca20fa95c597", "xxh:147884b690d6ab09", "xxh:04ddebf147cf3459", "xxh:81b201b5b22944b6", "xxh:f6522c8d530ffdb2", "xxh:507e9c39e27be953", "xxh:26686d3a80d53c60", "xxh:61b4c2d274fad8c9", "xxh:4272b9a01a641979", "xxh:1b2e7cfc35603a38", "xxh:b0cce6e6a21496d8"]
+- `ea05e190b0b10a8c533c4` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 8: ["xxh:d981c06526c2a661", "xxh:104b60d13cecec10", "xxh:32bba17a9cbe1983", "xxh:473d1f0dd5cadc9b", "xxh:e723cc86432a5dc9", "xxh:ada546587f775283", "xxh:0f6de2546e539000", "xxh:c4b9320be6b6233c"]
+- `ea09d13cdbc2f59981145` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:5782d7cb2ab51655", "xxh:6985e6b07e76eab3", "xxh:9af83e6b34b1b28e", "xxh:9ec788e813761294", "xxh:bf372b9bdf58daa4"]
+- `ea0d2f5ac45bab59cd505` · generic · windows — process == "svc:dps" AND memory string contains "2046/03/21:18:22:28"
+- `ea11f7c5b12960f16ad5c` · generic · windows — process == "svc:dps" AND memory string contains "2058/06/03:06:41:10"
+- `ea2720519610e48207371` · generic · windows — process == "svc:dps" AND memory string contains "2041/10/08:08:07:41"
+- `ea4522995d6b2b4488c96` · generic · windows — process == "svc:dps" AND memory string contains "2020/04/06:22:19:24"
+- `ea45cf440b2d653bc6dbe` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:cef564ec9c4e9e89", "xxh:93708a15d677d014"]
+- `ea49bc5a1c6c82c3e4587` · generic · windows — process == "svc:dps" AND memory string contains "2055/09/12:14:47:04"
+- `ea4c7905b192790f9828b` · generic · windows — process == "svc:dps" AND memory string contains "2091/08/01:01:16:09"
+- `ea4d0bdca62e9923c400b` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:2c58f4777a9078de"
+- `ea4ede39d35bb57ea4fb6` · generic · windows — process == "svc:dps" AND memory string contains "2065/06/21:08:47:04"
+- `ea60ff50088f2a2df0f87` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:584bd864bf2d3935", "xxh:e89e59a22babde2c"]
+- `ea65b026144a7e16d35e7` · generic · windows — process == "svc:dps" AND memory string contains "2017/06/27:02:48:00"
+- `ea8633a580e63a79e737e` · generic · windows — process == "svc:dps" AND memory string contains "2020/02/18:06:14:39"
+- `ea8655b5cdc82014264cf` · generic · windows — process == "svc:dps" AND memory string contains "2071/02/11:08:23:33"
+- `ea99527c63dd572ae977a` · generic · windows — process == "svc:dps" AND memory string contains "2059/06/03:04:57:15"
+- `ea99722275fd99a56f386` · generic · windows — process == "svc:dps" AND memory string contains "2018/07/24:11:25:57"
+- `ea9b6829ff32565ace0dd` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 59: ["xxh:23b89970d04e97d4", "xxh:eee50a2e37e11ef3", "xxh:6c7617e74fc830f4", "xxh:fccbd05fa21322d0", "xxh:3a5197372fdcfe07", "xxh:68a6ccc888a1bc96", "xxh:29e77515097a9c73", "xxh:a57bf823a2692b4c", "xxh:f7813f64a9b54f12", "xxh:81d232c70aeb10ef", "xxh:6fbf41f1b0e6fe65", "xxh:7e73d137a7c2224b", "xxh:63e68d4ea5249a95", "xxh:fccbd05fa21322d0", "xxh:01483b9bd4a7590b", "xxh:47a20b7201970e06", "xxh:56e7142984fce1da", "xxh:65502bb5bc6d22c5", "xxh:6cf15d45df12b8e4", "xxh:09c9123b15b0d7ed", "xxh:711f7f9c3c549551", "xxh:f0f6a303a1fb0460", "xxh:135a1c51da13696a", "xxh:2274222177ff60a9", "xxh:1e22d9af5bc96d75", "xxh:018e5502fe6f7cfc", "xxh:4bf12effbc2f39a6", "xxh:570f4cf2d80efc7b", "xxh:754bf20ecc3b899f", "xxh:6c5819f79f4f0d9f", "xxh:475afd9eaefe329f", "xxh:a9c351b2889b3468", "xxh:5ef05c1612cb5807", "xxh:9a87864d9855c5aa", "xxh:54e50ac175e44a7d", "xxh:e49307446ff1bb1e", "xxh:0aec16a0bbc303af", "xxh:2decc0f24e5361e2", "xxh:19a3cdc2dce6ea09", "xxh:309b7d8007f8e856", "xxh:b8edae5faa64d78a", "xxh:89bbd662d82f08e2", "xxh:6135cffd621eb5b0", "xxh:513717144d51face", "xxh:5d92648befc989c4", "xxh:47fb3894d9894ad4", "xxh:1a6a0166a4fbb11a", "xxh:3bd1b1380cb2aa30", "xxh:8ce2431fb963bdad", "xxh:4e823ea47944f5e6", "xxh:aa5f24faab74fe25", "xxh:9e7ecfc82fda1e7c", "xxh:188fd813ea041ab3", "xxh:c729f5d0a7848313", "xxh:32533c52a83a4a54", "xxh:11ad6bca290dfbd9", "xxh:bf13faec5e1dfab8", "xxh:ef60723013269b90", "xxh:ea499b414cc8bf40"]
+- `eaa1c34a313bfdf01eeff` · generic · windows — process == "svc:dps" AND memory string contains "2022/07/01:09:55:02"
+- `eaa673c1cb687079eb5f8` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:5c4f8b93a723216c", "xxh:5703df0bf58b2877"]
+- `eaae5058d86a9a648897d` · generic · windows — process == "svc:dps" AND memory string contains any of 4: ["2019/02/19:13:51:32", "2019/03/08:23:49:57", "2019/01/25:14:30:50", "2019/01/08:21:07:07"]
+- `eab4b85702e2016387534` · generic · windows — process == "svc:dps" AND memory string contains "2021/03/19:22:46:14"
+- `eab5fa84fd0904d8a4222` · generic · windows — process == "svc:dps" AND memory string contains "2019/09/12:20:50:57"
+- `eab884ffa92705e1fb36f` · generic · windows — process == "svc:dps" AND memory string contains "2022/01/22:15:18:01"
+- `eabc2d8be3c3f83322142` · generic · windows — process == "svc:dps" AND memory string contains "2072/03/15:05:03:01"
+- `eae89fde0b3e6804d7aed` · generic · windows — process == "svc:dps" AND memory string contains "2019/12/14:16:51:11"
+- `eaf8930ef0f86741c57f6` · generic · windows — process == "svc:dps" AND memory string contains any of 10: ["2023/04/10:21:51:25", "2023/05/09:15:30:11", "2022/12/11:02:39:20", "2023/05/14:03:26:32", "2087/05/01:09:06:48", "2023/04/10:21:51:25", "2023/03/20:17:07:31", "2022/09/20:04:57:35", "2023/05/03:19:38:30", "2023/02/15:06:55:11"]
+- `eb1dabc6979377f753284` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:4d06fb7e90f76ddf", "xxh:1c73a279639c148d", "xxh:11291f2cf7dfd6d8", "xxh:08c5bbc55cd554c1", "xxh:018812e648621db0"]
+- `eb21acb4d366d358e4412` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:f0278be1d04c422b", "xxh:f62c6699d8f353c5", "xxh:92a7bc4ff301b961"]
+- `eb25e736a3cb946b2e50c` · generic · windows — process == "msmpeng.exe" AND memory string contains any of 2: ["\"IspoAC\\/1.0.0\"", "IspoAC.dll"]
+- `eb27cea7b315aefe1e173` · generic · windows — process == "svc:dps" AND memory string contains "2092/07/29:23:20:19"
+- `eb33d35bef49de5b3b563` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 8: ["xxh:97e6544744a4dd37", "xxh:81980903ad9c057b", "xxh:75270c4b849b8ac0", "xxh:b6658edac5f5915c", "xxh:0d8f122087fe1a2e", "xxh:40a04370c970cba1", "xxh:ee68ad76f95faf1e", "xxh:3b7bdd43f456e3ee"]
+- `eb407a539c2defa0a34d9` · generic · windows — process == "explorer.exe" AND memory string contains any of 2: ["tooltip_class32", "Mitos.is The Game"]
+- `eb477db772727b303f546` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:8d8017f407808200", "xxh:fe2f245c4fb7ea05", "xxh:2103d226ee733ff6", "xxh:9199313bc15401f2", "xxh:3d365f03ad83bc0a"]
+- `eb48fe7536ba7c51b8744` · generic · windows — process == "svc:dps" AND memory string contains any of 10: ["2053/02/09:07:36:27", "2058/11/12:01:33:08", "2048/01/24:10:47:39", "2068/09/21:04:41:53", "2077/12/06:06:28:12", "2048/02/18:23:55:10", "2086/06/10:01:00:46", "2093/11/26:07:00:11", "2045/08/19:08:23:18", "2048/02/18:23:55:10"]
+- `eb55207ab85035af29d67` · generic · windows — process == "svc:dps" AND memory string contains "2018/08/22:07:49:38"
+- `eb58a7cd85951011511bb` · generic · windows — process == "nissrv.exe" AND memory string contains "antiecho"
+- `eb60343693eb0d038da10` · generic · windows — process == "svc:dps" AND memory string contains "2071/12/26:06:19:21"
+- `eb65265d947e08083fd34` · generic · windows — process matches glob "catz*.exe" AND memory string contains any of 6: ["Kazo Cheats", "Kazo Spoofer", "catzilla.dll", "kazo-cheats.com", "kazo-client\\client-loader", "Sentinel has detected a Security Violation"]
+- `eb7234371a4c6d538a32f` · generic · windows — process == "svc:dps" AND memory string contains "1970/11/21:14:52:08"
+- `eb73d7d2086ddad113cd4` · generic · windows — process == "svc:dps" AND memory string contains any of 4: ["2090/07/25:10:24:22", "2070/03/23:07:14:09", "2042/05/29:09:33:43", "2093/10/10:16:14:32"]
+- `eb811d5c688a90c7c5153` · generic · windows — process == "svc:dps" AND memory string contains "2047/02/15:06:20:14"
+- `eb8a214396fe25acd789f` · generic · windows — process == "svc:dps" AND memory string contains "2022/01/07:07:56:00"
+- `eb8a26490a984748040ae` · generic · windows — process == "svc:dps" AND memory string contains "2022/05/13:11:27:28"
+- `eb8e0920646c5909c763a` · generic · windows — process == "svc:dps" AND memory string contains "2021/12/28:20:32:24"
+- `eb92dae0eb37411b55e3b` · generic · windows — process == "svc:dps" AND memory string contains "2054/07/03:22:40:42"
+- `eb98cc3aacd0d392f5374` · generic · windows — process == "svc:dps" AND memory string contains "2023/04/24:17:39:46"
+- `eb9a0dd11cd9ecc7a4616` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:e82e220d73e4df5a", "xxh:c226bdb902843b63"]
+- `ebc49826e599df410664f` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2021/10/14:17:56:25", "2021/10/31:03:40:46"]
+- `ebc61ce67b82bcc31cd81` · generic · windows — process == "nissrv.exe" AND memory string contains any of 2: ["Dream-Agent/", "205.178.182.40"]
+- `ebe54b7726aa30580973b` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2019/04/18:16:14:30", "2069/11/13:21:49:24"]
+- `ebecaf666efab72ab2dce` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:7e01ac98e2e8d71b", "xxh:4b62c4691ca2be25"]
+- `ebefccd194f162b81d1f2` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:08e8215736240117"
+- `ebfc56fed7654ba10208d` · generic · windows — process == "svc:dps" AND memory string contains "2017/11/23:17:49:12"
+- `ec2338154b19402815d95` · generic · windows — process == "svc:dps" AND memory string contains "2053/04/14:18:48:46"
+- `ec2447041fbedfd0764aa` · generic · windows — process == "svc:dps" AND memory string contains "2061/10/27:00:27:16"
+- `ec3e29cb804b7ccba7fac` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:66ccfd1bb29680a4", "xxh:b4f8921d9cc6e7f0"]
+- `ec429a8c19dac1997416a` · generic · windows — process == "svc:dps" AND memory string contains "!547e17!"
+- `ec4a1f9271f879083a03c` · generic · windows — process == "svc:dps" AND memory string contains "2087/05/19:06:02:50"
+- `ec4bad86b2e62fa67be6f` · generic · windows — process == "svc:dps" AND memory string contains "2016/05/30:16:33:32"
+- `ec5684c9b8321fea3c242` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:0a9bd3bb4fee9ada"
+- `ec6302743e0cc9a4ffbca` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2018/08/01:17:37:45", "2019/01/10:11:16:00"]
+- `ec66b146ffe860b758ee2` · generic · windows — process == "svc:dps" AND memory string contains "2020/07/04:22:47:49"
+- `ec69b6431f17d51fca8dd` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 9: ["xxh:60a1b8d57b7f08a7", "xxh:2071c4fe18d4dbe3", "xxh:ba192342ba0863ed", "xxh:576257f3e1b4175e", "xxh:d9bb699201575313", "xxh:e605a90a9fec364d", "xxh:9b9eeaff3c7ccafb", "xxh:3b21f37c79dc0657", "xxh:98a981e6a9277f29"]
+- `ec7e4a427d22a0d401f48` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:82ec85316e09f4ac", "xxh:289f0710cba94f33", "xxh:05083ab630cee135", "xxh:87b371cce3a7bdb3"]
+- `ec922532ef94f820d647c` · generic · windows — process == "svc:dps" AND memory string contains "2017/01/26:11:38:20"
+- `ec942dbba029dac37349d` · generic · windows — process == "msmpeng.exe" AND memory string contains "MoonDLL.pdb"
+- `ecac9a8cf91d8b71f2455` · generic · windows — process == "svc:dps" AND memory string contains any of 4: ["2098/10/23:12:51:10", "2021/10/15:19:37:52", "2021/10/17:12:24:08", "2021/03/06:09:27:18"]
+- `ecacd269e3035a60c2df3` · generic · windows — process == "svc:dps" AND memory string contains "2017/11/25:21:41:34"
+- `ecae25121fbbaff261d7a` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:2ef6aaeaa2b75d46", "xxh:d5fda3d68799efcb"]
+- `ecc3aeaebee4a27610b42` · generic · windows — process == "svc:dps" AND memory string contains "2020/09/28:01:13:10"
+- `ecc55e5c1d7d9ce5c7182` · generic · windows — process == "svc:dps" AND memory string contains any of 23: ["1970/01/01:00:00:00!75905b", "1970/01/01:00:00:00!719ef9", "1970/01/01:00:00:00!75ddc4", "1970/01/01:00:00:00!75c94d", "1970/01/01:00:00:00!7604a0", "1970/01/01:00:00:00!715a59", "1970/01/01:00:00:00!717a31", "1970/01/01:00:00:00!742473", "1970/01/01:00:00:00!750dcb", "1970/01/01:00:00:00!72690e", "1970/01/01:00:00:00!72fb48", "1970/01/01:00:00:00!76c6c8", "1970/01/01:00:00:00!745602", "!75319d!", "!77bc4b!", "!78e1e7!", "!781045!", "!7726c5!", "!7988f7!", "!7847e0!", "!740cab!", "!79c87b!", "!784689!"]
+- `ecc93aa9f114fda052d16` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:c392b84aa2108825", "xxh:a719a87dc5b2fc33", "xxh:7a3e5f2b76fed8e3", "xxh:d2c9bc2028128b74", "xxh:f59575162c3202e9"]
+- `ecc9b1b5b0be67ba7b11c` · generic · windows — process == "svc:dps" AND memory string contains "2018/09/02:13:56:05"
+- `ecd6d1ef4ec7a28a38808` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["2019/04/06:11:59:39", "2019/08/06:21:19:28"]
+- `ece27835ecd021d801006` · generic · windows — process == "svc:dps" AND memory string contains "2020/06/01:15:17:45"
+- `ece89853a0b014894f7a7` · generic · windows — process == "svc:dps" AND memory string contains "2080/07/23:10:38:00"
+- `ecffe5bb704d6f8a2ea75` · generic · windows — process == "svc:dnscache" AND memory string contains "dl.uc.tk"
+- `ed02f0f949c477df5d7e6` · generic · windows — process == "svc:dps" AND memory string contains "2016/03/27:01:17:22"
+- `ed05d19e21ba502b8f376` · generic · windows — process == "svc:dps" AND memory string contains "2020/05/22:12:10:58"
+- `ed1a80620381526a946fb` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:acfb248a36fcdb2b"
+- `ed1ac8ed438094b351766` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 14: ["xxh:0879aeeb66e9a2aa", "xxh:e5a176a5f06036e8", "xxh:ed63a6e8734bd0fb", "xxh:c3a8beb296f04def", "xxh:65b1e2dcfe498f13", "xxh:58c2af9d31cd7193", "xxh:08937f5c70fa4f32", "xxh:da78af74ed930283", "xxh:b74fbb76dd87c07a", "xxh:7faa5eb169150510", "xxh:4a939239468568f2", "xxh:29218a1360887488", "xxh:49c31e1614e8d7cb", "xxh:e5e01742b76afd96"]
+- `ed23409e29ea83d43c49c` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2018/07/14:01:17:49", "2018/05/02:23:20:18", "2018/07/14:01:08:55"]
+- `ed33449f2c854774434cf` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:c735f5c9203657a7", "xxh:db3f0b5aa5b6636a", "xxh:206b19e563968099", "xxh:66d1f272afdb3041", "xxh:4b3599707af27208"]
+- `ed480beb856eb9c85b7b0` · generic · windows — process == "svc:dps" AND memory string contains "2018/06/22:12:00:11"
+- `ed59e267f000603f01744` · generic · windows — process == "svc:dps" AND memory string contains "2020/04/28:02:53:40"
+- `ed62f2ecf7b15f240c5fa` · generic · windows — process == "svc:dps" AND memory string contains "2020/07/15:08:12:13"
+- `ed65796e0fda972b19f9c` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 6: ["xxh:14c0c38aefe5d65e", "xxh:1fd8d4935245876f", "xxh:ec425ce0362a2d99", "xxh:2b7693eea2dda176", "xxh:dc07df3fc3fd6bc9", "xxh:d59b78b0507a92af"]
+- `ed676beefe8bacde7cba5` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:26839fdef19cc8f9", "xxh:bcad9d0526cd0369"]
+- `ed7b878bbede135b760f0` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 8: ["xxh:ba0bdf5b1771b635", "xxh:cb22e76d57a57705", "xxh:6f9db4b5e5450526", "xxh:ea1190ec0fcb8e60", "xxh:d7e0df7d8ec9a404", "xxh:5455b5467505729f", "xxh:2254bd15ab0c16d0", "xxh:5842dced27d68810"]
+- `ed8affbb06517b5406163` · generic · windows — process == "svc:dps" AND memory string contains "2019/09/17:23:02:39"
+- `ed950637da50b8d358956` · generic · windows — process == "svc:dps" AND memory string contains "2022/05/05:02:47:18"
+- `ed9cdfa19b7cdd8012084` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["xxh:7da303ba9138023c", "xxh:66b8d7501ca5c104", "xxh:ec829738caf51ab2", "xxh:2b98df162e178b96", "xxh:3814d3d65378221d"]
+- `edaa5e8f7ea27c5c5a1d6` · generic · windows — process == "svc:dps" AND memory string contains "2022/05/15:22:09:52"
+- `edb072077c8d6b0e89959` · generic · windows — process == "svc:dps" AND memory string contains "2018/09/09:13:38:56"
+- `edb081a7cd20dfcbe2782` · generic · windows — process == "svc:dps" AND memory string contains "2014/08/02:11:33:12"
+- `edb7a8a2cbd41b5f031ce` · generic · windows — process == "svc:dps" AND memory string contains any of 2: ["!2021/08/18:21:30:24!0!", "2020/06/23:01:36:00!0!"]
+- `edcdd3f7de51049636bba` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2038/08/05:03:52:34", "2076/06/25:20:17:37", "2038/04/02:11:04:39"]
+- `edd649610c9b49c0a895c` · generic · windows — process == "svc:dps" AND memory string contains "2018/11/19:06:08:56"
+- `eddff4ecb5998971cbb55` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:e6cd10d7985e6613", "xxh:cba2acd7acdb0ece"]
+- `ede7d11a20e4a275d522f` · generic · windows — process == "msedge.exe" AND memory string contains any of 3: ["fivem-external-recoded", "fer_boot.log", "dll-mode_edge.dll"]
+- `edece488f104105a57a8c` · generic · windows — process == "svc:dps" AND memory string contains "2018/01/24:09:23:57"
+- `edfd9cacb336975ed62e6` · generic · windows — process == "svc:dps" AND memory string contains "2020/06/09:23:23:34"
+- `ee019f8b799967ddfebdf` · generic · windows — process == "svc:dps" AND memory string contains "2021/07/29:05:56:39"
+- `ee1c1d4096c3a94be85b4` · generic · windows — process == "svc:dps" AND memory string contains "2021/11/11:13:55:04"
+- `ee1d4f3b49f3d35163801` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:5844db7ca2db5cfc", "xxh:1aea2641763108e8", "xxh:0e86e2721c3b04df"]
+- `ee30ec11d93b3403d7451` · generic · windows — process == "svc:dps" AND memory string contains any of 5: ["2052/08/06:10:20:07", "2019/07/17:17:03:37", "2021/01/03:20:06:38", "2105/12/24:23:22:57", "2052/12/16:07:44:27"]
+- `ee324fd7f437ec07e8336` · generic · windows — process == "svc:dps" AND memory string contains "2022/05/18:16:53:45"
+- `ee37913c91a902d3ba5ad` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:749fc5668ccce107", "xxh:e9512a2b298cb679", "xxh:14fb8474cf69a360"]
+- `ee42c3f7dbd6a782aa86c` · generic · windows — process == "svc:dps" AND memory string contains "2086/06/10:01:00:46"
+- `ee45e7368d60dcaeded63` · generic · windows — process == "svc:dps" AND memory string contains "2072/11/10:16:42:55"
+- `ee480293f1af2068665a9` · generic · windows — process == "svc:dps" AND memory string contains "2022/04/19:18:39:31"
+- `ee4b9b9a6f01da21bdfd5` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:6d2e9eff9210a6da", "xxh:9c188a755e6af9de", "xxh:4b1c4366b0b301f6"]
+- `ee5fdf824122748a8e1bc` · generic · windows — process == "svc:dps" AND memory string contains "2021/06/06:19:01:40"
+- `ee68b37d1d723440081c8` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:330362f2cb412ae3"
+- `ee771e445155adad223e5` · generic · windows — process == "svc:dps" AND memory string contains "2021/03/20:05:22:17"
+- `ee87694d1197ee03c9748` · generic · windows — process == "svc:dps" AND memory string contains "2068/10/08:10:26:19"
+- `ee8979a6b61ca59a84080` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2019/04/15:16:58:13", "2019/04/15:16:50:23", "2019/04/17:16:03:29"]
+- `ee913ac7db154fa24faa7` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 12: ["xxh:a38891ee85f868a1", "xxh:a2dfb8a6d2d494e3", "xxh:d236946c3efc0f36", "xxh:4f3779d1c356f7f3", "xxh:074fd8d20cf4f8ac", "xxh:70a6ece8ca8fa18d", "xxh:d78a5eaa4f0b2943", "xxh:a03ae691d5c9e039", "xxh:e673e37de87e00b4", "xxh:959a402b66ece393", "xxh:e0ac32589bf31ccd", "xxh:507cdb8d0ee1ce03"]
+- `ee9673fa476ad63b4ba6f` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 12: ["xxh:caf6d18a10830ead", "xxh:aa6153b36275e68b", "xxh:4c138d28418cc00f", "xxh:adcf70474f53e646", "xxh:85d945e993441196", "xxh:846808a9d6fc8794", "xxh:4a726b3d40153550", "xxh:712b0fd5a82fb569", "xxh:03a0e7a0b290a058", "xxh:71ec8ee71eddd528", "xxh:64c0067399478db7", "xxh:1f28f126bb27848a"]
+- `ee996f1cf5c5aebabd022` · generic · windows — process == "svc:dps" AND memory string contains "2087/07/29:17:55:28"
+- `ee9fbd94cf34efc0504ba` · generic · windows — process == "svc:dps" AND memory string contains "2021/03/06:10:58:30"
+- `eeb41fc0d89e175642a24` · generic · windows — process == "svc:dps" AND memory string contains "2018/12/26:10:43:13"
+- `eeb794b1fbf55b9936fac` · generic · windows — process == "svc:dps" AND memory string contains "2101/02/21:23:12:17"
+- `eeb7c336bd1d5d845e86e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 13: ["xxh:286e20b31dc8ba76", "xxh:5f89dde020d8ec1f", "xxh:0f49f9b802a153cf", "xxh:7dee747d52d05096", "xxh:0cc9904169403286", "xxh:2950bca20df958cf", "xxh:7186e29d6aba038f", "xxh:7296fd56fe917ece", "xxh:108d52e287dbcf56", "xxh:217a2f98f3619f51", "xxh:c622e337ff99e75e", "xxh:7d82b50d474bacab", "xxh:6fd9904e52a4c48e"]
+- `eebda1a216fcab6825fe5` · generic · windows — process == "svc:dps" AND memory string contains "2022/06/02:16:56:05"
+- `eefa2bec403a4398df0ab` · generic · windows — process == "lsass.exe" AND memory string contains any of 2: ["keyauth.win", "keyauth.cc"]
+- `eefe45b2bc246d9b21225` · generic · windows — process == "svc:diagtrack" AND memory string contains any of 13: ["reg delete hkey_current_user\\software\\microsoft\\windows\\currentversion\\explorer\\runmru /va /f", "start /MIN cmd.exe /C \"del %windir%\\Prefetch", "fsutil usn createjournal m=2147483648 a=1 C:\\", "cmd.exe /C \"del %windir%\\Prefetch", ".pf /f /q >nul & reg delete", "fsutil usn deletejournal", "/c ping 1.1.1.1 -n 1 -w 3000 > nul & del /f /q", "/c ipconfig /flushdns", "ipconfig/flushdns", "ipconfig /flushdns", "fsutil deletejournal", "fsutil usn createjournal m=2147483648 a=1 C", "vssadmin delete shadows /for=c: /all"]
+- `ef0208631e79ccbcbe98b` · generic · windows — process == "lsass.exe" AND memory string contains any of 2: ["dl.uc.tk", "unicorn-hacks.net"]
+- `ef0b8321291579020affe` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 2: ["xxh:6f537e2b193c87c5", "xxh:bb1675be49111f8a"]
+- `ef0cb250d4719f3752c1e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 37: ["xxh:a3a5c98477a2bb9d", "xxh:573ab62e195ca511", "xxh:c9a5dfd409abe2e3", "xxh:825389f58a32cd41", "xxh:92cae674c8ac7edf", "xxh:f7ef565319598cdf", "xxh:e03b124f3a26ca6c", "xxh:e8467b47c5a6febc", "xxh:0f2beb5d3a2f4aa3", "xxh:1b99cbf0a6232773", "xxh:06e49f9422bac0aa", "xxh:435ade4cda33333c", "xxh:47615a26c0809c54", "xxh:ff05b01a266a75f9", "xxh:2853dc70e37e497a", "xxh:7a03da141c8c5243", "xxh:d00031aef3a1ebc0", "xxh:8a4ec87411e98b92", "xxh:81b4c899756bc485", "xxh:5cf995f3133f36eb", "xxh:2537f7a4fc564f9c", "xxh:7cdc36ed2e2b9fef", "xxh:a49feb0c2fc5aeb4", "xxh:9b3deb038fc65417", "xxh:f629e16cd713ab9f", "xxh:f1319a60160b40ef", "xxh:c0eb811b99472ae3", "xxh:096f522b801ac892", "xxh:52efc7605189dca4", "xxh:b6369510a790a082", "xxh:3d2e62e719c51cf7", "xxh:b89784b0984ea36f", "xxh:d7a379d596ca56b8", "xxh:8e50b950a6daae53", "xxh:3624a875405c2258", "xxh:ab1f26e3bb63f999", "xxh:1fb6b992b3c89803"]
+- `ef235fe1a444f50d8e8c5` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:12ac06201bec9f04", "xxh:e84d482f1f8ec765", "xxh:7c3d023a30f5de8d", "xxh:c1f5b9008897c657"]
+- `ef2431f038e990cc051d6` · generic · windows — process == "svc:dps" AND memory string contains "2018/10/10:15:33:01"
+- `ef336f51fc901a58c436e` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains "xxh:11c3b6a76fec2257"
+- `ef395e328aca3794c01d0` · generic · windows — process == "svc:dps" AND memory string contains "2021/05/25:15:19:02"
+- `ef3cbddb1db11613bda38` · generic · windows — process == "svc:dps" AND memory string contains "2018/04/30:22:07:35"
+- `ef4b2b8bcdf08956acfc1` · generic · windows — process == "svc:dps" AND memory string contains "1971/01/28:15:49:06"
+- `ef5246eb9a8928c60e68a` · generic · windows — process == "svc:dps" AND memory string contains "2085/08/16:07:17:23"
+- `ef52e49b6067521ca29f2` · generic · windows — process == "svc:dps" AND memory string contains any of 3: ["2019/05/03:00:50:14", "2018/11/09:23:12:52", "2019/03/25:23:54:09"]
+- `ef59a1087d7284f42afff` · generic · windows — process == "svc:dps" AND memory string contains "2022/07/15:05:18:49"
+- `ef87b658b7c26e6f6a9c3` · generic · windows — process == "svc:dps" AND memory string contains "2019/07/13:22:10:49"
+- `ef88ceaa67b1f4a252ac7` · generic · windows — process == "svc:dps" AND memory string contains "2019/04/14:13:46:17"
+- `efa1871abfec6fa29b73e` · generic · windows — process == "svc:dps" AND memory string contains "2021/06/06:19:01:40"
+- `efae5400a9b8faf7cadb3` · generic · windows — process == "svc:dps" AND memory string contains "2019/01/31:20:14:46"
+- `efcc991c5c7a4439a0aad` · generic · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 4: ["xxh:15dd445f1acba07e", "xxh:5ca882853a724ccb", "xxh:d19302a84a01f155", "xxh:76c7abafae306e47"]
+- `efd8d953f2419f42d52c3` · generic · windows — process == "svc:dps" AND memory string contains any of 6: ["2018/02/16:00:48:40", "2018/02/15:14:53:23", "2018/02/15:15:04:07", "2018/01/05:00:39:17", "2018/01/16:18:21:27", "2018/01/25:03:07:49"]
+- `efe62de756fa54f44e300` · generic · windows — process == "svc:dps" AND memory string contains "2016/01/24:01:39:00"
+- `efe9c05a452a80f54fdc8` · generic · windows — process == "svc:dps" AND memory string contains "2018/06/03:16:54:00"
+- `effa41c8048844cf358ca` · generic · windows — process == "svc:dps" AND memory string contains "2013/10/16:17:26:21"
+
+### minecraft (106)
+
+- `e041c7c4d0b316ef1c15e` · minecraft · windows — process == "lsass.exe" AND memory string contains "api.haze.yt"
+- `e082e0e4c0bab3eb48a8b` · minecraft · windows — process == "svc:dps" AND memory string contains "2021/01/15:05:15:08"
+- `e0dae4b93b7fa2b2c1bf8` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 2: ["meteordevelopment.meteorclient.systems.modules.combat.AutoTotem", "meteordevelopment.discordipc.DiscordIPC.class"]
+- `e123aade4665fe8dd5342` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 12: ["keystrokesmod.client.module.modules.client.SelfDestruct", "Lac/sapphire/client/module/impl/combat/ReachModule;ty.class", "ac.sapphire.client.module.impl.visual.ESPModule", "me/peanut/hydrogen/module/modules/combat/AimBot.classU", "ravenweave/client/module/modules/combat/HitBoxes.classPK", "xyz/flapjack/fractal/modules/impl/combat/Velocity", "me/kopamed/module/render/ClickGUI.classUT", "net.ccbluex.liquidbounce.file.FileManage", "Bnet/aspw/client/visual/hud/element/elements/Notification$FadeState", "Autoclicker.class", "AutoClickerModule.kt", "killaura.class"]
+- `e12b3cb098be26ba1d26e` · minecraft · windows — process == "svc:dps" AND memory string contains "2083/09/17:08:33:11"
+- `e12f06554f91e4517a6da` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 2: ["essential.dat.muio.dew.bgzu", "pingisfun.hitboxplus"]
+- `e133fb4de2bb180eec3c2` · minecraft · windows — process == "javaw.exe" AND memory string contains "me.stormcph.lumina.module.impl.player.NoFall.classUT"
+- `e170636628b3817713cf2` · minecraft · windows — process == "javaw.exe" AND memory string contains "Drip Lite"
+- `e18915de69cb052c9d8cb` · minecraft · windows — process == "javaw.exe" AND memory string contains "com.mrzak34.thunderhack.util.tooltip.ThunderTooltipData.classPK"
+- `e18c42e4237ecc5db33f1` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 5: ["Rise Client 2024. All Rights Reserved", "assets/minecraft/rise/font/Icon-1.ttfPK", "https://raw.githubusercontent.com/risellc/LatestRiseVersion/main/Version", "hackclient/rise/oc", "wss://auth.riseclient.com:8443"]
+- `e1bb55152bceaee90805b` · minecraft · windows — process == "svc:dps" AND memory string contains any of 3: ["2025/12/12:12:35:40", "2025/08/14:14:29:20", "2025/12/12:12:33:05"]
+- `e1d88d555f565c060e655` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 2: ["( ^(?:[a-zA-Z]:\\)?(?:[\\w]+\\)*\\w{10}.dll$|^\\w{10}.dll$)", "b/otKY%xY]$;1f 8)"]
+- `e1e4cc28f324ab4130cd1` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 4: ["Sampler10_64.png", "sn3f.png", "5Ra1Z 7)", "inventory_24.png"]
+- `e21843dad1b0e7fd2b1d2` · minecraft · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 5: ["com/cipher/mod/CipherMod", "com/cipher/mod/feature/KillAuraFeature", "com.cipher.mod.CipherMod", "ciphermod.mixins.json", "cipher_config.json"]
+- `e2787c5cc71e7ef979dff` · minecraft · windows — process == "lsass.exe" AND memory string contains any of 2: ["*cigar.wtf", "cigar.wtf"]
+- `e2a67565fc601f71c1652` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 4: ["org.bleachhack.module.mods.AirPlace.classUT", "org/bleachhack/", "org.bleachhack.", "bleachhack_outline"]
+- `e2d51ff2ebceab9231274` · minecraft · windows — process == "javaw.exe" AND memory string contains "walksy/optimizer/WalksyCrystalOptimizerMod"
+- `e2f00ace6e10b7615e1d0` · minecraft · windows — process == "svc:dnscache" AND memory string contains "dl.uc.tk"
+- `e2fc1ff01306a9415ae00` · minecraft · windows — process == "javaw.exe" AND memory string contains "cc.aidshack.module.impl.combat.ExtendedReach.class"
+- `e319932e5fc50ffa69123` · minecraft · windows — process == "svc:dps" AND memory string contains "2024/07/16:19:10:15"
+- `e31da500da5303518409e` · minecraft · windows — process == "javaw.exe" AND memory string contains "phantom.clientlauncher.net:6550"
+- `e33719fcb0f6fcda24247` · minecraft · windows — process == "javaw.exe" AND memory string contains "devs@aristois.net"
+- `e37cb8d2513c55cf97b53` · minecraft · windows — process == "svc:dps" AND memory string contains any of 3: ["2023/01/24:05:31:29", "2022/01/31:18:14:04", "2024/04/28:19:22:22"]
+- `e3a3bb43dec8815f71503` · minecraft · windows — process == "svc:dps" AND memory string contains "2022/06/27:22:55:06"
+- `e3c85a9828857ff63296b` · minecraft · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["xxh:3bc2c73f01b212a3", "xxh:178f1721d34ae148", "xxh:f2a77f2b05fc923d"]
+- `e40fe4051901db2d5a631` · minecraft · windows — process == "javaw.exe" AND memory string contains "net.pugware.module.modules.combat.AnchorMacro.class"
+- `e42d063f968efd8e9878b` · minecraft · windows — process == "javaw.exe" AND memory string contains "SlinkyChannelHandler.class"
+- `e466c0b580f6c8300f35f` · minecraft · windows — process == "javaw.exe" AND memory string contains "com/trytodupe/ttdaddons/features/GhostHand"
+- `e46cea8e0026198d6314b` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 3: ["meteordevelopment/orbit/", "newlauncher >>> versions", "Drip Lite"]
+- `e46e98b80c416c7698c26` · minecraft · windows — process == "svc:dps" AND memory string contains "2020/11/29:14:38:13"
+- `e4a084bf1e04becfcece4` · minecraft · windows — process == "explorer.exe" AND memory string contains "slinky_library"
+- `e4ad800511a9ff798ffce` · minecraft · windows — process == "javaw.exe" AND memory string contains "net.cwhack.features.PlayerEspFeature.classPK"
+- `e4bf383af248ef7e5c728` · minecraft · windows — process == "svc:dps" AND memory string contains any of 2: ["2024/04/29:11:37:35", "2024/04/30:10:10:51"]
+- `e4d6abb957f3c647eb56a` · minecraft · windows — process == "msmpeng.exe" AND memory string contains any of 2: ["\"IspoAC\\/1.0.0\"", "IspoAC.dll"]
+- `e4f1ecad2731809163f4d` · minecraft · windows — process == "svc:dps" AND memory string contains "2021/05/07:15:12:16"
+- `e50714c6f799ca0dd44bb` · minecraft · windows — process == "javaw.exe" AND memory string contains "novoline0/Bootstrap.classPK"
+- `e57f68c0020e2936253aa` · minecraft · windows — process == "lsass.exe" AND memory string contains any of 2: ["dl.uc.tk", "unicorn-hacks.net"]
+- `e5953ba37549086591c6a` · minecraft · windows — process == "javaw.exe" AND memory string contains "bbcdevelopment.addon.bbcaddon.modules.combat.DeathAnchor$1.classUT"
+- `e5ac5a194151aa3e97f4e` · minecraft · windows — process == "svc:dps" AND memory string contains "2021/12/21:12:01:51"
+- `e5ba7cabecc5a45072de2` · minecraft · windows — process == any of 2: ["dwm.exe", "explorer.exe"] AND memory string contains any of 2: ["Alpha Clicker Settings", "HwndWrapper[AlphaClicker.exe;"]
+- `e60355b926a4d2d1e7e46` · minecraft · windows — process == "javaw.exe" AND memory string contains "dev/lvstrng/argon/module/modules/client/SelfDestruct"
+- `e60877d01ae80540b28de` · minecraft · windows — process == "svc:dps" AND memory string contains "2023/06/15:10:18:12"
+- `e6390fd6514ed50dc57be` · minecraft · windows — process == "javaw.exe" AND memory string contains "[MSG] INJECT WHILE YOU'RE IN A SERVER OR LOCAL WORLD"
+- `e6496179a976441b52cd2` · minecraft · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 3: ["Astrae/Heartbeat", "ASTRAE_GUARD_V2", "Local\\Astrae_Handshake_Secure"]
+- `e658679c59ee4d3d23d6a` · minecraft · windows — process == "lsass.exe" AND memory string contains any of 2: ["51.91.73.40", "YV@bOO!"]
+- `e667cfdaef7e7e2f0897f` · minecraft · windows — process == "svc:dps" AND memory string contains "2024/08/10:09:32:26"
+- `e6840c71bdab011d405a9` · minecraft · windows — process == "svc:dps" AND memory string contains "2026/06/06:14:39:11"
+- `e6871a9b2c932ae7b80a9` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 2: ["mike/autototem/mixin/ServerOptOut", "net/qlient/autototem.config/AutototemConfigManager"]
+- `e6ba285483bfde6775cac` · minecraft · windows — process == "svc:dps" AND memory string contains "2039/10/17:04:03:34"
+- `e6c9b3bb349fc00118c2f` · minecraft · windows — process == "svc:dps" AND memory string contains "2011/12/23:10:59:31"
+- `e6d36374c3f69d1adbba9` · minecraft · windows — process == "searchindexer.exe" AND memory string contains "MinimumCPS, MaximumCPS"
+- `e6dd909043f59708243d5` · minecraft · windows — process == "javaw.exe" AND memory string contains "me/herobane/HerosAnchorOptimizerClient.class"
+- `e6f2536a42043a8d65afe` · minecraft · windows — process == "svc:dps" AND memory string contains "2015/12/31:17:11:03"
+- `e70c34a06063595661ea6` · minecraft · windows — process == "svc:dps" AND memory string contains "2022/10/16:04:19:09"
+- `e74775eca68a46a196e55` · minecraft · windows — process == "lsass.exe" AND memory string contains "dropsy.cc"
+- `e757c123f861c9e53abdc` · minecraft · windows — process == "svc:dnscache" AND memory string contains "neverlack.proxy.cosmicdns.com"
+- `e773b46f50facc28fa6fd` · minecraft · windows — process == "javaw.exe" AND memory string contains "8sVf7"
+- `e7cdc5c7a1de79f4d242f` · minecraft · windows — process == "svc:dps" AND (memory string contains "2026/11/04:18:18:00" OR memory string contains "2026/11/13:19:12:26")
+- `e7f5801faa1c916d09632` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 5: ["net.skliggahack.util.DamageUtils.class", "net.skliggahack.module.modules.combat.CwCrystal.class", "net/skliggahack/module", "net.skliggahack.module", "net.skliggahack.module.modules.combat.AutoInventoryTotem.class"]
+- `e81532dd04ca176d40aa0` · minecraft · windows — process == "msmpeng.exe" AND memory string contains "MoonDLL.pdb"
+- `e82314b300406c9156f8e` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 6: ["myau/A", "myau/B", "myau/C", "myau/D", "mixins.myau.json", "myau.mixin"]
+- `e8284185eb6c460b56cfa` · minecraft · windows — process == "nissrv.exe" AND memory string contains "Host: 167.99.154.93"
+- `e8346d073b58746d7d79a` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 22: ["Triggerbot.java", "SelfDestruct.java", "UI not available on the main menu!", "ie/skobelevs/gui/screen/", "abc/def/event/impl", "ops/ec/kekma", "newlauncher >>> versions", "(Ldev/lvstrng/polar/ARGONFz;Ldev/lvstrng/polar/ARGONFA<*>;I)V, TW91c2UgU2ltdWxhdGlvbg==", "dev/nixoly/scrim", "free/minced", "shoreline/client", "Toxick14gt", "kambing/gardenia", "dev/lvstrng/argon", "autoclicker.class", "Killaura.class", "Toxick14gt", "assets/noweakattack/", "me/stormcph/lumina", "modelfix/addons/addon/render", "ie/skobelevs/gui/screen/", "st/mixin/KeyboardMixin"]
+- `e83d0ec2573f59c24c0d3` · minecraft · windows — process == "nissrv.exe" AND memory string contains any of 2: ["Dream-Agent/", "205.178.182.40"]
+- `e893783c212fcf39a2622` · minecraft · windows — process == "svc:dps" AND memory string contains any of 2: ["2020/06/01:15:17:45", "2020/06/23:09:45"]
+- `e91c9d872ec5b0c3620b3` · minecraft · windows — process == "javaw.exe" AND memory string contains "net.fabricmc.fabric.systems.module.impl.combat.KillAura.class"
+- `e92b01347da5b05a16d4e` · minecraft · windows — process == "javaw.exe" AND memory string contains "me.dustin.jex.feature.mod.impl.combat.AnchorAura$1.classUT"
+- `e964ac007d053cfeafb21` · minecraft · windows — process == "svc:dps" AND memory string contains any of 155: ["2021/11/06:20:06:14", "2008/05/12:01:20:55", "2020/08/24:15:03:39", "2021/10/01:22:20:54", "2091/03/01:12:09:36", "2022/04/21:20:25:14", "2022/08/20:18:02:06", "2019/03/14:20:01:24", "2010/10/13:15:15:12", "2020/10/20:19:05:38", "2013/07/20:17:35:28", "2065/06/11:16:23:15", "2021/03/06:10:58:30", "2095/02/04:10:23:25", "2014/08/02:11:33:12", "2050/10/29:14:13:57", "2013/09/24:10:14:04", "2015/11/11:11:05:03", "2021/05/27:23:49:54", "2054/04/04:02:28:40", "2049/01/19:09:42:40", "2015/12/19:14:53:39", "2051/04/24:21:49:35", "2015/12/20:02:58:54", "2015/12/20:04:03:26", "2015/12/20:15:31:32", "2015/12/27:05:38:55", "2016/02/25:00:55:14", "2016/03/26:15:46:09", "2016/03/27:01:17:22", "2016/04/05:06:36:16", "2016/04/18:16:56:55", "2016/05/08:20:17:30", "2016/05/20:05:44:59", "2016/05/22:01:31:04", "2016/05/23:22:35:40", "2016/06/14:15:35:10", "2016/08/02:10:49:29", "2016/08/11:19:52:40", "2016/08/24:13:40:38", "2016/10/22:11:20:15", "2016/11/19:04:32:02", "2017/03/04:23:36:18", "2017/05/22:13:59:31", "2017/06/01:13:26:40", "2017/09/01:15:03:10", "2017/11/03:05:37:35", "2017/11/19:03:44:10", "2018/02/10:23:33:01", "2018/02/20:03:38:27", "2018/02/21:17:32:20", "2018/03/17:11:43:49", "2018/05/20:10:29:42", "2018/05/22:00:29:17", "2018/05/28:04:06:55", "2018/06/02:05:26:04", "2018/06/13:02:10:58", "2018/07/24:11:25:08", "2018/08/07:11:46:02", "2018/08/22:07:49:38", "2018/08/26:22:10:17", "2018/09/02:13:56:05", "2018/09/04:14:38:49", "2018/09/04:14:42:13", "2018/09/05:14:35:11", "2018/09/08:23:26:20", "2018/09/09:11:44:45", "2018/09/17:14:15:26", "2018/09/19:20:21:20", "2018/10/05:18:33:46", "2018/10/10:19:00:42", "2018/10/13:03:15:45", "2018/11/24:17:18:59", "2018/11/27:10:45:39", "2018/11/29:13:16:14", "2018/12/23:12:20:12", "2019/01/08:21:07:07", "2019/01/17:17:12:03", "2019/01/25:14:30:50", "2019/01/25:14:39:53", "2019/02/09:18:14:33", "2020/08/08:12:28:18", "2019/02/19:13:51:32", "2019/02/26:18:05:08", "2019/02/26:18:05:31", "2019/03/04:13:58:36", "2019/03/05:08:08:05", "2019/03/08:23:49:57", "2019/03/26:06:19:43", "2019/04/04:16:27:31", "2019/04/14:13:46:17", "2019/04/17:09:25:29", "2019/04/24:16:38:12", "2019/05/06:16:05:41", "2019/05/16:23:12:04", "2019/11/24:04:50:27", "2019/06/11:17:15:04", "2019/06/23:13:41:51", "2019/07/09:14:20:49", "2019/07/24:11:42:52", "2019/07/29:15:51:29", "2019/09/29:16:44:27", "2019/10/03:14:49:31", "2019/10/13:16:08:29", "2019/12/14:16:51:11", "2019/22/01:17:09:30", "2020/02/07:01:19:23", "2020/03/13:21:50:07", "2020/06/27:22:52:16", "2021/04/11:11:58:38", "2022/06/14:17:18:50", "2022/07/06:10:14:00", "2022/07/24:00:26:51", "2038/10/31:20:59:50", "2021/04/14:01:04:14", "2042/02/07:12:09:51", "2043/03/08:13:05:36", "2048/03/13:19:13:31", "2048/07/18:20:37:00", "2051/02/09:05:58:10", "2054/04/03:00:29:59", "2055/03/08:00:35:40", "2059/01/17:19:37:02", "2065/06/23:01:31:09", "2083/12/05:08:54:36", "2088/05/02:08:41:52", "2093/11/01:06:07:36", "2095/05/08:01:21:11", "2104/08/05:07:07:24", "2021/04/01:00:05:50", "2105/04/25:15:38:10", "2021/01/15:05:15:08", "2101/05/19:17:28:00", "2020/07/22:23:28:56", "2054/07/03:22:40:42", "2020/09/28:01:46:49", "2017/11/18:12:47:33", "2020/06/23:21:14:50", "2021/07/16:00:09:35", "2021/03/06:10:58:30", "2023/05/19:21:09:00", "2022/08/27:18:56:58", "2023/04/04:15:22:10", "2023/03/05:03:22:07", "2020/09/28:01:46:49", "2022/12/23:06:12:21", "2024/06/23:10:35:55", "2053/01/22:14:36:44", "2023/06/09:22:25:14", "2023/04/24:16:29:18", "2024/04/24:14:19:45", "2025/02/08:20:38:06", "2013/10/17:03:28:53", "2024/09/09:17:05:19", "2024/07/04:19:24:11"]
+- `ea2becfa2a1d7e87d01f4` · minecraft · windows — process == "lsass.exe" AND memory string contains "*.neverlack.in"
+- `ea2e14bd9a36586f2f344` · minecraft · windows — process == "svc:dnscache" AND memory string contains "cortana-analytics.com"
+- `ea3a9e710e95ab27ed6e4` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 3: ["selyss/marlowscrystaloptimizer/mixin/ClientConnectionMixin$1.classPK", "selyss/marlowscrystaloptimizer/mixin/ClientConnectionMixin$1.classPK", "marlowcrystal"]
+- `ea5071e8ae52e94de377e` · minecraft · windows — process == "lsass.exe" AND memory string contains "cortana-analytics.com"
+- `ea7509abc7e39effeae49` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 7: ["aqua.events.EventGlow", "aqua.events", "aqua/gui/newpanel", "aqua.events.EventTimer", "aqua.modules.Module", "aqua.modules.player.FastUse", "provided.space"]
+- `ea7b1d22a95ad6748a252` · minecraft · windows — process == "javaw.exe" AND memory string contains "forge/io/github/cdagaming/crystaloptimizer/mixin/ClientConnectionMixin.classPK"
+- `ea8c317952fac7f8f8ebb` · minecraft · windows — process == "svc:dps" AND memory string contains "2047/01/11:22:35:09"
+- `eacafbd1b891268c5fbc6` · minecraft · windows — process == "svc:dps" AND memory string contains "2022/08/14:18:37:29"
+- `eaf08f1272a39f870d98b` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 4: ["fault.haru", "=mdefault.haru", "cc/unknown/module/impl/combat/AimAssist", "cc/unknown/module/impl/combat/Reach"]
+- `eaf4cc5dae91fdf1cd0ba` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 7: ["net.java.h", "G'VGyr4ogt 6)", "ÆAgdi32min.dll", "4/àtßgH=dd", "kXvtv+vk2WWwdEODreTXGv1kNq0VZDGILEvpQZSvq/w=Dd", "fyWKA@ 5", "hQRES"]
+- `eaf7512a18af6bdfb8536` · minecraft · windows — process == "svc:dps" AND memory string contains "2021/11/19:05:21:07"
+- `eafe74dd3935266d8a6e4` · minecraft · windows — process == "svc:dps" AND memory string contains "2020/10/29:16:48:14"
+- `eb1d524ad5ce14eb62303` · minecraft · windows — process == "svc:dps" AND memory string contains "2022/02/19:22:03:15"
+- `ebdb1e77a0869df08c512` · minecraft · windows — process == "svc:dps" AND memory string contains "2022/07/31:09:04:16"
+- `ebfd2efb3721e8961e6a2` · minecraft · windows — process == "svc:dps" AND memory string contains any of 18: ["2023/08/13:18:48:31", "2022/07/20:11:46:58", "2022/07/26:15:15:12", "2022/08/12:10:34:51", "2022/08/15:14:19:34", "2022/09/10:12:00:03", "2022/09/11:10:25:50", "2022/09/13:06:46:47", "2022/09/15:14:25:02", "2022/09/15:18:55:35", "2022/09/17:19:32:22", "2022/09/28:18:15:33", "2022/09/29:15:20:35", "2022/11/02:19:47:00", "2022/11/26:14:48:15", "2024/01/05:17:14:11", "2024/01/14:13:44:57", "2025/02/24:16:50:49"]
+- `ec041094db0dfa71d5754` · minecraft · windows — process == "javaw.exe" AND memory string contains "net.resembled.feature.features.AutoWTap.class"
+- `ec1a68f1738dfb44180ec` · minecraft · windows — process == "svc:dps" AND memory string contains "!!AlphaClicker.exe!"
+- `ec313f97ac65d7532d665` · minecraft · windows — process == "svc:dps" AND memory string contains any of 2: ["2021/03/06:10:58:30", "2020/11/08:02:58:35"]
+- `ec383570696bf50ba8973` · minecraft · windows — process == "msmpeng.exe" AND memory string contains "sc stop DPS"
+- `ec9808a30f4d46243fa60` · minecraft · windows — process == "svc:dps" AND memory string contains "2021/04/03:03:22:49"
+- `ec9823228e2dbee77ea81` · minecraft · windows — process == "lsass.exe" AND memory string contains any of 2: ["sunset.rip", "server.sunset.rip"]
+- `ece27755ae293eb14499d` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 3: ["dev/zprestige/prestige/api/mixin/MixinShaderProgram.classPK", "dev.zprestige.prestige.client", "dev/zprestige/prestige"]
+- `ed08a5823d1a6aa69f353` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 5: ["neverlack.proxy.cosmicdns.com", "neverlack.proxy.cosmicdns.comlan", "neverlack.proxy.cosmicdns.cometS", "neverlack.proxy.cosmicdns.com*", "neverlack.proxy"]
+- `ed40aedf25b422058cdf8` · minecraft · windows — process == "svc:dps" AND memory string contains any of 5: ["2013/01/31:04:50:37", "2013/01/02:22:55:29", "2019/09/14:22:06:03", "2018/08/01:02:02:33", "2018/08/23:05:23:49"]
+- `ed67e61d53aab765aba1a` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 3: ["keystrokesmod/client/module/modules/combat/AimAssist", "keystrokesmod/client/module/modules/combat/Reach", "keystrokesmod/client/module/modules/minigames/DuelsStats"]
+- `eda7c0315b48c4cfa7320` · minecraft · windows — process == "javaw.exe" AND memory string contains any of 7: ["me/vene/skilled/utilities/TimerUtil", "me.vene.skilled", "me/vene/skilled/utilities/DrawUtil.c", "me/vene/skilled/utilities/StringRegistry", "me/vene/skilled/modules/mods/utility/InfoTab", "me/vene/skilled/modules/mods/combat/Reach.cl", "me/vene/skilled/modules/mods/other/SelfDestruct"]
+- `edcc1e9be45d65dea3efa` · minecraft · windows — process matches glob the selected game's processes (game.processes) AND memory string contains any of 33: ["xxh:d1ad678dd3315b39", "xxh:b255097af5c37c52", "xxh:6fada1cfad0e855c", "xxh:140cab38a106b1c6", "xxh:b4e007ee3e69d4fc", "xxh:5777e72045265b66", "xxh:edde535b1912b3fd", "xxh:f9a566a0250fa2f2", "xxh:41276f053ee998e9", "xxh:8426d2d23a117698", "xxh:7d08b5e087dc912f", "xxh:ad5d8ce56d6cfca1", "xxh:a0e7ab63e9f330ab", "xxh:763684b5e19e909a", "xxh:45b9e12c5d47c3da", "xxh:f90fb6941486bf53", "xxh:8bd1c8318e21f68c", "xxh:da4140a310a859c5", "xxh:9fc25e88e2709c8f", "xxh:4a0ef08d0ccacbd0", "xxh:cdc45038fa06b34f", "xxh:0c296b96162b21b2", "xxh:4a1dce8a89fd6794", "xxh:c61e483d5c9cc75b", "xxh:0746a479a338ee94", "xxh:6e08ff26377819eb", "xxh:27d1191ea2e85031", "xxh:c36bf7d507e9d5e8", "xxh:2eeceae16f8154ad", "xxh:95c7bfee74a0f6b8", "xxh:f78afafb32a1516c", "xxh:7bea420fc20ccc1e", "xxh:6ed1a6a6f3d450f4"]
+- `edee7884f9c3e0593ed54` · minecraft · windows — process == "ctfmon.exe" AND memory string contains any of 4: ["Press F11, if it still doesn't work, restart your minecraft and mango", "Go into the settings of mango, and check\"uninstall mouse hooks\"", "to Mango v5", "minecraft and mango"]
+- `edf3930c21b8c45f59240` · minecraft · windows — process == "svc:dps" AND memory string contains "2024-04-28 20:22:22"
+- `edfa47c612d3ad97f99b4` · minecraft · windows — process == "svc:dps" AND memory string contains "2024/04/24:02:55:04"
+- `ee1a1a0f301fa3b46df3b` · minecraft · windows — process == "svc:dps" AND memory string contains "2023/08/13:17:15:11"
+- `ee61350d7f424989fb410` · minecraft · windows — process == "svc:dps" AND memory string contains "2085/03/14:07:59:52"
+- `ee6fc9946806224676216` · minecraft · windows — process == "svc:dps" AND memory string contains "2022/07/01:20:46:47"
+- `ef17d841c4aaeaf0a9a4f` · minecraft · windows — process == "svc:dps" AND memory string contains "2024/08/19:14:05:52"
+- `ef1f3235ee5674b8c98f7` · minecraft · windows — process == "svc:dps" AND memory string contains "2020/03/31:13:33:31"
+- `ef211c3883bbb98cd9214` · minecraft · windows — process == "svc:dps" AND memory string contains "2048/04/16:12:59:07"
+- `ef52110cbdd61d6587b4f` · minecraft · windows — process == "javaw.exe" AND memory string contains "wtf.pathos.honeypacket.impl.Main"
+- `efdd296e43129269ca1d0` · minecraft · windows — process == "javaw.exe" AND memory string contains "net.mommymarlow.marlowclient.module.impl.combat.TriggerBot.class"
+
+## Browser / web history — 370 rules
+
+### generic (265)
+
+- `e0171d8fced016fab85f4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vexcheats.net" OR browser-history domain ends with ".vexcheats.net")
+- `e02fe52ec351dd308d364` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(skyalumny/tty-spoofer)([/?#.]|$)"
+- `e0328efe1e5b61ca7f887` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hola.org" OR browser-history domain ends with ".hola.org")
+- `e0394fa1b92065af914c4` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(wizenx/steam_hwid_spoofer)([/?#.]|$)"
+- `e04156f0ebc0efa879fc2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmacheats.sellhub.cx" OR browser-history domain ends with ".dmacheats.sellhub.cx")
+- `e05d930199e3a8ecff0fa` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cheatseller.com" OR browser-history domain ends with ".cheatseller.com")
+- `e088285749257fbcc6e74` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "entropy.club" OR browser-history domain ends with ".entropy.club")
+- `e0d84ebce4e27718f7d02` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mpgh.net" OR browser-history domain ends with ".mpgh.net")
+- `e1044977f424fd7f88dbe` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "azirevpn.com" OR browser-history domain ends with ".azirevpn.com")
+- `e1245504454ddcfb71bb2` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(samueltulach/negativespoofer)([/?#.]|$)"
+- `e1280c864a7e22792e86c` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dexa.im" OR browser-history domain ends with ".dexa.im")
+- `e1363f76524ec121c31cc` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(skotschia/hwid_spoofer)([/?#.]|$)"
+- `e13a4a3ca6ba5d41dfde9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "frostcheats.com" OR browser-history domain ends with ".frostcheats.com")
+- `e13bb1e8b203a48a4d7fb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dma-hardware.store" OR browser-history domain ends with ".dma-hardware.store")
+- `e18f61af7c89512e1e39d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "spoofer.gg" OR browser-history domain ends with ".spoofer.gg")
+- `e193e876aed3fc88c091a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "getcheats.io" OR browser-history domain ends with ".getcheats.io")
+- `e19efd456cb9cfebf6524` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "up-game.pro" OR browser-history domain ends with ".up-game.pro")
+- `e1a46b7c215280a51693d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "phoenixlabstore.com" OR browser-history domain ends with ".phoenixlabstore.com")
+- `e1cf3d596f3bfd53858af` · generic · windows · gate: after_start — (browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?jsonblob\\.com/api/jsonblob/019c0b84-fc8b-7306-a829-387db88db1cb([/?#]|$)" OR browser-history domain == "viewpicture-seasons-attribute-grades.trycloudflare.com")
+- `e1cf7e3704b0f1a25a96e` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "systemcheats.net" OR browser-history domain ends with ".systemcheats.net")
+- `e1d8845a5e75fe6877c84` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dma-hardware.com" OR browser-history domain ends with ".dma-hardware.com")
+- `e1f340ab009c83692ae46` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "sync.top" OR browser-history domain ends with ".sync.top")
+- `e20b2795d5d65557fc33b` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(babyhamsta/aimmy)([/?#.]|$)"
+- `e20c86c14f4f79682d3e2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dma.store" OR browser-history domain ends with ".dma.store")
+- `e21c7e915cc03d7d37495` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "matrixrdma.com" OR browser-history domain ends with ".matrixrdma.com")
+- `e232f20c5b63652263b34` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "safestcheats.com" OR browser-history domain ends with ".safestcheats.com")
+- `e24a3821c1f38c285b72f` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(rootkit-org/ai-aimbot)([/?#.]|$)"
+- `e24f2cabf0c27f8cf1791` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cheatrise.com" OR browser-history domain ends with ".cheatrise.com")
+- `e2542897f4203957f1527` · generic · windows · gate: after_start — (browser-history domain == "tiagomodzhost.win" OR browser-history domain ends with ".tiagomodzhost.win")
+- `e26fcfadcf8759170ad4e` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "eden1113.com" OR browser-history domain ends with ".eden1113.com")
+- `e276dd33475b5528c300f` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(wxxz975/hwidspoofer)([/?#.]|$)"
+- `e27730aebce5f575bc5e4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "gamebreaker.ru" OR browser-history domain ends with ".gamebreaker.ru")
+- `e28ca6e8bc3d90efd4fd1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "enigma-x1.com" OR browser-history domain ends with ".enigma-x1.com")
+- `e2a4be1076faf61b56bce` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "fellascheats.com" OR browser-history domain ends with ".fellascheats.com")
+- `e2a5cc5451460ef981a18` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cheatautomation.com" OR browser-history domain ends with ".cheatautomation.com")
+- `e2a639356da2e608aab55` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ftwdma.com" OR browser-history domain ends with ".ftwdma.com")
+- `e2b3274ecd322b83573da` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "visuals.gg" OR browser-history domain ends with ".visuals.gg")
+- `e2b32ced7d602383231a1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "fluzshop.com" OR browser-history domain ends with ".fluzshop.com")
+- `e2c93696b0eb13c065450` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vyperdma.com" OR browser-history domain ends with ".vyperdma.com")
+- `e2d7bca7e0533a1fa6938` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vpn.mozilla.org")
+- `e2d836ce8cf42333a4e88` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "wraith.su" OR browser-history domain ends with ".wraith.su")
+- `e2e32e49db72d157c6cad` · generic · windows · web facet: domain — (browser-history domain == "kazo-cheats.com" OR browser-history domain ends with ".kazo-cheats.com")
+- `e2eab16be110696fab57b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hidemyass.com" OR browser-history domain ends with ".hidemyass.com")
+- `e2ec5b4852a33ae265304` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hardcheats.gg" OR browser-history domain ends with ".hardcheats.gg")
+- `e2fcd3a2add31f81a38f1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "letsvpn.world" OR browser-history domain ends with ".letsvpn.world")
+- `e307e05d90e7d8cb2525b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dma-firmware.com" OR browser-history domain ends with ".dma-firmware.com")
+- `e30f02bfebcc43597d3e7` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "luckydma.com" OR browser-history domain ends with ".luckydma.com")
+- `e325f162ec8ffbd33d6d0` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "bypassing.com.br" OR browser-history domain ends with ".bypassing.com.br")
+- `e32d5fdd21c4e5e432bb2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dottyservices.online" OR browser-history domain ends with ".dottyservices.online")
+- `e334ca845c3a031979eaa` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "wireguard.com" OR browser-history domain ends with ".wireguard.com")
+- `e3377de634ade705ab6d6` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "blast.hk" OR browser-history domain ends with ".blast.hk")
+- `e341b6a8ccde4fef6a0a2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "198macros.com" OR browser-history domain ends with ".198macros.com")
+- `e346d0cbd558527f94b33` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mavisdma.net" OR browser-history domain ends with ".mavisdma.net")
+- `e3611f29f03b721dd0f4c` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "atlasvpn.com" OR browser-history domain ends with ".atlasvpn.com")
+- `e364b736c6dc48cdee8c9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "yougame.biz" OR browser-history domain ends with ".yougame.biz")
+- `e3a0fcfc61e5c7c9a3093` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ivacy.com" OR browser-history domain ends with ".ivacy.com")
+- `e3b9947405907c6423583` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lusive.xyz" OR browser-history domain ends with ".lusive.xyz")
+- `e3be95576e7ffe3e64fe5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "wh-satano.ru" OR browser-history domain ends with ".wh-satano.ru")
+- `e3c99ae9e24ef11b6a344` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lmarket.net" OR browser-history domain ends with ".lmarket.net")
+- `e3cccc50ac77354712189` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(iparamsh/hwidspoofer)([/?#.]|$)"
+- `e3fb3a0e138b59f9cdad4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "xphub.mysellauth.com" OR browser-history domain ends with ".xphub.mysellauth.com")
+- `e40b3e02d2b94683f3e93` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "clockworkdma.com" OR browser-history domain ends with ".clockworkdma.com")
+- `e423e70ce5a62d602ba2a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cronusmax.com" OR browser-history domain ends with ".cronusmax.com")
+- `e431b94acd8946cc9b4f1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "xyzcorporation.xyz" OR browser-history domain ends with ".xyzcorporation.xyz")
+- `e44f79b6e752d4ebbb07a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dma.moe" OR browser-history domain ends with ".dma.moe")
+- `e4525420fc10ccf87e0c2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dreamclient.xyz" OR browser-history domain ends with ".dreamclient.xyz")
+- `e4a38a550a20fe52d3f93` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "getdma.io" OR browser-history domain ends with ".getdma.io")
+- `e4a5ce69039856ff41fbc` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(dottabz/cheat-loader-base)([/?#.]|$)"
+- `e4b25bc9befdb34fa0cdc` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mycheats.xyz" OR browser-history domain ends with ".mycheats.xyz")
+- `e4b88a88bf6ee33ab77dd` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(fiyher/easy-hwid-spoofer)([/?#.]|$)"
+- `e4c20462a7462c80bca50` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "yenbshop.com" OR browser-history domain ends with ".yenbshop.com")
+- `e4dea36ed25e9d065202e` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 2: ["hotspotshield.com", "anchorfree.com"] OR browser-history domain ends with any of 2: [".hotspotshield.com", ".anchorfree.com"])
+- `e4e7f8cae8ff3f8ee1000` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "collectivemindsstore.com" OR browser-history domain ends with ".collectivemindsstore.com")
+- `e4e8ce9bfae4b2418dd58` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hypservicesdma.com" OR browser-history domain ends with ".hypservicesdma.com")
+- `e4ea19c5225cef6d17db1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "pcileech.com" OR browser-history domain ends with ".pcileech.com")
+- `e4f087858f56ba6cabef4` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(mcdaived/aimi)([/?#.]|$)"
+- `e4f6339882376a29700da` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "elitehacks.ru" OR browser-history domain ends with ".elitehacks.ru")
+- `e509aecdf1e7a70a3b253` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "skydriftdma.com" OR browser-history domain ends with ".skydriftdma.com")
+- `e50da9562c620dca22c37` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "securecheats.com" OR browser-history domain ends with ".securecheats.com")
+- `e512f1b151da35a1991bb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "red-xservices.com" OR browser-history domain ends with ".red-xservices.com")
+- `e52d8fee506b622632855` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cheatslab.ru" OR browser-history domain ends with ".cheatslab.ru")
+- `e5660bab50d6414a59f5a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "xvpn.io" OR browser-history domain ends with ".xvpn.io")
+- `e573f2a54eac750ad0297` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "aobaclient.com" OR browser-history domain ends with ".aobaclient.com")
+- `e58f9691f73e20891f8a9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "consoletuner.com" OR browser-history domain ends with ".consoletuner.com")
+- `e59723c3632669aac1c95` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "scriptblox.com" OR browser-history domain ends with ".scriptblox.com")
+- `e5a9b54fd41677a18145d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 2: ["vpn.net", "hamachi.cc"] OR browser-history domain ends with any of 2: [".vpn.net", ".hamachi.cc"])
+- `e5bf2e7f427e1940f15c4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "zeko-shop.com" OR browser-history domain ends with ".zeko-shop.com")
+- `e5c0a6989503bcc4c4174` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmacard.ru" OR browser-history domain ends with ".dmacard.ru")
+- `e5c22c29c139c986d5078` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cosmocheats.com" OR browser-history domain ends with ".cosmocheats.com")
+- `e5e352168232000df4d50` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(ahm2t/changing-disk-serial-numbers)([/?#.]|$)"
+- `e5fc15d9f7de4b78e22ac` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vega.wtf" OR browser-history domain ends with ".vega.wtf")
+- `e608c3720288e45b8f568` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "phoenixdma.com" OR browser-history domain ends with ".phoenixdma.com")
+- `e62c838b0dea8bb860c18` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "torguard.net" OR browser-history domain ends with ".torguard.net")
+- `e62f592c36b9670d251c3` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "veepn.com" OR browser-history domain ends with ".veepn.com")
+- `e62fb531c69a31ed1e554` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(samueltulach/mutante)([/?#.]|$)"
+- `e6424661a8076f3129788` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "powerclient.cn" OR browser-history domain ends with ".powerclient.cn")
+- `e65ca45a9c57d8ffc31c9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lunarcheats.gg" OR browser-history domain ends with ".lunarcheats.gg")
+- `e65e5504939625d5d0b8a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "harmancheats.com" OR browser-history domain ends with ".harmancheats.com")
+- `e66996a50981569bab452` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "synexshop.com" OR browser-history domain ends with ".synexshop.com")
+- `e679901210405ca0840a9` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(jakec0lli3r/exampleloader)([/?#.]|$)"
+- `e680d484fd201584453e2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "tokyomkt.com" OR browser-history domain ends with ".tokyomkt.com")
+- `e682abda6f9fba92a55c5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmasetup.com" OR browser-history domain ends with ".dmasetup.com")
+- `e68bcc3fa45d69ddb3316` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "arcticcheats.wtf" OR browser-history domain ends with ".arcticcheats.wtf")
+- `e6954a9894b3f40d28492` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "captaindma.com" OR browser-history domain ends with ".captaindma.com")
+- `e6a59e37a132ef5778442` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(roshly/ayyhook-loader)([/?#.]|$)"
+- `e6ba5c27d227236918bc2` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(sr2echa/monotone-hwid-spoofer)([/?#.]|$)"
+- `e6d74a3ca5c1ee386b989` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(mmcopymemory/temp-spoof)([/?#.]|$)"
+- `e6e00f82b5251b8a41b63` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dexaimdma.com" OR browser-history domain ends with ".dexaimdma.com")
+- `e6f510c8be60120a5a25d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "zorvex.solutions" OR browser-history domain ends with ".zorvex.solutions")
+- `e6f54e73197b9aeab778a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vishgame.com" OR browser-history domain ends with ".vishgame.com")
+- `e700f90311d9bf940c20e` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "safecheats.io" OR browser-history domain ends with ".safecheats.io")
+- `e70df659b2edbb5dac3a4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "purevpn.com" OR browser-history domain ends with ".purevpn.com")
+- `e7235f71e58e2cee60acb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "phantomstore.eu" OR browser-history domain ends with ".phantomstore.eu")
+- `e74cdd677733dd548a632` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "nycheats.net" OR browser-history domain ends with ".nycheats.net")
+- `e7556c71fdd5f37f6ff0c` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "skreecho1.mysellauth.com" OR browser-history domain ends with ".skreecho1.mysellauth.com")
+- `e75e0b5f20c12ca4a189f` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lambdaconcept.com" OR browser-history domain ends with ".lambdaconcept.com")
+- `e768e7b4092b696577679` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "deception.gg" OR browser-history domain ends with ".deception.gg")
+- `e77fea674a7b71bae2eaa` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "reasnow.com" OR browser-history domain ends with ".reasnow.com")
+- `e783d90f816a46c3c45bf` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "playwithcheats.com" OR browser-history domain ends with ".playwithcheats.com")
+- `e788025e9bd38116aa389` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vortexdma.org" OR browser-history domain ends with ".vortexdma.org")
+- `e7a5e0e4487d7b924a33b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "tunnelbear.com" OR browser-history domain ends with ".tunnelbear.com")
+- `e7a84a1553aee833af538` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ivsofte.biz" OR browser-history domain ends with ".ivsofte.biz")
+- `e7b5460b66aaf1dfaed99` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "wesleymodstore.com" OR browser-history domain ends with ".wesleymodstore.com")
+- `e7c102bf146cd92468605` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmacore.mysellauth.com" OR browser-history domain ends with ".dmacore.mysellauth.com")
+- `e7c2f5bc35f6898606dac` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "eshubcheats.com" OR browser-history domain ends with ".eshubcheats.com")
+- `e7d34dba89bfb3ff8b5a4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "klar.gg" OR browser-history domain ends with ".klar.gg")
+- `e7e59e4db8f715950cdaf` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mewdma.net" OR browser-history domain ends with ".mewdma.net")
+- `e8038f9e0419dae2e7ffb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "aimhelper.net" OR browser-history domain ends with ".aimhelper.net")
+- `e80730cce41e352f16ddb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "oceanclient.com" OR browser-history domain ends with ".oceanclient.com")
+- `e8123f3b582c5b831b60a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vexos.store" OR browser-history domain ends with ".vexos.store")
+- `e8198cd57763ace60b618` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "recoverygods.xyz" OR browser-history domain ends with ".recoverygods.xyz")
+- `e830c755d2ddd0255dbbd` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cheatvault.net" OR browser-history domain ends with ".cheatvault.net")
+- `e839d3a36fdb603983973` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "infocheats.net" OR browser-history domain ends with ".infocheats.net")
+- `e8631a32a0a7ea0fd6db9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vip.du4s.com" OR browser-history domain ends with ".vip.du4s.com")
+- `e8631f6bdb0b3bb6df133` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "atomicdma.com" OR browser-history domain ends with ".atomicdma.com")
+- `e86685b30adbfbb75152e` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "slapp.in" OR browser-history domain ends with ".slapp.in")
+- `e8692e5b0f76fcb063016` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "turbovpn.com" OR browser-history domain ends with ".turbovpn.com")
+- `e870bef88606a243e4e1b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cookiebunker.com" OR browser-history domain ends with ".cookiebunker.com")
+- `e87aa475222679dd70181` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "tracecorelab.com" OR browser-history domain ends with ".tracecorelab.com")
+- `e89e903e4c0691bd0c0fb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "tailscale.com" OR browser-history domain ends with ".tailscale.com")
+- `e8b008a75f206eb117936` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "iridium.wtf" OR browser-history domain ends with ".iridium.wtf")
+- `e8be09d2327d56d16be99` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 2: ["windscribe.com", "totallyacdn.com"] OR browser-history domain ends with any of 2: [".windscribe.com", ".totallyacdn.com"])
+- `e8d03991243bf28b09abb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "radiant.cc" OR browser-history domain ends with ".radiant.cc")
+- `e8e75a1c59e26d4ff33db` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "unknowncheats.me" OR browser-history domain ends with ".unknowncheats.me")
+- `e8f8bddd064fe81589dc0` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "itopvpn.com" OR browser-history domain ends with ".itopvpn.com")
+- `e90159bc0406e115e6bb5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmasaudi.net" OR browser-history domain ends with ".dmasaudi.net")
+- `e903b19108efb12ef985b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "nfcheats.com" OR browser-history domain ends with ".nfcheats.com")
+- `e90e8383fdf97e6d51151` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "clutch-solution.com" OR browser-history domain ends with ".clutch-solution.com")
+- `e915b643e32d5d9fbf33e` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "burgercheats.com" OR browser-history domain ends with ".burgercheats.com")
+- `e920c98c996d559ba1418` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "nextmarket.site" OR browser-history domain ends with ".nextmarket.site")
+- `e9222121f3bec27aba538` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "veterancheats.com" OR browser-history domain ends with ".veterancheats.com")
+- `e92cbe184ac5315f711e9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dma-kit.com" OR browser-history domain ends with ".dma-kit.com")
+- `e9340d4951e412766c9e1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "neverlack.in" OR browser-history domain ends with ".neverlack.in")
+- `e93dfd3cb3219a342673d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mystcore.com" OR browser-history domain ends with ".mystcore.com")
+- `e9610cafb3fbcc3b02a18` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "perfectaim.io" OR browser-history domain ends with ".perfectaim.io")
+- `e967b24e2870d9e12a282` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dichen.store" OR browser-history domain ends with ".dichen.store")
+- `e967ca70a9df205db3ddb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ducks-services.com" OR browser-history domain ends with ".ducks-services.com")
+- `e979f0b23705ed6b4c839` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "champcheats.com" OR browser-history domain ends with ".champcheats.com")
+- `e995a055bede957aafe44` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "flk-uhq.xyz" OR browser-history domain ends with ".flk-uhq.xyz")
+- `e99ef712332bd64bdc141` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cheatarmy.com" OR browser-history domain ends with ".cheatarmy.com")
+- `e9ce938da3096e690ce87` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "gcscheats.com" OR browser-history domain ends with ".gcscheats.com")
+- `e9d0753196b1a4a539c36` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "blurred.gg" OR browser-history domain ends with ".blurred.gg")
+- `e9fe117baded1ed76acfa` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "kzshop.net" OR browser-history domain ends with ".kzshop.net")
+- `ea0533de0869b3fbd44c9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "noblemodz.com" OR browser-history domain ends with ".noblemodz.com")
+- `ea24e84adae8e233e1e6d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmakingdom.net" OR browser-history domain ends with ".dmakingdom.net")
+- `ea2bdf5f0c538120fdfac` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "luamenu.xyz" OR browser-history domain ends with ".luamenu.xyz")
+- `ea3ea1a20b1a2debc448f` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "qdma.qa" OR browser-history domain ends with ".qdma.qa")
+- `ea458a4081b4ac2f7d0ab` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "getoutline.org" OR browser-history domain ends with ".getoutline.org")
+- `ea5fd5106a513afeb6aa9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmabrasil.com.br" OR browser-history domain ends with ".dmabrasil.com.br")
+- `ea630f2b80f32e977a644` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 2: ["cloudflarewarp.com", "cloudflareclient.com"] OR browser-history domain ends with any of 2: [".cloudflarewarp.com", ".cloudflareclient.com"])
+- `ea7a91f396b443e9980f9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ambani.dev" OR browser-history domain ends with ".ambani.dev")
+- `ea7f587b3c3c226857cc5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hide.me" OR browser-history domain ends with ".hide.me")
+- `ea89a11f656d737669352` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lunar-6.gitbook.io" OR browser-history domain ends with ".lunar-6.gitbook.io")
+- `ea94c42d83d809b1ae8fd` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cyber-ammo.com" OR browser-history domain ends with ".cyber-ammo.com")
+- `ea99f62a625b3a156aec5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmalab.ru" OR browser-history domain ends with ".dmalab.ru")
+- `ea9e1524a14b08306e992` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "xim.tech" OR browser-history domain ends with ".xim.tech")
+- `ead290596c34e3543243b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "deception.mysellauth.com" OR browser-history domain ends with ".deception.mysellauth.com")
+- `ead9a2c6362e19084ac59` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lmarketdma.com" OR browser-history domain ends with ".lmarketdma.com")
+- `eae63efbf52adf0c297a6` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "divinecheats.net" OR browser-history domain ends with ".divinecheats.net")
+- `eb08667a7d02a9d20d0b6` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lightningz.net" OR browser-history domain ends with ".lightningz.net")
+- `eb2160cec22fffde3d124` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "cyberghostvpn.com" OR browser-history domain ends with ".cyberghostvpn.com")
+- `eb2522d876ab5f0788ea0` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "fecurity.pro" OR browser-history domain ends with ".fecurity.pro")
+- `eb278c2717329b70dac34` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "phantom.pub" OR browser-history domain ends with ".phantom.pub")
+- `eb35f9824c67e61cf83fd` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "divinerdma.com" OR browser-history domain ends with ".divinerdma.com")
+- `eb391421556b022e60719` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ipvanish.com" OR browser-history domain ends with ".ipvanish.com")
+- `eb4f97bb9a13aeef1c81b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "arayas-cheats.com" OR browser-history domain ends with ".arayas-cheats.com")
+- `eb55e7e8092a1fc7ae31a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "malevolencecheats.com" OR browser-history domain ends with ".malevolencecheats.com")
+- `eb5f55059d3ed3d1bfbe0` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "chamscheats.com" OR browser-history domain ends with ".chamscheats.com")
+- `eb608877e9408f3605e31` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "makcu.com" OR browser-history domain ends with ".makcu.com")
+- `eb60e87854bd6e2b166d2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "x22cheats.com" OR browser-history domain ends with ".x22cheats.com")
+- `eb6c6dbf4cad74cf9dbc9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vanitycheats.com" OR browser-history domain ends with ".vanitycheats.com")
+- `eb6f1e313415e3386e850` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "surfshark.com" OR browser-history domain ends with ".surfshark.com")
+- `eb7252e492c1baeb0af9b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "decept.gitbook.io" OR browser-history domain ends with ".decept.gitbook.io")
+- `eb837fce5c1b9acdd3b4f` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "zerotier.com" OR browser-history domain ends with ".zerotier.com")
+- `eb8b33afb6d048bc8a93c` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hwidspoofer.com" OR browser-history domain ends with ".hwidspoofer.com")
+- `eb98cff89fe0cb72467d5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 3: ["privateinternetaccess.com", "piaproxy.net", "piaservers.net"] OR browser-history domain ends with any of 3: [".privateinternetaccess.com", ".piaproxy.net", ".piaservers.net"])
+- `eb9cba2a840df27431ffb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "420-services.net" OR browser-history domain ends with ".420-services.net")
+- `ebaca784525bb087e0046` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 3: ["expressvpn.com", "expressvpn.works", "xvservice.net"] OR browser-history domain ends with any of 3: [".expressvpn.com", ".expressvpn.works", ".xvservice.net"])
+- `ebcf40c3ab7bef3c86dc5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "artificialaiming.net" OR browser-history domain ends with ".artificialaiming.net")
+- `ebd505f8cc1098ec9562a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "zenmate.com" OR browser-history domain ends with ".zenmate.com")
+- `ebe1619faba74d2f1914a` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(btbd/hwid)([/?#.]|$)"
+- `ebe51a8034eb79896d4ef` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 2: ["softether.org", "vpngate.net"] OR browser-history domain ends with any of 2: [".softether.org", ".vpngate.net"])
+- `ebe624da58074eb3a4075` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "camunlocks.com" OR browser-history domain ends with ".camunlocks.com")
+- `ebf9ab15f5048277599a1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "openvpn.net" OR browser-history domain ends with ".openvpn.net")
+- `ec057edddabc42720175a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ssz.gg" OR browser-history domain ends with ".ssz.gg")
+- `ec094b875cb32f4d682e5` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "knmcheats.com" OR browser-history domain ends with ".knmcheats.com")
+- `ec1356906f68d3922185c` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(cheatoofficial/mutanterainbow)([/?#.]|$)"
+- `ec1499ea50367a1738e40` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "astrion.gg" OR browser-history domain ends with ".astrion.gg")
+- `ec149c9a8d23bfe36547e` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hhdcod.com" OR browser-history domain ends with ".hhdcod.com")
+- `ec3b691b9da566c2c0ff1` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "ghostdma.com" OR browser-history domain ends with ".ghostdma.com")
+- `ec4bd91b4ea866af2338b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "monopol.cx" OR browser-history domain ends with ".monopol.cx")
+- `ec52b57a205a7ffbd350d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "elitepvpers.com" OR browser-history domain ends with ".elitepvpers.com")
+- `ec62fc8bedbe0ad4efafe` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "kataproducts.com" OR browser-history domain ends with ".kataproducts.com")
+- `ec75b49da60e5392f768a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "onestopcheats.com" OR browser-history domain ends with ".onestopcheats.com")
+- `ec7b7b3c947ca8b82cbc8` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "datadistrictdma.com" OR browser-history domain ends with ".datadistrictdma.com")
+- `ec85c364b6af3223182e4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "overdma.com" OR browser-history domain ends with ".overdma.com")
+- `ec88bcde4cc5b01231f98` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "castrounlocks.com" OR browser-history domain ends with ".castrounlocks.com")
+- `ec8c3cb6d0f20120f7901` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "exloader.net" OR browser-history domain ends with ".exloader.net")
+- `ec9c042ceba077900a4c0` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "freevpnplanet.com" OR browser-history domain ends with ".freevpnplanet.com")
+- `eca4dbeebfdcdb00ef33a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "wallhax.com" OR browser-history domain ends with ".wallhax.com")
+- `ecb6ae217c94e7a831bfa` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmakings.com" OR browser-history domain ends with ".dmakings.com")
+- `ecc67144525b40cbf016b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "skycheats.com" OR browser-history domain ends with ".skycheats.com")
+- `ecd58aa91c32fc7b25589` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "nordvpn.com" OR browser-history domain ends with ".nordvpn.com")
+- `ed1a4ab87fa872fc0c524` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "d1cheat.com" OR browser-history domain ends with ".d1cheat.com")
+- `ed1b8f36ac2447c9f8395` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mchacks.net" OR browser-history domain ends with ".mchacks.net")
+- `ed21965023f3e9ea2ee8a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "r2kshop.com" OR browser-history domain ends with ".r2kshop.com")
+- `ed34a9af2e64ba96cca73` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(sunoner/sunone_aimbot)([/?#.]|$)"
+- `ed3b5660a5d526e31542d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "kmbox.top" OR browser-history domain ends with ".kmbox.top")
+- `ed4ccfec8b408a0bfbcd3` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "privatecheatz.com" OR browser-history domain ends with ".privatecheatz.com")
+- `ed4d26ced62f466651f49` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "betternet.co" OR browser-history domain ends with ".betternet.co")
+- `ed826c08e557986e8ce52` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "suspectcheats.com" OR browser-history domain ends with ".suspectcheats.com")
+- `edc1d92029a10315d69c9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "battlelog.co" OR browser-history domain ends with ".battlelog.co")
+- `edc52c07eca3e47e94628` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "astrill.com" OR browser-history domain ends with ".astrill.com")
+- `edc7f7331d5343eccabf4` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "vape.gg" OR browser-history domain ends with ".vape.gg")
+- `edcb720e27ca8cc5b1ed2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "kazumodz.com" OR browser-history domain ends with ".kazumodz.com")
+- `edd10783ca8620f33b437` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "aptitude.pub" OR browser-history domain ends with ".aptitude.pub")
+- `ede17e24a178aab6f1cea` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "radmin-vpn.com" OR browser-history domain ends with ".radmin-vpn.com")
+- `ede8f171d6c8a1de9bd4d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "sendydma.mysellauth.com" OR browser-history domain ends with ".sendydma.mysellauth.com")
+- `ede98843e89963a21d2dd` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "liquidbounce.net" OR browser-history domain ends with ".liquidbounce.net")
+- `edf40a551421f3ee09964` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 3: ["protonvpn.com", "protonvpn.ch", "vpn-api.proton.me"] OR browser-history domain ends with any of 2: [".protonvpn.com", ".protonvpn.ch"])
+- `ee115328b5deaec0c64af` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "injectkings.com" OR browser-history domain ends with ".injectkings.com")
+- `ee2bf380e9221c458f8cd` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "rls.lol" OR browser-history domain ends with ".rls.lol")
+- `ee46ac335273f715028a6` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mullvad.net" OR browser-history domain ends with ".mullvad.net")
+- `ee552e3c8368af0c1e113` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "opsec-firmware.com" OR browser-history domain ends with ".opsec-firmware.com")
+- `ee6664a929fcc652757ae` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dmabest.eu" OR browser-history domain ends with ".dmabest.eu")
+- `eea02305ca6f272369743` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "privadovpn.com" OR browser-history domain ends with ".privadovpn.com")
+- `eeb45d608aa202e998a1a` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(vibheksoni/dma-spoofer)([/?#.]|$)"
+- `eec153d7455e08fd86450` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "robcheat.com" OR browser-history domain ends with ".robcheat.com")
+- `eed05b359e16352d4cc0d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "starvpn.com" OR browser-history domain ends with ".starvpn.com")
+- `eeecfdaae716c6565b20b` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "urban-vpn.com" OR browser-history domain ends with ".urban-vpn.com")
+- `ef025d22feb76390520aa` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "aimjunkies.com" OR browser-history domain ends with ".aimjunkies.com")
+- `ef1702046e4a294295e38` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "mysteriumvpn.com" OR browser-history domain ends with ".mysteriumvpn.com")
+- `ef1b0b39a18f93aabf8b7` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "phoenix-hack.org" OR browser-history domain ends with ".phoenix-hack.org")
+- `ef28a953a484b7df847fb` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "shamods.com" OR browser-history domain ends with ".shamods.com")
+- `ef3d6e77f55967a656b66` · generic · windows+macos+linux · web facet: domain — (browser-history domain == any of 2: ["psiphon.ca", "psiphon3.com"] OR browser-history domain ends with any of 2: [".psiphon.ca", ".psiphon3.com"])
+- `ef4339f0633f5b61bce0f` · generic · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(revrbe/imgui-cheat-loader)([/?#.]|$)"
+- `ef49a31a82d27b7b3242a` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "hwidplus.com" OR browser-history domain ends with ".hwidplus.com")
+- `ef56b926da0b52f9ec859` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "wurstclient.net" OR browser-history domain ends with ".wurstclient.net")
+- `ef5d06cdabfb03dfdfc9d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "sobfox.com" OR browser-history domain ends with ".sobfox.com")
+- `ef732bca8d30a7ea60e2d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "unbanned.gg" OR browser-history domain ends with ".unbanned.gg")
+- `ef8de2838626b089736b2` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "plique.io" OR browser-history domain ends with ".plique.io")
+- `efaa7b0aa06c1857778c9` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "lavicheats.com" OR browser-history domain ends with ".lavicheats.com")
+- `efba5191fd284c325427d` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "speedify.com" OR browser-history domain ends with ".speedify.com")
+- `efcef9bd80b22d4d26c7f` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "dma-cheats.com" OR browser-history domain ends with ".dma-cheats.com")
+- `efecf34937560c5580d05` · generic · windows+macos+linux · web facet: domain — (browser-history domain == "letcheat.net" OR browser-history domain ends with ".letcheat.net")
+
+### minecraft (105)
+
+- `e0214086dfb0e0ab4499c` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(stormcoph/luminaclient)([/?#.]|$)"
+- `e0328aac25b7df19a14da` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "cipherclient.net" OR browser-history domain ends with ".cipherclient.net")
+- `e0347369978e9f169cb41` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(eralp232/konasclient)([/?#.]|$)"
+- `e06ddccedad88f470362d` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "dopium.cc" OR browser-history domain ends with ".dopium.cc")
+- `e099b5ef370dcd69de60f` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(dest4590/collapseloader)([/?#.]|$)"
+- `e09c21aa442fe88cebf36` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "breeze.rip" OR browser-history domain ends with ".breeze.rip")
+- `e0d24e8d4131e0bad6e5e` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(iudevman/gamesense-client)([/?#.]|$)"
+- `e0f1f98c81c14da520f45` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "sigmaclient.cloud" OR browser-history domain ends with ".sigmaclient.cloud")
+- `e14426460884cb2351709` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex any of 4: ["(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/[^/?#]+/alphaclicker([/?#.]|$)", "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?sourceforge\\.net/(projects|mirror)/alphaclicker(\\.mirror)?([/?#]|$)", "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?softpedia\\.com/get/others/miscellaneous/alpha-clicker\\.shtml([?#]|$)", "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?alternativeto\\.net/software/alphaclicker([/?#]|$)"]
+- `e1683647bda5d72b7856d` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(zorftw/gasper-cpp)([/?#.]|$)"
+- `e168a7d823466d72e74a5` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(3arthqu4ke/3arthh4ck)([/?#.]|$)"
+- `e187f4b6770f4c6b28dc0` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(kami-blue/client)([/?#.]|$)"
+- `e1ac6e17de9f9eac42525` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(pesshown/skilled-client-v3)([/?#.]|$)"
+- `e1c41587c67f8d1cced53` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "kamiblue.org" OR browser-history domain ends with ".kamiblue.org")
+- `e1d7785b7678f8aa2eaa8` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(anticope/meteor-rejects)([/?#.]|$)"
+- `e20ef22663c44c2a9c775` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(etianl/trouser-streak)([/?#.]|$)"
+- `e21e121c4ecc9575669ed` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(ccbluex/liquidbounce)([/?#.]|$)"
+- `e23cd85af2cd99dc25ec7` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?codeberg\\.org/(jessixperience/newjessica)([/?#.]|$)"
+- `e242bb4e72dad550aedab` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(vil/haiku)([/?#.]|$)"
+- `e2749a2ac8ace67b2fba4` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "slinky.gg" OR browser-history domain ends with ".slinky.gg")
+- `e2881abdeb6294d41fe26` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(bleachdev/bleachhack|bleachdrinker420/bleachhack)([/?#.]|$)"
+- `e2b66c4c8c73fd68eb519` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "riseclient.com" OR browser-history domain ends with ".riseclient.com")
+- `e2c427bc1ce7dcf7217b5` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(schizoiddevelopment/schizoid)([/?#.]|$)"
+- `e2da1bf78d235cf17fe3c` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(hypnotic-development/hypnotic-client)([/?#.]|$)"
+- `e33ecabc6d63e9a084c34` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "provided.space" OR browser-history domain ends with ".provided.space")
+- `e3402e47a67b012de5f67` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(lvstrnggg/argon)([/?#.]|$)"
+- `e35173da14c293f27bf8e` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "wolframclient.net" OR browser-history domain ends with ".wolframclient.net")
+- `e3537fb39fc8409b71519` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(meteordevelopment/meteor-client)([/?#.]|$)"
+- `e35ed259487e446fb4a81` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(steve987321/toadclicker)([/?#.]|$)"
+- `e3687d4d73997ff4e5cc2` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "mioclient.me" OR browser-history domain ends with ".mioclient.me")
+- `e379d02896e585f44b7e2` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "wexside.ru" OR browser-history domain ends with ".wexside.ru")
+- `e37d47f3fe066c57e73c4` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "meteorclient.com" OR browser-history domain ends with ".meteorclient.com")
+- `e43938911c9335192eebd` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(x64x70/fusion)([/?#.]|$)"
+- `e4633da369ae97bffb1b7` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "haze.yt" OR browser-history domain ends with ".haze.yt")
+- `e4635dcda8795a41cb17e` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "akiraghost.com" OR browser-history domain ends with ".akiraghost.com")
+- `e4cb40cfa419076043c3e` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(wurst-imperium/wurst7)([/?#.]|$)"
+- `e4e86e8ec21c9a47f8170` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "rwdclient.eu" OR browser-history domain ends with ".rwdclient.eu")
+- `e4f967cd5a63b8cd18763` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(kassuk1/blackout)([/?#.]|$)"
+- `e52a119522ef799ea5fc1` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(rmcqaz/kevinclient)([/?#.]|$)"
+- `e545ebe88b77babf33de5` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(lambda-client/lambda)([/?#.]|$)"
+- `e554377dae9a3eb592419` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "mchacks.org" OR browser-history domain ends with ".mchacks.org")
+- `e554b6467a2b5464f518d` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(unleg1t/yuri)([/?#.]|$)"
+- `e5551e9f005f34e45f89a` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(skiddermc/fdpclient)([/?#.]|$)"
+- `e591855cd939cca44988f` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(minecraftmoddedclients/resilience-client-source)([/?#.]|$)"
+- `e5bcb074dd3433ac16327` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "boze.dev" OR browser-history domain ends with ".boze.dev")
+- `e5db372bdfc1ee40c1907` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(srgantmoomoo/postman)([/?#.]|$)"
+- `e6056a0adb31c14ccc862` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "cyde.cc" OR browser-history domain ends with ".cyde.cc")
+- `e623af1c5391ca9ed0967` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "novoline.wtf" OR browser-history domain ends with ".novoline.wtf")
+- `e62e602297b52148d8d95` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?gitlab\\.com/rise_update/rise-update([/?#]|$)"
+- `e63fcaf69d7dd3b44ab26` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(h1meji/fusion-plus)([/?#.]|$)"
+- `e6955b8356eb10972c11d` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "prestigeclient.vip" OR browser-history domain ends with ".prestigeclient.vip")
+- `e69f048051d050d0d4b8f` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(jeopardization/zyklon)([/?#.]|$)"
+- `e738bed7e06d4254047af` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(shimadananaki/vox-client)([/?#.]|$)"
+- `e745fa1f906950e0f910c` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(cqb13/numby-hack)([/?#.]|$)"
+- `e7a9ece6e5fa05aec7b8a` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(mrsrina/onepop)([/?#.]|$)"
+- `e7ce82147a0176e1dee72` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(pan4ur/thunderhack-recode)([/?#.]|$)"
+- `e7d580ad77005cbc1bdb2` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "plusplus.funniesthvh.uk" OR browser-history domain ends with ".plusplus.funniesthvh.uk")
+- `e80fa7c256c4cb78e817b` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "impactclient.net" OR browser-history domain ends with ".impactclient.net")
+- `e8138a00df906c18cbdf5` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(fr1kin/forgehax)([/?#.]|$)"
+- `e8154b021b2a2d22d3688` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(nxghtcry0/marlowwwclient)([/?#.]|$)"
+- `e82b19335f1183e676323` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "vector.rip" OR browser-history domain ends with ".vector.rip")
+- `e850ba51ea56e9018badc` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(shxp3/crosssine)([/?#.]|$)"
+- `e86cb4a0078323bd707e8` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(woshijiejue/leader-lite)([/?#.]|$)"
+- `e88574aca20c7f96a5a15` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "rusherhack.org" OR browser-history domain ends with ".rusherhack.org")
+- `e8d752049483d4fdf8e28` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(pivosos2007/combatant-client)([/?#.]|$)"
+- `e9336bb29f74ecfa522ac` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(team-pepsi/pepsimod)([/?#.]|$)"
+- `e978d7ab431b7762ec28e` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "doomsdayclient.com" OR browser-history domain ends with ".doomsdayclient.com")
+- `e9b1a033799469ca804bd` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "grimclient.eu" OR browser-history domain ends with ".grimclient.eu")
+- `e9ff71372a18957fc55a2` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(realnnpg/glazed)([/?#.]|$)"
+- `ea236bd77de9c8eb89bc1` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(crazycat256/meteor-satellite-addon)([/?#.]|$)"
+- `ea2f26e33547b50921757` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(the-omegalabs/goldbounce)([/?#.]|$)"
+- `ea9994843c3925e7c417a` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(thedarksword/darkclient)([/?#.]|$)"
+- `eaa957b4028e73a27c1a2` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(cally72jhb/vector-addon)([/?#.]|$)"
+- `eac407e90854902a78ba3` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(dekrom/bephaxaddon)([/?#.]|$)"
+- `eb23ac578700b5a2dee3d` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(jorianwoltjer/liveoverflowmod)([/?#.]|$)"
+- `eb38ce781954631a6853b` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(levi2288/akira-client)([/?#.]|$)"
+- `eb3e962f54fbf236a0050` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "drip.gg" OR browser-history domain ends with ".drip.gg")
+- `eb5db82f1b00f1dbbe8ff` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(pixelcmtd/cxclient)([/?#.]|$)"
+- `eb73340f4376bd2f4117a` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "stinky.best" OR browser-history domain ends with ".stinky.best")
+- `ebc77c4f94014ed25a9bf` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/mongusorg/liquidbounceplusplus([/?#]|$)"
+- `ebfd62631638cd26f82f3` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(zilin466/samsara)([/?#.]|$)"
+- `ebff59dcef77a35b1b217` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "grimclient.pl" OR browser-history domain ends with ".grimclient.pl")
+- `ec856a931b5daec91a1d8` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(ccbluex/liquidlauncher)([/?#.]|$)"
+- `ec8f03eda19dc32420c33` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "vantage.rip" OR browser-history domain ends with ".vantage.rip")
+- `ec9dfb8c6152c1892bcc2` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(nekiplay/meteorplus)([/?#.]|$)"
+- `ec9e42620e5129c91838d` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "cyde.xyz" OR browser-history domain ends with ".cyde.xyz")
+- `ecc480074bb47eda8f8c9` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(mornly/leaderclient)([/?#.]|$)"
+- `ed39ab496c02f6cd982f8` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(ionar2/spidermod|ionar2/salhack)([/?#.]|$)"
+- `ed71646f16f5598cadab1` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "nursultan.fun" OR browser-history domain ends with ".nursultan.fun")
+- `ed83357c2647a0ba3003d` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(redcarlos26/higtools)([/?#.]|$)"
+- `edd4dc79f720e60b37b8e` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(randomguy3725/moonlight)([/?#.]|$)"
+- `edd8b0417661bcfc36369` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "getvapu.today" OR browser-history domain ends with ".getvapu.today")
+- `ede5c456f494c33efbcf1` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "futureclient.net" OR browser-history domain ends with ".futureclient.net")
+- `ede97d218c733b9466ff5` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(meteorclientplus/meteorplus)([/?#.]|$)"
+- `edf04209bf93a0a29b20f` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "clicks.roraaaa.dev" OR browser-history domain ends with ".clicks.roraaaa.dev")
+- `ee18c2a9d0ce0c68f08f7` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(aspw-w/krs)([/?#.]|$)"
+- `ee73630a27f428d08484b` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(pickbowen/opennilore)([/?#.]|$)"
+- `ee73f928b19e7ce0ce873` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "inertiaclient.com" OR browser-history domain ends with ".inertiaclient.com")
+- `ee762ad85aaa4bd4dca71` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(b1scoito/clicker)([/?#.]|$)"
+- `eedda5de4183df8394296` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(cocolots/aoba-client)([/?#.]|$)"
+- `ef003819f9b9b88ef1d2c` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(zeroeightysix/kami)([/?#.]|$)"
+- `ef2889c810ec26c19b91a` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?gitlab\\.com/(cydhra/vibrant)([/?#.]|$)"
+- `ef86824e5e30a14cebb87` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(rayferric/havook-1\\.12\\.2)([/?#.]|$)"
+- `efee956bf7829a38909de` · minecraft · windows+macos+linux · web facet: url — browser-history URL matches regex "(?i)^[a-z][a-z0-9+.-]*://(www\\.)?github\\.com/(zpeanut/hydrogen)([/?#.]|$)"
+- `efff0406fd9a4574d06ad` · minecraft · windows+macos+linux · web facet: domain — (browser-history domain == "konasclient.com" OR browser-history domain ends with ".konasclient.com")
+
+## YARA-X hit — 86 rules
+
+### generic (35)
+
+- `e048e748516993fb2e783` · generic · windows — YARA-X rule == "r_y8fba5ed8ad64_0"
+- `e06327b01cc6dc4045cb7` · generic · windows — YARA-X rule == "r_y24860345c03b_0"
+- `e1e5ebfd87d007967b35d` · generic · windows — YARA-X rule == "r_yc2e024d884a3_0"
+- `e3097b54918fe563b03c8` · generic · windows — YARA-X rule == "r_y3b578a4f9951_0"
+- `e32de412a5e35fa4cde34` · generic · windows — YARA-X rule == "r_yc2a9b941745c_0"
+- `e51dd52fd4d1a44e5232a` · generic · windows — YARA-X rule == "r_yea4f62350b0a_0"
+- `e52e90a69ad248816f156` · generic · windows — YARA-X rule == "r_yd4be05b35038_0"
+- `e62ca6e348098688fc104` · generic · windows — YARA-X rule == "r_ya27d03c7fca6_0"
+- `e65b989461e8122acc7bc` · generic · windows — YARA-X rule == "r_yd3dd534a7279_0"
+- `e689bbfd039c63ce45837` · generic · windows — YARA-X rule == "r_ya5cade45650c_0"
+- `e791b9e7afd7cb3ebc395` · generic · windows — YARA-X rule == "r_yf29f03828623_0"
+- `e7f5e84771a464c945129` · generic · windows — YARA-X rule == "r_y39a3321ba256_0"
+- `e7fa1d75678b20e7ce998` · generic · windows — YARA-X rule == "r_ye40946ab8781_0"
+- `e80e81ea5f357040fc53d` · generic · windows — YARA-X rule == "r_y8e1c514b2e19_0"
+- `e8b5cb6edd2aa893d431d` · generic · windows — YARA-X rule == "r_y423c7908003f_0"
+- `e8cf3103479e836d53aa6` · generic · windows — YARA-X rule == "r_yf7d60e2ee384_0"
+- `e8fa31967cddc51abe616` · generic · windows — YARA-X rule == "r_y384efb9e1b86_0"
+- `e98455510a887c01d8890` · generic · windows — YARA-X rule == "r_ye5bde93ee0aa_0"
+- `e9ff9e621a77f3fc74025` · generic · windows — YARA-X rule == "r_y30fd0d87460a_0"
+- `ea2a36ee117f59ef5f973` · generic · windows — YARA-X rule == "r_ycabdcabadf41_0"
+- `ea3a5b8c1480b574e71b6` · generic · windows — YARA-X rule == "r_ye7d53653f382_0"
+- `ea455a1239f0e4fbed596` · generic · windows — YARA-X rule == "r_y537e34960dfc_0"
+- `ea487d70e622021bf7f7b` · generic · windows — YARA-X rule == "r_yc345499be77c_0"
+- `eb0f344922bec8eb8da13` · generic · windows — YARA-X rule == "r_y14072d5ac48a_0"
+- `eb2a288a7f72150edc443` · generic · windows — YARA-X rule == "r_yc1c7d4cd0cb6_0"
+- `eb3650457dccc0a36658e` · generic · windows — YARA-X rule == "r_y038357e9ad8b_0"
+- `ebe8338a606b5a6abed1d` · generic · windows — YARA-X rule == "r_y01188460da0f_0"
+- `ed1a07f6b6f592dbeef2a` · generic · windows — YARA-X rule == "r_y74b032eae5c1_0"
+- `ed2e91c3d8994787ff506` · generic · windows — YARA-X rule == "r_yaf775a6a8cc7_0"
+- `ed307d6cb573ae1f3659d` · generic · windows — YARA-X rule == "r_yeee4f9ca56a1_0"
+- `ee09acb21f4c4bf97ba6a` · generic · windows — YARA-X rule == "r_y0337627b17cd_0"
+- `ee299b23ac27446d80209` · generic · windows — YARA-X rule == "r_y8a1e561816e3_0"
+- `ef115499623deec6a341d` · generic · windows — YARA-X rule == "r_y28bad0ca9c11_0"
+- `ef5d6be4539f9b3990762` · generic · windows — YARA-X rule == "r_y87bca7e33416_0"
+- `ef92378ac97a7669021d2` · generic · windows — YARA-X rule == "r_yfcb17728bc23_0"
+
+### minecraft (51)
+
+- `e07e1143ec31fab14ad4e` · minecraft · windows — YARA-X rule == "r_y3a133aa9e5d9_0"
+- `e11f42aa2f8f1cccb0d23` · minecraft · windows — YARA-X rule == "r_y35f01615b1c4_0"
+- `e124730fc0791bc23e8d6` · minecraft · windows — YARA-X rule == "r_yf48292c7eaea_0"
+- `e14838cd8e4196293d7d4` · minecraft · windows — YARA-X rule == "r_yed971c3c0e4f_0"
+- `e17ae103c182964763178` · minecraft · windows — YARA-X rule == "r_ybb8ca81df1e3_0"
+- `e1e62c2170e47828bea80` · minecraft · windows — YARA-X rule == "r_yc8177323a45c_0"
+- `e25d43964b79795d7f251` · minecraft · windows — YARA-X rule == "r_y9867c0b47b06_0"
+- `e2632499935a8fa85a8c4` · minecraft · windows — YARA-X rule == "r_y66e274b61ae1_0"
+- `e266d7dd17fc79643e754` · minecraft · windows — YARA-X rule == "r_y8ad649f4be84_0"
+- `e279ae55694e9d09dad4d` · minecraft · windows — YARA-X rule == "r_y8d9826fdcb21_0"
+- `e296c40ababfa679cb5d8` · minecraft · windows — YARA-X rule == "r_y9004ba083cd2_0"
+- `e3242d6769c6957682124` · minecraft · windows — YARA-X rule == "r_y68559e1a286f_0"
+- `e330354ea01268552a9f7` · minecraft · windows — YARA-X rule == "r_y8eaeebcf0b52_0"
+- `e34450d888c18840f83e2` · minecraft · windows — YARA-X rule == "r_y802c3c948eb8_0"
+- `e3a7879ba39a59d723969` · minecraft · windows — YARA-X rule == "r_yff666019ccf6_0"
+- `e3d71930a4ed2481ab497` · minecraft · windows — YARA-X rule == "r_ya6aeb3921995_0"
+- `e459ca0d93966eec1f091` · minecraft · windows — YARA-X rule == "r_y480e18103999_0"
+- `e5261db2c73532f1a54ed` · minecraft · windows — YARA-X rule == "r_y0b7df02ad269_0"
+- `e5dc4da83bf33a0743db4` · minecraft · windows — YARA-X rule == "r_ya8804094c004_0"
+- `e612f1f682af78d648bc5` · minecraft · windows — YARA-X rule == "r_y080c0b224048_0"
+- `e63a0695d8e870a845159` · minecraft · windows — YARA-X rule == "r_y165eb477b505_0"
+- `e6906460e579c3bb2b124` · minecraft · windows — YARA-X rule == "r_y7b1dc3993157_0"
+- `e76248de2ade65d4e831f` · minecraft · windows — YARA-X rule == "r_y8dd5e90f9e01_0"
+- `e79a2e58f6fb407bb031e` · minecraft · windows — YARA-X rule == "r_y5673ea450628_0"
+- `e7fb62b3ddae2ad6fdbc7` · minecraft · windows — YARA-X rule == "r_y32884b0eb5bb_0"
+- `e864aa421c71d17f07bfd` · minecraft · windows — YARA-X rule == "r_y4560679d0bfa_0"
+- `e8798f55ecff42aaa8868` · minecraft · windows — YARA-X rule == "r_y16b09c42810a_0"
+- `e9898513c7bf3643d2711` · minecraft · windows — YARA-X rule == "r_y8e99a8f97516_0"
+- `e98e127dfaefdca7157ee` · minecraft · windows — YARA-X rule == "r_y50819cfddd58_0"
+- `ea685518490c232cf47ec` · minecraft · windows — YARA-X rule == "r_y2c3a41e9a8af_0"
+- `ea74ad81a60d0ed175623` · minecraft · windows — YARA-X rule == "r_yaa15c65dd942_0"
+- `eaddebd62986d18c829ec` · minecraft · windows — YARA-X rule == "r_y94d1d2ebc3a6_0"
+- `eb4909b99cc6532b6e17d` · minecraft · windows — YARA-X rule == "r_y54a4d7eb9677_0"
+- `ebaf5e3acdfc63b2afed3` · minecraft · windows — YARA-X rule == "r_y107755e66f6b_0"
+- `ec3118f7bb1bba6fe2c94` · minecraft · windows — YARA-X rule == "r_y9c3ed059ff2f_0"
+- `ec466d590df7ba410f53a` · minecraft · windows — YARA-X rule == "r_y8b6b3f2bb00d_0"
+- `eca21288758065cfebf22` · minecraft · windows — YARA-X rule == "r_y28c4995da73c_0"
+- `ecb1564ddb4d4230dc778` · minecraft · windows — YARA-X rule == "r_y10a38c160d1a_0"
+- `ed2e38671fc156a9af467` · minecraft · windows — YARA-X rule == "r_y34702978e97b_0"
+- `ed953c40df6eacf6008b4` · minecraft · windows — YARA-X rule == "r_y89c59a9d9f14_0"
+- `edc3e26d2aed254bb7a21` · minecraft · windows — YARA-X rule == "r_y1e2f3189d94b_0"
+- `edea2982e7486bfe6a349` · minecraft · windows — YARA-X rule == "r_yd1285520689b_0"
+- `edf063c95f92d1f643bb8` · minecraft · windows — YARA-X rule == "r_yde9ccc37bb22_0"
+- `ee2d2933e2423bf2953d4` · minecraft · windows — YARA-X rule == "r_yddc4252e77cb_0"
+- `ee78d099738f249a4dc88` · minecraft · windows — YARA-X rule == "r_y565e0b6fb295_0"
+- `ee7f1e5473edab85951a6` · minecraft · windows — YARA-X rule == "r_y36ecfb0846b3_0"
+- `eecf563a99d6f411fca39` · minecraft · windows — YARA-X rule == "r_y75d8c1b999b2_0"
+- `ef43c4f04419dd18224cd` · minecraft · windows — YARA-X rule == "r_y68ce815ded80_0"
+- `ef89e66ae8a86f63b9a76` · minecraft · windows — YARA-X rule == "r_y156fca681019_0"
+- `efa70be042171a956429f` · minecraft · windows — YARA-X rule == "r_ybf58833d510f_0"
+- `efe73520414167514d4d7` · minecraft · windows — YARA-X rule == "r_y23f23e87c5d9_0"
+
+## Overlay window — 28 rules
+
+### generic (26)
+
+- `e02a2534ca319b846d9bf` · generic · windows — window width (px) == 469 px AND window height (px) == 563 px
+- `e06c167d3d11a2170ae93` · generic · windows — window width (px) == 711 px AND window height (px) == 546 px
+- `e0ca464a879cb4e576dad` · generic · windows — window width (px) == 636 px AND window height (px) == 368 px
+- `e11c486b176408aa07882` · generic · windows — window style == "382337024"
+- `e31fd74833a02854607bf` · generic · windows — window title == "Spyder Clicker" AND window class == "TkTopLevel"
+- `e4daf1b3bbd794b7060f4` · generic · windows — window width (px) == 536 px AND window height (px) == 443 px
+- `e5a0d65e91bdc0e44d34a` · generic · windows — window width (px) == 886 px AND window height (px) == 543 px
+- `e6ad07371c338deae84cf` · generic · windows — window title contains "TiagoModz Loader System Protect"
+- `e6c5ce8232cde31602123` · generic · windows — window width (px) == 427 px AND window height (px) == 357 px
+- `e6ff3773ef153a3b84de0` · generic · windows — window width (px) == 1045 px AND window height (px) == 741 px
+- `e9110d9df2f128901d405` · generic · windows — window width (px) == 394 px AND window height (px) == 608 px
+- `e9838104e3ae90cc6283f` · generic · windows — window width (px) == 806 px AND window height (px) == 536 px
+- `eaa2aa2dbd5dc1fe4d2fa` · generic · windows — window width (px) == 800 px AND window height (px) == 500 px
+- `eadcd9947d61b4e9c6426` · generic · windows — window width (px) == 731 px AND window height (px) == 493 px
+- `eaf00c5e21f795cf4af9a` · generic · windows — window width (px) == 375 px AND window height (px) == 575 px
+- `eb8f18d9de31d3ff98232` · generic · windows — window width (px) == 444 px AND window height (px) == 367 px
+- `ec22efbd1bd036bb43b85` · generic · windows — window width (px) == 427 px AND window height (px) == 481 px
+- `ecd22b998d5e55faf977b` · generic · windows — window width (px) == 802 px AND window height (px) == 632 px
+- `ecf928415e1d4a6469e70` · generic · windows — window width (px) == 527 px AND window height (px) == 562 px
+- `ed26e4001147952ce3930` · generic · windows — window width (px) == 487 px AND window height (px) == 177 px
+- `ed6f07557d1140d9534cd` · generic · windows — window width (px) == 322 px AND window height (px) == 512 px
+- `ee18509bf1fb5d4634248` · generic · windows — window width (px) == 286 px AND window height (px) == 213 px
+- `eed1b1ef8fc915382db17` · generic · windows · gate: required — window covers game is true AND window above game is true AND (layered window is true OR transparent window is true OR topmost window is true) AND NOT (window owner process matches glob the selected game's processes (game.processes) OR window owner signer contains a known overlay vendor (label list `overlays`))
+- `eef222d8fae9d621cdce7` · generic · windows — (window class == "AstraeGuardClass" OR window title contains "Astrae Private Bypass")
+- `eff19f1887c137b2a9698` · generic · windows — window width (px) == 413 px AND window height (px) == 159 px
+- `eff9b22c520759fa23f46` · generic · windows — window style == "382599168"
+
+### minecraft (2)
+
+- `e1a8ca34b50b49152bd29` · minecraft · windows — window title == any of 2: ["Alpha Clicker", "Alpha Clicker Settings"] AND window class starts with "HwndWrapper["
+- `e3bb9d74cb68f9d8fb2f7` · minecraft · windows — window class == "Toad Minecraft"
+
+## Browser profile — 2 rules
+
+### generic (2)
+
+- `e52d462b27ab2af4abb0e` · generic · windows+macos+linux · web facet: browser — DNS-over-HTTPS enabled is true
+- `eb4d8ef6bd01a2dbe5e52` · generic · windows+macos+linux · web facet: browser — browser history starts after boot is true
+
+## Go-coded check — 80 rules
+
+### generic (74)
+
+- `e01bbd39d66213ac14de2` · generic · windows — Go-coded check `01M8SHR1PJBGBF1F8QDXDYFKT6` (compiled into echo-tool.exe; no declarative matcher)
+- `e0a30c1525bdff01b095f` · generic · windows — Go-coded check `01M9YARE24CFG15W0FM07D41NE` (compiled into echo-tool.exe; no declarative matcher) with arguments: processes=["msedge.exe"], remotes=["104.234.63.248:1009"]
+- `e0cc62706c642d53dc1b0` · generic · windows — Go-coded check `01M8MJX0GGCZ4KP98399TEY8WX` (compiled into echo-tool.exe; no declarative matcher)
+- `e15eecaeca637b1a66a4c` · generic · windows — Go-coded check `01M8MJX0GFV6KB54S12ZVTEK9R` (compiled into echo-tool.exe; no declarative matcher)
+- `e1b50f23aecf5a4411988` · generic · windows — Go-coded check `01M8MJX0GFRSK24RMQ9G64N3T6` (compiled into echo-tool.exe; no declarative matcher)
+- `e23abf7f5568fe122d326` · generic · windows — Go-coded check `01M8MJX0GG1253S0H1CJXR9R5S` (compiled into echo-tool.exe; no declarative matcher)
+- `e29db7862abaffdc15505` · generic · windows — Go-coded check `01M9YAAM2YJTE5C2K0SX7MAME2` (compiled into echo-tool.exe; no declarative matcher)
+- `e2a12439303bcee06d79f` · generic · windows — Go-coded check `01M8SHR4H140S26NBTR3D0M8Y2` (compiled into echo-tool.exe; no declarative matcher)
+- `e2a73c1ffe00e3f95962a` · generic · windows — Go-coded check `01M8MJX0GH29TK6VZER5R1M5AH` (compiled into echo-tool.exe; no declarative matcher)
+- `e2b6c2a664f3bba326f30` · generic · windows — Go-coded check `01M9YARDHJ6DC8KHAVQVW7XKVH` (compiled into echo-tool.exe; no declarative matcher) with arguments: untrusted=true
+- `e2c394469f0cd169a20a9` · generic · windows — Go-coded check `01M8SHR3NZ1GA9WBHZPWRSY83S` (compiled into echo-tool.exe; no declarative matcher)
+- `e2e442c4c923e8795172e` · generic · windows — Go-coded check `01M8MJX0GFSPNWM37692Z7KGKX` (compiled into echo-tool.exe; no declarative matcher)
+- `e2e7b117e6770cf4e9898` · generic · windows — Go-coded check `01M8SHR28S3EJ0J6BSVAQWQ47H` (compiled into echo-tool.exe; no declarative matcher)
+- `e3992c978bff9c14910f8` · generic · windows — Go-coded check `01M8MJX0GG3NNW8EDF6VPFM6EY` (compiled into echo-tool.exe; no declarative matcher)
+- `e3bf84f0419d5f67fd0a0` · generic · windows — Go-coded check `01M9YARDT6XEWWA1RBJ1YVHQ2Q` (compiled into echo-tool.exe; no declarative matcher) with arguments: processes=["msedge.exe"]
+- `e3d46f50c851dd5b745cf` · generic · windows — Go-coded check `01M8SHR3D9TBR3JK0VQVQMSC8Y` (compiled into echo-tool.exe; no declarative matcher)
+- `e3e91860b7ae89036de28` · generic · windows — Go-coded check `01M8MJX0GFD78M6D6HJ74MPNPC` (compiled into echo-tool.exe; no declarative matcher)
+- `e3ff89e277239341b2c24` · generic · windows — Go-coded check `01M8MJX0GGFH3GYKVAXXFYM59E` (compiled into echo-tool.exe; no declarative matcher)
+- `e40a7d85d9917c4481911` · generic · windows — Go-coded check `01M8MJX0GE21VJDEXDA66F7TKQ` (compiled into echo-tool.exe; no declarative matcher)
+- `e4548b2ccf627fcfca583` · generic · windows — Go-coded check `01M8MJX0GETQTC2PG6NJDAQXV5` (compiled into echo-tool.exe; no declarative matcher)
+- `e483f0bee8c9936f8ed92` · generic · windows — Go-coded check `01M8MJX0GGE7YED2P4WASJKS5Z` (compiled into echo-tool.exe; no declarative matcher)
+- `e49f461db60e62f1446da` · generic · windows — Go-coded check `01M8MJX0GFAGV2GT82NY0Q8CFH` (compiled into echo-tool.exe; no declarative matcher)
+- `e56fb423ad6caf15b97be` · generic · windows — Go-coded check `01M9Y886SWEZ88E5V6V5XFT2RE` (compiled into echo-tool.exe; no declarative matcher)
+- `e592a61d82da8b0020148` · generic · windows — Go-coded check `01M8SHR3Z3GNWAKZ1XDMQ6495A` (compiled into echo-tool.exe; no declarative matcher)
+- `e59690d8aa8ab63a467e3` · generic · windows — Go-coded check `01M8MJX0GEPYAESKG8F4MRDDNA` (compiled into echo-tool.exe; no declarative matcher)
+- `e5e7fc706a2873cab6b67` · generic · windows — Go-coded check `01M8MJX0GGFVZZ8Z33AHP35BF3` (compiled into echo-tool.exe; no declarative matcher)
+- `e61533ca0d0bb4179e662` · generic · windows — Go-coded check `01M8MJX0GG88KDP6B38XSTQQV0` (compiled into echo-tool.exe; no declarative matcher)
+- `e68c9f6fde36f1c82e5bf` · generic · windows — Go-coded check `01M9YDJ91GZC44SG25DKEZ7GFQ` (compiled into echo-tool.exe; no declarative matcher)
+- `e6a7cae989754365f24dc` · generic · windows — Go-coded check `01M8SHR1PJ5GGJVQRK8TDK8R31` (compiled into echo-tool.exe; no declarative matcher)
+- `e6e32b82e4d5119208b15` · generic · windows — Go-coded check `01M8MJX0GG3FVTT7P8KYG9ARJ6` (compiled into echo-tool.exe; no declarative matcher)
+- `e7126c1f2c7f392ec1976` · generic · windows — Go-coded check `01M8MJX0GGPTAY7VMHKQ78EQZE` (compiled into echo-tool.exe; no declarative matcher)
+- `e734c8393623d343a1ba0` · generic · windows — Go-coded check `01M8MJX0GGXYZKXEM3YYA66FPR` (compiled into echo-tool.exe; no declarative matcher)
+- `e7472aeebea3c226bfc7c` · generic · windows — Go-coded check `01M9YAAMVS9NHZ8CB7VANYCE3G` (compiled into echo-tool.exe; no declarative matcher)
+- `e7acd78613a30d1f3d894` · generic · windows — Go-coded check `01M8SHR482KPMSNRV6WCF7ANRA` (compiled into echo-tool.exe; no declarative matcher)
+- `e7b84c57b369a3a8e277c` · generic · windows — Go-coded check `01M8MJX0GG4D44EQ3TFFSE7E3M` (compiled into echo-tool.exe; no declarative matcher)
+- `e7d1e374fba7f09d71d69` · generic · windows — Go-coded check `01M8MJX0GET9VJ92KZAH8RMPCW` (compiled into echo-tool.exe; no declarative matcher)
+- `e7e80f091d7e1142e94ce` · generic · windows — Go-coded check `01M8MJX0GG4EW335S1V52NG9WT` (compiled into echo-tool.exe; no declarative matcher)
+- `e817cf3bc8761d16a0419` · generic · windows — Go-coded check `01M8MJX0GF2AXXNBA1Q1WD0V6C` (compiled into echo-tool.exe; no declarative matcher)
+- `e83ac052374e6f86ce4f3` · generic · windows — Go-coded check `01M8SHR347Q2NKWA8SETZAF74S` (compiled into echo-tool.exe; no declarative matcher)
+- `e8733a04c70a0c44048ad` · generic · windows — Go-coded check `01M8MJX0GD0Y2DYDFKE1EY53ZF` (compiled into echo-tool.exe; no declarative matcher)
+- `e89bd4b8832479bedb796` · generic · windows — Go-coded check `01M9YARD9DZF2PV0C6TKAKSCS0` (compiled into echo-tool.exe; no declarative matcher) with arguments: notDll=true
+- `e89de0221246505f9d47c` · generic · windows — Go-coded check `01M8MJX0GF0XQMRPBJ2BHAYGJM` (compiled into echo-tool.exe; no declarative matcher)
+- `e8dc1a1e123e4c78ac324` · generic · windows — Go-coded check `01M8SHR2HQK83TKBRKJC6AS6RQ` (compiled into echo-tool.exe; no declarative matcher)
+- `e8f7153b4694c0d7e1c0a` · generic · windows — Go-coded check `01M9Y8NBY8KQ4QPYAC3GVXFYQ4` (compiled into echo-tool.exe; no declarative matcher)
+- `e94f570b178ee5cd5e67b` · generic · windows — Go-coded check `01M9YD19JN6QH6FQ5X9WP1ART2` (compiled into echo-tool.exe; no declarative matcher) with arguments: objects=["\\Device\\WinDrvMgr", "\\Driver\\WinDrvMgr"]
+- `e9dffd16f916818e8165a` · generic · windows — Go-coded check `01M9Y8NC8YXJHBBGCYVDDWNM38` (compiled into echo-tool.exe; no declarative matcher)
+- `e9e6d8142bfc7fe3fdcde` · generic · windows — Go-coded check `01M9YCC2KM2XRFW6MVDC895CKD` (compiled into echo-tool.exe; no declarative matcher) with arguments: sources=["serviceDll", "services", "run"]
+- `e9fb7fe71d7e3045b625f` · generic · windows — Go-coded check `01M9YD1A2YYW6SX7NRRVBX22AQ` (compiled into echo-tool.exe; no declarative matcher) with arguments: events=[3023, 3033, 3077], maxLetters=32, minLetters=10
+- `ea6298e1a10515befe9e6` · generic · windows — Go-coded check `01M8MJX0GEFKS5HGT0YZE4GGAY` (compiled into echo-tool.exe; no declarative matcher)
+- `eaa74c765579f8cf4c91c` · generic · windows — Go-coded check `01M8MJX0GG66NY3WFXCXMPEJTB` (compiled into echo-tool.exe; no declarative matcher)
+- `ead8c169ffb6abee843a7` · generic · windows — Go-coded check `01M8MJX0GF3TV3EAV4YDDN4B54` (compiled into echo-tool.exe; no declarative matcher)
+- `eb06d17747b2c66272f3a` · generic · windows — Go-coded check `01M8MJX0GG9CSTFS55BRVSJCMZ` (compiled into echo-tool.exe; no declarative matcher)
+- `eb2d31798e23e57758ecc` · generic · windows — Go-coded check `01M8MJX0GE21Z2NTFK21368MZW` (compiled into echo-tool.exe; no declarative matcher)
+- `eb2eb650ad1584866241c` · generic · windows — Go-coded check `01M8MJX0GE7W5FVMCV23Q8PNZN` (compiled into echo-tool.exe; no declarative matcher)
+- `ebc698e7c16d917194746` · generic · windows — Go-coded check `01M8MJX0GF8R9PC572S5T6WNVS` (compiled into echo-tool.exe; no declarative matcher)
+- `ec2bdfa8573c87fadbac3` · generic · windows — Go-coded check `01M8MJX0GG2WTK9EMF5PTME1KW` (compiled into echo-tool.exe; no declarative matcher)
+- `ec8d9a22c573aa0e5fdac` · generic · windows — Go-coded check `01M9XS2EJMKH7ATM4A010DFSDC` (compiled into echo-tool.exe; no declarative matcher)
+- `ed2a3fbd8f6f577e69605` · generic · windows — Go-coded check `01M9YFPHZSQGDD7RX494VM77ZY` (compiled into echo-tool.exe; no declarative matcher) with arguments: remotes=["185.213.240.199:20010"]
+- `ed7888c40a2710f74ae1b` · generic · windows — Go-coded check `01M8MJX0GG0AMMD2T7C08YQVG0` (compiled into echo-tool.exe; no declarative matcher)
+- `ed90f4b472c56bb2f2346` · generic · windows — Go-coded check `01M8M5GMN25YFV8BSYS99CYXSP` (compiled into echo-tool.exe; no declarative matcher) with arguments: equals=0, hive="HKLM", key="SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", value="EnableLUA"
+- `edc6fd8f7b78f9328c910` · generic · windows — Go-coded check `01M8MJX0GEYRX4JF5M5PX6AEMG` (compiled into echo-tool.exe; no declarative matcher)
+- `edd02fa83fbc2a4926e97` · generic · windows — Go-coded check `01M8MJX0GF7HE7S55FVMBYKX8X` (compiled into echo-tool.exe; no declarative matcher)
+- `edfa99e026f5759b66385` · generic · windows — Go-coded check `01M9YD19TCR2RAKTG0W66DED54` (compiled into echo-tool.exe; no declarative matcher) with arguments: equals=0, hive="HKLM", key="SYSTEM\\CurrentControlSet\\Control\\CI\\Config", value="VulnerableDriverBlocklistEnable"
+- `ee08694302da4d3a9cae4` · generic · windows — Go-coded check `01M8MJX0GH5MWBM59AQFERWWRR` (compiled into echo-tool.exe; no declarative matcher)
+- `ee0b207f1dd0298a329e3` · generic · windows — Go-coded check `01M9YCC2B68E41T1AEHF3WMAMW` (compiled into echo-tool.exe; no declarative matcher) with arguments: hostnames=["api.kittycord.dev"]
+- `ee169ed946ada69fec4c3` · generic · windows — Go-coded check `01M8MJX0GEZ5VEDP7G83MZBS9V` (compiled into echo-tool.exe; no declarative matcher)
+- `ee2a1d3f1c347c0dfd7d2` · generic · windows — Go-coded check `01M9YDF5ADZGP4XK8B44Z1ZXVM` (compiled into echo-tool.exe; no declarative matcher)
+- `eeb05eccee7bca87e00b5` · generic · windows — Go-coded check `01M8MJX0GF6NXEVJYAAKDZ4TNS` (compiled into echo-tool.exe; no declarative matcher)
+- `eed534c75553e8198f0ae` · generic · windows — Go-coded check `01M8MJX0GET2X460XHKA3Q56KF` (compiled into echo-tool.exe; no declarative matcher)
+- `ef7ad25ce84ad28a03ea8` · generic · windows — Go-coded check `01M9YCC2W96CJ5F5GSHWCX9GZ4` (compiled into echo-tool.exe; no declarative matcher) with arguments: dataExtension=true, fakeMicrosoftSigner=true
+- `ef906c0118885f52627bb` · generic · windows — Go-coded check `01M8MJX0GEP2CFGWAYP0HCRFRZ` (compiled into echo-tool.exe; no declarative matcher)
+- `efdb8021d797fc5b74421` · generic · windows — Go-coded check `01M9YAAMKCJA3BZRA1G623VVBM` (compiled into echo-tool.exe; no declarative matcher)
+- `eff3b24153ade87849d90` · generic · windows — Go-coded check `01M9YDF6D4RN8Q52G5HHC5CQT9` (compiled into echo-tool.exe; no declarative matcher)
+- `effdae15eaff827de03d1` · generic · windows — Go-coded check `01M9Y888B411732WCPCC4KP4VH` (compiled into echo-tool.exe; no declarative matcher)
+
+### minecraft (6)
+
+- `e49ccd3f454628571b9f5` · minecraft · windows — Go-coded check `01M8MJX0GFH9J91XKKESVN9MRC` (compiled into echo-tool.exe; no declarative matcher)
+- `e581edff14f92477bc4bf` · minecraft · windows — Go-coded check `01M9QQM3515ZET4A7BBFBSYR63` (compiled into echo-tool.exe; no declarative matcher)
+- `eba701f1c772b0e98de48` · minecraft · windows — Go-coded check `01M8SHR2V0EZQFC0FRSZ7RZ6BA` (compiled into echo-tool.exe; no declarative matcher)
+- `ebd2c8d02cccb943c894b` · minecraft · windows — Go-coded check `01M8MJX0GFJM43RZQ9FJGV3GAE` (compiled into echo-tool.exe; no declarative matcher)
+- `ebef1e73a6f7f4d37a614` · minecraft · windows — Go-coded check `01M8MJX0GGPWA25XEESGWCNW9S` (compiled into echo-tool.exe; no declarative matcher)
+- `eda4feccb9a905c9423ba` · minecraft · windows — Go-coded check `01M8MJX0GF9RAH9BATX80QPCTT` (compiled into echo-tool.exe; no declarative matcher)
+

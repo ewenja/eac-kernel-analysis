@@ -1,7 +1,7 @@
-# EasyAntiCheat_EOS.sys 靜態重驗證報告
+﻿# EasyAntiCheat_EOS.sys 靜態重驗證報告
 
 更新日期: `2026-05-10`  
-樣本路徑: `C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys`
+樣本路徑: `<sample_dir>\EasyAntiCheat_EOS.sys`
 
 ## 目的
 
@@ -24,7 +24,7 @@
 | 項目 | 值 |
 |---|---|
 | 工作日期 | `2026-05-10` |
-| 樣本位置 | `C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys` |
+| 樣本位置 | `<sample_dir>\EasyAntiCheat_EOS.sys` |
 | `radare2 -v` | `6.1.4` |
 | `rabin2 -v` | `6.1.4` |
 | `llvm-readobj --version` | `18.1.8` |
@@ -3282,12 +3282,12 @@ IAT 中明確存在 `FLTMGR.SYS!FltRegisterFilter`，因此樣本確實具備與
 以下命令是本報告直接依賴、且已在本機樣本上重跑過的一組最小驗證命令。之後若樣本更新，可先重跑這組再比對差異。
 
 ```powershell
-Get-FileHash C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys -Algorithm SHA256
-Get-AuthenticodeSignature C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys
-[System.Diagnostics.FileVersionInfo]::GetVersionInfo("C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys")
-llvm-readobj --file-headers --sections --coff-imports C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys
-rabin2 -I C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys
-radare2 -AA -q -c "s entry0; pdf; s 0x140290000; pd 80; s 0x1402E9770; pd 120; s 0x14028D0BA; pd 32" C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys
+Get-FileHash <sample_dir>\EasyAntiCheat_EOS.sys -Algorithm SHA256
+Get-AuthenticodeSignature <sample_dir>\EasyAntiCheat_EOS.sys
+[System.Diagnostics.FileVersionInfo]::GetVersionInfo("<sample_dir>\EasyAntiCheat_EOS.sys")
+llvm-readobj --file-headers --sections --coff-imports <sample_dir>\EasyAntiCheat_EOS.sys
+rabin2 -I <sample_dir>\EasyAntiCheat_EOS.sys
+radare2 -AA -q -c "s entry0; pdf; s 0x140290000; pd 80; s 0x1402E9770; pd 120; s 0x14028D0BA; pd 32" <sample_dir>\EasyAntiCheat_EOS.sys
 ```
 
 若這組命令的輸出與本報告不一致，優先懷疑的是:

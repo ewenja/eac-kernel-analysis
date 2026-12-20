@@ -1,0 +1,401 @@
+[
+ {
+  "index": 0,
+  "file": "00_Keyauth.yar",
+  "rule_name": "Keyauth",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"keyauth.cc\" nocase ascii wide"
+   ],
+   [
+    "$s2",
+    "\"keyauth.win\" nocase ascii wide"
+   ]
+  ],
+  "condition": "any of them",
+  "bytes": 169
+ },
+ {
+  "index": 1,
+  "file": "01_Imgui_COMMENTED.yar",
+  "rule_name": "Imgui",
+  "commented_out": true,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"imgui\" nocase ascii wide"
+   ]
+  ],
+  "condition": "any of them",
+  "bytes": 116
+ },
+ {
+  "index": 2,
+  "file": "02_Zenith_Cheat.yar",
+  "rule_name": "Zenith_Cheat",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"\\\\FiveM\\\\FiveM.app\\\\CitizenFX.ini\" ascii wide"
+   ],
+   [
+    "$s2",
+    "\"\\\\Release\\\\zenith.online v2.pdb\" ascii wide"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 189
+ },
+ {
+  "index": 3,
+  "file": "03_TZX.yar",
+  "rule_name": "TZX",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "{ 52 55 70 65 50 62 2E F2 56 37 75 E1 F7 10 61 8A }"
+   ],
+   [
+    "$s2",
+    "{ 66 57 31 14 2E 3B B9 73 A5 F5 43 CB A5 5E BF 02 }"
+   ],
+   [
+    "$s3",
+    "{ 24 6D 77 3C 2E 6D B1 19 F2 A1 96 9B D6 D4 7E 2D}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 307
+ },
+ {
+  "index": 4,
+  "file": "04_machocheats.yar",
+  "rule_name": "machocheats",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$custom_string",
+    "\"machocheats\""
+   ],
+   [
+    "$custom_string2",
+    "\"https://www.machocheats.com/discord\""
+   ]
+  ],
+  "condition": "any of them",
+  "bytes": 206
+ },
+ {
+  "index": 5,
+  "file": "05_Dray_Bypass.yar",
+  "rule_name": "Dray_Bypass",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"draybypass\" nocase ascii"
+   ],
+   [
+    "$s2",
+    "\"kernel32.dll\" nocase ascii"
+   ],
+   [
+    "$s3",
+    "\"virtualprotect\" nocase ascii"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 306
+ },
+ {
+  "index": 6,
+  "file": "06_Initz_Bypass.yar",
+  "rule_name": "Initz_Bypass",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"D:\\\\29.07\\\\LoaderBP\\\\x64\\\\Release\\\\kowdjkoodf.pdb\" nocase ascii"
+   ],
+   [
+    "$s2",
+    "\"kernel32.dll\" nocase ascii"
+   ],
+   [
+    "$s3",
+    "\"virtualprotect\" nocase ascii"
+   ],
+   [
+    "$s4",
+    "\"!This program cannot be run in DOS mode\" nocase ascii wide"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 411
+ },
+ {
+  "index": 7,
+  "file": "07_Star_Bypass.yar",
+  "rule_name": "Star_Bypass",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"cstretch\" fullword ascii"
+   ],
+   [
+    "$s2",
+    "\"onedotleader\" fullword ascii"
+   ],
+   [
+    "$s3",
+    "\"cr_lc_read(len=%zu) -> %d, nread=%zu, eos=%d\" fullword ascii"
+   ],
+   [
+    "$s4",
+    "\"Alt-svc connecting from [%s]%s:%d to [%s]%s:%d\" fullword ascii"
+   ],
+   [
+    "$s5",
+    "\"Error %d sending MQTT CONNECT request\" fullword ascii"
+   ],
+   [
+    "$s6",
+    "\"#532654&#\\\"\" fullword ascii"
+   ],
+   [
+    "$s7",
+    "\"/4763317167\" fullword ascii"
+   ],
+   [
+    "$s8",
+    "\"tackleftsubcomb\" fullword ascii"
+   ],
+   [
+    "$s9",
+    "\"#!\\\"&&546633\" fullword ascii"
+   ],
+   [
+    "$s10",
+    "\"macpqbam\" fullword ascii"
+   ]
+  ],
+  "condition": "8 of them",
+  "bytes": 693
+ },
+ {
+  "index": 8,
+  "file": "08_StoppedBypass.yar",
+  "rule_name": "StoppedBypass",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"_Query_perf_frequency\" ascii wide nocase"
+   ],
+   [
+    "$s2",
+    "\"blPRX.y\" ascii wide nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 168
+ },
+ {
+  "index": 9,
+  "file": "09_Quanta.yar",
+  "rule_name": "Quanta",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "{ 38 41 5F 41 5E 5F 5B }"
+   ],
+   [
+    "$s2",
+    "{ 28 41 5F 41 5E 41 5C 5E }"
+   ],
+   [
+    "$s3",
+    "{ 41 5F 41 5E 41 5D 41 5C 5F 5E 5D }"
+   ],
+   [
+    "$s4",
+    "{ 56 43 52 55 4E 54 49 4D 45 31 34 30 5F 31 2E 64 6C 6C }"
+   ],
+   [
+    "$s5",
+    "{ 2E 30 30 63 66 67 }"
+   ]
+  ],
+  "condition": "pe.is_pe and (pe.characteristics & pe.DLL) == 0 and all of them and filesize >= 7000000 and filesize <= 11000000",
+  "bytes": 429
+ },
+ {
+  "index": 10,
+  "file": "10_Spoofer.yar",
+  "rule_name": "Spoofer",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"Spoofer\" ascii wide nocase"
+   ],
+   [
+    "$s2",
+    "\"spoof fivem\" ascii wide nocase"
+   ],
+   [
+    "$s3",
+    "\"auto spoof fivem\" ascii wide nocase"
+   ],
+   [
+    "$s4",
+    "\"Permwoofer\" ascii wide nocase"
+   ],
+   [
+    "$s5",
+    "\"tempwoofer\" ascii wide nocase"
+   ]
+  ],
+  "condition": "2 of them",
+  "bytes": 299
+ },
+ {
+  "index": 11,
+  "file": "11_Keyser.yar",
+  "rule_name": "Keyser",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"KeyserSpoofer\" ascii wide nocase"
+   ],
+   [
+    "$s2",
+    "\"keyser-cleaner.pdb\" ascii wide nocase"
+   ]
+  ],
+  "condition": "any of them",
+  "bytes": 173
+ },
+ {
+  "index": 12,
+  "file": "12_Oler_Cleaner.yar",
+  "rule_name": "Oler_Cleaner",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"olerlogo200x200\" ascii wide nocase"
+   ],
+   [
+    "$s2",
+    "\"ProcessprefetchFiles\" ascii wide nocase"
+   ],
+   [
+    "$s3",
+    "\"This is an All In One cleaner\" ascii wide nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 247
+ },
+ {
+  "index": 13,
+  "file": "13_Oler_Spoofer.yar",
+  "rule_name": "Oler_Spoofer",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"PermWoofer\" ascii wide nocase"
+   ],
+   [
+    "$s2",
+    "\"Oler.exe\" ascii wide nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 158
+ },
+ {
+  "index": 14,
+  "file": "14_Uzui_Cleaner.yar",
+  "rule_name": "Uzui_Cleaner",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"Uzui Cleaner\" ascii wide nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 117
+ },
+ {
+  "index": 15,
+  "file": "15_Skript_dll.yar",
+  "rule_name": "Skript_dll",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"skript.dll\" ascii wide nocase"
+   ],
+   [
+    "$s2",
+    "\"please visit www.skript.gg\" ascii wide nocase"
+   ]
+  ],
+  "condition": "all of them and (pe.characteristics & pe.EXECUTABLE_IMAGE) == 0",
+  "bytes": 234
+ },
+ {
+  "index": 16,
+  "file": "16_Skript.yar",
+  "rule_name": "Skript",
+  "commented_out": false,
+  "imports": [],
+  "strings": [
+   [
+    "$s1",
+    "\"t$09k@~WH\" fullword"
+   ],
+   [
+    "$s2",
+    "\"`A_A^A]A\\\\_][\" fullword"
+   ],
+   [
+    "$s3",
+    "\"pA_A^A]A\\\\_^[\" fullword"
+   ],
+   [
+    "$s4",
+    "\"XA_A^A]A\\\\_^][\" fullword"
+   ]
+  ],
+  "condition": "3 of them and (pe.characteristics & pe.DLL) == 0 and filesize >= 2000000 and filesize <= 3000000 and math.entropy(0, filesize) > 6.5 and math.entropy(0, filesize) < 7.5",
+  "bytes": 380
+ }
+]

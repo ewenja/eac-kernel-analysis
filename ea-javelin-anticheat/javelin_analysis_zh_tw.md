@@ -31,8 +31,8 @@ EA 的反作弊叫 **Javelin**（內部簡稱 EAAC）。它的核心不是東檢
 | 性質 | 技術研究貼文，含程式碼、位址與檔案雜湊 |
 | 發表 | 2026-09-21 |
 | 篇幅 | 主文約 71,000 字元，另有 5 則簡短回覆 |
-| 原始報告 | <https://www.unknowncheats.me/forum/anti-cheat-research/773123-ea-javelin-analysis-devirtualization.html> |
-| 前置研究 | Javelin Journey（2025-09 起連載）與 Mowokuma 的 Griffin Notes（GitHub） |
+| 範圍 | 載入鏈、Griffin 虛擬化器、Secure Boot 檢查、E111 錯誤表、packer30、ARM64/CHPEv2、核心驅動、使用者模式反虛擬化 |
+| 前置背景 | preloader 手動映射、字串加密與 Griffin 結構筆記 |
 | 來源 | [SOURCES.md](SOURCES.md) |
 
 > 原文的圖放在 imgur 之類的外部圖床。這裡**不下載、不重散布**，要看請連回原始報告。

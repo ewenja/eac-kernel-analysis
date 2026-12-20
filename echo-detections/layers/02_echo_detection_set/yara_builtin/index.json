@@ -1,0 +1,1533 @@
+[
+ {
+  "index": 0,
+  "file": "00_crimanother__66ad2ed6.yar",
+  "uuid": "66ad2ed6-8990-49d4-84dc-1d29a03f98d7",
+  "rule_names": [
+   "crimanother"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [
+   "pe"
+  ],
+  "strings": [
+   [
+    "$b",
+    "{73 75 67 6D 61 2D 6C 61 75 6E 63 68 65 72}"
+   ]
+  ],
+  "condition": "$b",
+  "bytes": 128,
+  "sha256": "f0e6960531aad29f45d3e0928feda864681689d04862dcdbddc9c3ce74190134"
+ },
+ {
+  "index": 1,
+  "file": "01_RPF__392e885c.yar",
+  "uuid": "392e885c-d538-4a7d-a7b1-1ae73c244b39",
+  "rule_names": [
+   "RPF"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [
+   "pe",
+   "hash"
+  ],
+  "strings": [
+   [
+    "$a",
+    "\"process hollowing\" wide ascii"
+   ]
+  ],
+  "condition": "$a and not ( // CentrumSkaner 1.9 (CodeFanatics SS tool), unsigned test build seen 2026-10-25 hash.sha1(0, filesize) == \"0f3111037b35c66a7811a949cc110d5c39ecc79c\" // Anything validly signed by CODEFANATICS SPÓŁKA Z OG...",
+  "bytes": 1506,
+  "sha256": "e1a446378c968bba6f8c4701efbe6cd93acd89a16f8c11ace1319e4c5a4f05bb"
+ },
+ {
+  "index": 2,
+  "file": "02_RPF__a097a696.yar",
+  "uuid": "a097a696-2e94-4518-985e-d3a81d2fea28",
+  "rule_names": [
+   "RPF"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "\"processhollowing\" wide ascii"
+   ]
+  ],
+  "condition": "$a",
+  "bytes": 95,
+  "sha256": "50f72bc034ebe8da878f1bcd02a52ba4aa4dab95f7ea377a2a466fb7b815a27c"
+ },
+ {
+  "index": 3,
+  "file": "03_RPF__36487951.yar",
+  "uuid": "36487951-89d5-4526-a240-e0b8f5eebd3f",
+  "rule_names": [
+   "RPF"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "\"hollowing process\" wide ascii"
+   ]
+  ],
+  "condition": "$a",
+  "bytes": 96,
+  "sha256": "1b99827c67e1021d44c855543fc9db3fb875fd4bf9f922624e496e3249fb0f60"
+ },
+ {
+  "index": 4,
+  "file": "04_RPF__16065d90.yar",
+  "uuid": "16065d90-77df-4b84-abeb-efe29350f57d",
+  "rule_names": [
+   "RPF"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "\"process hollowed\" wide ascii"
+   ]
+  ],
+  "condition": "$a",
+  "bytes": 95,
+  "sha256": "3da1d8ec796e49472b9da6e5d56993debe11406255be97f27663b823f2a37464"
+ },
+ {
+  "index": 5,
+  "file": "05_suspicious_jna_dll__e1fa4f71.yar",
+  "uuid": "e1fa4f71-dac8-4195-8e9b-e7e71e76300f",
+  "rule_names": [
+   "suspicious_jna_dll"
+  ],
+  "enabled": true,
+  "warning": true,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$path_fragment",
+    "\"Temp\\\\jna-104\\\\jna\" nocase"
+   ],
+   [
+    "$dll_pattern",
+    "/jna[0-9]{16}\\.dll/ nocase"
+   ]
+  ],
+  "condition": "any of them",
+  "bytes": 178,
+  "sha256": "3be461a811447b08a62aff02491d999c704bc45992dfe2e629f21793275ef7a2"
+ },
+ {
+  "index": 6,
+  "file": "06_Entropy__0e3fc118.yar",
+  "uuid": "0e3fc118-65b7-43aa-bc46-690ec196afea",
+  "rule_names": [
+   "Entropy"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{40 2E 65 6E 74 72 6F 70 79}"
+   ],
+   [
+    "$c",
+    "\"Your text\" wide ascii"
+   ],
+   [
+    "$d",
+    "\"kernel32.dll\""
+   ],
+   [
+    "$e",
+    "\"CRYPT32.dll\""
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 287,
+  "sha256": "14d15bd6d6d4796759c2c79ecb3c42f4ddd29b0d113600e23c436e12efb8391a"
+ },
+ {
+  "index": 7,
+  "file": "07_HackedClientA__129ff821.yar",
+  "uuid": "129ff821-063e-4dca-b9f9-ff2ff2cac713",
+  "rule_names": [
+   "HackedClientA"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "/[^A-Za-z0-9_$]AutoClicker\\.class/"
+   ]
+  ],
+  "condition": "$a",
+  "bytes": 91,
+  "sha256": "0db009f721dbef86b62700ad89eea8e661f3ad8ebbf8e3ba3577a76221841c41"
+ },
+ {
+  "index": 8,
+  "file": "08_HackedClientB__18fbd865.yar",
+  "uuid": "18fbd865-f391-42c2-a608-0d4564eac8b3",
+  "rule_names": [
+   "HackedClientB"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "/[^A-Za-z0-9_$]Killaura(Mod|Hack)?\\.class/"
+   ]
+  ],
+  "condition": "$a",
+  "bytes": 99,
+  "sha256": "6b5e8a4c11110e7cc1a4f4560d43e600d07932d2723f64e0db7c1449866c9bd3"
+ },
+ {
+  "index": 9,
+  "file": "09_ExodusAim__60078683.yar",
+  "uuid": "60078683-fe62-4982-ac4d-5389083d252f",
+  "rule_names": [
+   "ExodusAim"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 44 61 6E 69 65 6C 5C 44 65 73 6B 74 6F 70 5C 63 6C 69 65 6E 74 2D 74 6F 70 5C 78 36 34 5C 52 65 6C 65 61 73 65 5C 74 6F 70 2D 65 78 74 65 72 6E 61 6C..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 378,
+  "sha256": "0363160df9be051d67bee9f9ab55838d55cdc9465b866a5c922ba9ecb3c94997"
+ },
+ {
+  "index": 10,
+  "file": "10_SaphireLite__807da43a.yar",
+  "uuid": "807da43a-01f2-42c9-b5c2-9262e597a323",
+  "rule_names": [
+   "SaphireLite"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{44 3A 5C 53 61 70 70 68 69 72 65 5C 53 61 70 70 68 69 72 65 20 4C 49 54 45 20 2D 20 43 6F 70 79 5C 53 61 70 70 68 69 72 65 20 4C 49 54 45 5C 6F 62 6A 5C 78 36 34 5C 52 65 6C 65..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 431,
+  "sha256": "63713b767d3fb710bb85f3df9759e87aaf97787be2ad0d8c0b5b8424c6fb1429"
+ },
+ {
+  "index": 11,
+  "file": "11_JexClient__96755fc9.yar",
+  "uuid": "96755fc9-560c-4945-a41e-729da8bca580",
+  "rule_names": [
+   "JexClient"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{6D 65 2F 64 75 73 74 69 6E 2F 6A 65 78 2F 66 65 61 74 75 72 65 2F 6D 6F 64 2F 69 6D 70 6C 2F 63 6F 6D 62 61 74 2F 6B 69 6C 6C 61 75 72 61 2F 55 54}"
+   ],
+   [
+    "$b",
+    "{64 75 73 74 69 6E 2F 6A 65 78 2F 4A 65 78 43 6C 69 65 6E 74}"
+   ],
+   [
+    "$c",
+    "{66 61 62 72 69 63 2E 6D 6F 64 2E 6A 73 6F 6E}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 339,
+  "sha256": "a1b1a89bfc75f35907d6c668c62952ce6c6f098dd9ec9faf225a944abb3c54e8"
+ },
+ {
+  "index": 12,
+  "file": "12_BleachHack__0e181d8c.yar",
+  "uuid": "0e181d8c-035a-4a45-b6d4-b45f0fd39f12",
+  "rule_names": [
+   "BleachHack"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{4C 49 43 45 4E 53 45 2D 62 6C 65 61 63 68 68 61 63 6B}"
+   ],
+   [
+    "$b",
+    "{6F 72 67 2F 62 6C 65 61 63 68 68 61 63 6B 2F 75 74 69 6C 2F 42 6C 65 61 63 68 4C 6F 67 67 65 72 2E 63 6C 61 73 73 55 54}"
+   ],
+   [
+    "$c",
+    "{66 61 62 72 69 63 2E 6D 6F 64 2E 6A 73 6F 6E}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 307,
+  "sha256": "4c246be2466653cb6a8a2d0259d31d1c6f947c74a9fa5f75c5f11231226b3105"
+ },
+ {
+  "index": 13,
+  "file": "13_PhysiologicalAutoClicker__b9a077cd.yar",
+  "uuid": "b9a077cd-cd20-4d21-ac31-5f38683c4bf8",
+  "rule_names": [
+   "PhysiologicalAutoClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 4F 75 73 73 61 6D 61 5C 44 65 73 6B 74 6F 70 5C 4D 79 20 74 68 69 6E 67 73 5C 63 6F 64 69 63 69 5C 50 72 6F 67 65 74 74 69 20 43 6C 69 63 6B 65 72 5C..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 543,
+  "sha256": "75510430aacf2f1f98805ec3479d9294454015e438df578faf620cdc65871441"
+ },
+ {
+  "index": 14,
+  "file": "14_GenericBiscuito__cfbe7807.yar",
+  "uuid": "cfbe7807-db7e-4088-9474-26912df5713c",
+  "rule_names": [
+   "GenericBiscuito"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{23 23 76 61 72 3A 3A 63 6C 69 63 6B 65 72 3A 3A 63 6F 6E 66 69 67 5F 6C 69 73 74}"
+   ],
+   [
+    "$c",
+    "{68 74 74 70 73 3A 2F 2F 67 69 74 68 75 62 2E 63 6F 6D 2F 62 31 73 63 6F 69 74 6F 2F 63 6C 69 63 6B 65 72}"
+   ],
+   [
+    "$d",
+    "{23 23 76 61 72 3A 3A 63 6C 69 63 6B 65 72 3A 3A 63 6F 6E 66 69 67 5F 6E 61 6D 65}"
+   ]
+  ],
+  "condition": "$a and $b or $a and $c or $a and $d",
+  "bytes": 528,
+  "sha256": "1f4bdc038540f2c76fd12cdbe54cf42e6ee7d6e7e6e44db32bc2a44dbfeea52e"
+ },
+ {
+  "index": 15,
+  "file": "15_SkyClicker__02e12bf3.yar",
+  "uuid": "02e12bf3-6917-4dad-87c4-f5db04eb96d3",
+  "rule_names": [
+   "SkyClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 44 61 6C 6C 69 6E 5C 73 6F 75 72 63 65 5C 72 65 70 6F 73 5C 53 6B 79 43 6C 69 63 6B 65 72 5C 78 36 34 5C 52 65 6C 65 61 73 65 5C 53 6B 79 43 6C 69 63..."
+   ],
+   [
+    "$c",
+    "{43 6C 69 63 6B 20 74 6F 20 62 72 65 61 6B 20 69 6E 20 64 65 62 75 67 67 65 72 21}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 478,
+  "sha256": "356e128660d717951e66892b5a23ebde726dabb5ed88bf8f7be00c87c82759ce"
+ },
+ {
+  "index": 16,
+  "file": "16_drip__9a528ce7.yar",
+  "uuid": "9a528ce7-c0e4-47f7-9645-9475e46c35a6",
+  "rule_names": [
+   "drip"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "\"This program cannot be run in DOS mode\""
+   ],
+   [
+    "$b",
+    "{44 3A 5C 6C 6F 63 61 6C 5C 63 72 79 70 74 6F 70 70 2D 43 52 59 50 54 4F 50 50 5F 38 5F 32 5F 30 5C 72 69 6A 6E 64 61 65 6C 5F 73 69 6D 64 2E 63 70 70}"
+   ],
+   [
+    "$c",
+    "\"5444444444\" ascii"
+   ],
+   [
+    "$d",
+    "\"xyyyyyy\" fullword ascii"
+   ],
+   [
+    "$e",
+    "\".?AV?$TF_CryptoSystemBase@VPK_Encryptor@CryptoPP@@V?$TF_Base@VRandomizedTrapdoorFunction@CryptoPP@@VPK_EncryptionMessageEncoding\" ascii"
+   ],
+   [
+    "$f",
+    "\"AppPolicyGetProcessTerminationMethod\" fullword ascii"
+   ],
+   [
+    "$g",
+    "\" !!!!!\" fullword ascii"
+   ],
+   [
+    "$h",
+    "\"$!!!!!!\" fullword ascii"
+   ],
+   [
+    "$i",
+    "\"ecccccc\" ascii"
+   ],
+   [
+    "$j",
+    "\"7444444444\" ascii"
+   ],
+   [
+    "$k",
+    "\"PUUUUUUUUU\" fullword ascii"
+   ],
+   [
+    "$l",
+    "\"QUUUUUU\" fullword ascii"
+   ]
+  ],
+  "condition": "pe.imphash() == \"d1c1dbbd3f23a12ffe26914c72391cde\" or pe.imphash() == \"63d2f752574c22121b27ade5b8e5c109\" or uint16(0) == 0x754e and all of them",
+  "bytes": 884,
+  "sha256": "4200c4346a1bd6788e08d2f5a4987e647c9e09aeba3154a9ffbe4c1848d1bbf7"
+ },
+ {
+  "index": 17,
+  "file": "17_dream_advanced__0312e747.yar",
+  "uuid": "0312e747-9adc-42f4-8cae-07c7fc974f96",
+  "rule_names": [
+   "dream_advanced"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$stringEXE",
+    "\"This program cannot be run in DOS mode\""
+   ],
+   [
+    "$string1",
+    "{44 00 69 00 65 00 67 00 6F 00 5C 00 44 00 65 00 73 00 6B 00 74 00 6F 00 70 00 5C 00 77 00 6F 00 72 00 6B 00 5C 00 63 00 6C 00 69 00 65 00 6E 00 74}"
+   ]
+  ],
+  "condition": "pe.imphash() == \"dbfeae9ec56a48388da874da990bca0a\" or all of them",
+  "bytes": 386,
+  "sha256": "32af1f9e773c14f2d235847642ce3369c51cd09445cd4c41ea1a52fe85ff7342"
+ },
+ {
+  "index": 18,
+  "file": "18_Lizzard__50761d45.yar",
+  "uuid": "50761d45-a0fc-44d0-b8cb-3a28bbc10df6",
+  "rule_names": [
+   "Lizzard"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$dos",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$a",
+    "{43 3A 5C 55 73 65 72 73 5C 57 68 61 74 69 66 79 5C 44 6F 77 6E 6C 6F 61 64 73 5C 43 6F 6D 70 72 65 73 73 65 64 5C 69 63 65 73 72 63 5F 32 5C 43 6C 69 63 6B 50 6C 61 79 65 72 5C..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 555,
+  "sha256": "6afd5078f773777d185f29a6e85066261c0f5a0d576611c9fbb700f02fc8402d"
+ },
+ {
+  "index": 19,
+  "file": "19_Dopeghost__7f811738.yar",
+  "uuid": "7f811738-196f-402e-8a36-ef31d850dadb",
+  "rule_names": [
+   "Dopeghost"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{64 6F 70 65 20 6C 6F 61 64 65 72 2E 65 78 65}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 234,
+  "sha256": "967bd6d30d39476d7d3b9efb1623feed721900ae8f973d90e9e0014677ba0f28"
+ },
+ {
+  "index": 20,
+  "file": "20_MethClicker__69600f2c.yar",
+  "uuid": "69600f2c-8a1c-433f-be4e-81f04e0e12ad",
+  "rule_names": [
+   "MethClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 54 6F 70 73 6D 6F 6B 73 5C 44 65 73 6B 74 6F 70 5C 6D 65 74 68 2D 61 75 74 6F 63 6C 69 63 6B 65 72 2D 6D 61 73 74 65 72 5C 4D 65 74 68 4D 61 69 6E 5C..."
+   ],
+   [
+    "$c",
+    "{67 65 74 5F 41 75 74 6F 52 6F 64 54 61 62}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 515,
+  "sha256": "33be568a6c5903807e767e3ab46ed0a2b2285018a30410c65abb1f67fbddd67d"
+ },
+ {
+  "index": 21,
+  "file": "21_NightCheat__e8255e09.yar",
+  "uuid": "e8255e09-85f7-4ee0-bb66-7bf4965a91e8",
+  "rule_names": [
+   "NightCheat"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{63 3A 5C 75 73 65 72 73 5C 65 64 64 79 5E 63 7A 5C 64 6F 63 75 6D 65 6E 74 73 5C 76 69 73 75 61 6C 20 73 74 75 64 69 6F 20 32 30 31 37 5C 50 72 6F 6A 65 63 74 73 5C 56 4D 5C 52..."
+   ],
+   [
+    "$c",
+    "{61 64 64 5F 4D 6F 75 73 65 44 6F 77 6E 00 74 72 61 63 6B 4D 6F 75 73 65 44 6F 77 6E}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 544,
+  "sha256": "b25e76c485b9a757367f9e181dbbb24368ff726c253f2359d21853c2c5e1ecf8"
+ },
+ {
+  "index": 22,
+  "file": "22_GitHubClicker__c4eda022.yar",
+  "uuid": "c4eda022-8bb3-400b-a6a2-c8f89b0c2b80",
+  "rule_names": [
+   "GitHubClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 69 77 65 79 6E 5C 73 6F 75 72 63 65 5C 72 65 70 6F 73 5C 47 69 74 68 75 62 43 6C 69 63 6B 65 72 5C 47 69 74 68 75 62 43 6C 69 63 6B 65 72 5C 6F 62 6A..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 442,
+  "sha256": "d50eae65b2949593bb8542093e9c437563c9c77b93e2820b7188daf77deb93a3"
+ },
+ {
+  "index": 23,
+  "file": "23_CucklordDLL__d054f67a.yar",
+  "uuid": "d054f67a-2226-4d00-a61e-4ced100143e5",
+  "rule_names": [
+   "CucklordDLL"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{69 6E 69 74 69 61 6C 69 7A 65 64 20 63 75 63 6B 6C 6F 72 64 20 67 68 6F 73 74 20 63 72 61 63 6B 20 62 79 20 72 65 61 68 6C 79 20 7C 20 40 6D 6F 62 6C 65 61 6B 73}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 353,
+  "sha256": "beb731d858efd44453f41777730f8f83efe7a038912b16971ca96850e1776dfc"
+ },
+ {
+  "index": 24,
+  "file": "24_BapClicker__8b87be66.yar",
+  "uuid": "8b87be66-1179-40d7-ae48-6a5abdb0ea49",
+  "rule_names": [
+   "BapClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 4A 6F 73 68 75 61 5C 44 72 6F 70 62 6F 78 5C 6D 61 6E 6B 20 70 6F 74 61 74 6F 73 5C 64 6F 74 43 6C 69 63 6B 5C 64 6F 74 43 6C 69 63 6B 5C 6F 62 6A 5C..."
+   ],
+   [
+    "$c",
+    "{55 53 45 52 33 32 00 54 6F 49 6E 74 33 32 00 67 65 74 5F 41 32 00 67 65 74 5F 4C 32}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 499,
+  "sha256": "e313349b271c0b9edd12cf2af25a4ab2eeade7481c67c99a9ea4c1c9f24b7326"
+ },
+ {
+  "index": 25,
+  "file": "25_Akira__f1468ec0.yar",
+  "uuid": "f1468ec0-6003-4651-8a51-86020d01def0",
+  "rule_names": [
+   "Akira"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$c",
+    "\"IDI_AKIRA\" wide ascii"
+   ],
+   [
+    "$e",
+    "{00 43 72 79 70 74 45 6E 63 72 79 70 74 00 49 4D 4D 33 32 2E 64 6C 6C}"
+   ],
+   [
+    "$f",
+    "{55 53 45 52 33 32 2E 64 6C 6C}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 323,
+  "sha256": "5415ddeb8a0b3c826c9e9bb1bf146edde9592c871dd330cd80b1e1a1928b7f18"
+ },
+ {
+  "index": 26,
+  "file": "26_SpotifyClicker__9abb13e5.yar",
+  "uuid": "9abb13e5-7cc0-49df-9763-c0391a9c91f6",
+  "rule_names": [
+   "SpotifyClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 54 68 6F 6D 61 73 5C 44 65 73 6B 74 6F 70 5C 66 72 65 65 20 73 70 6F 74 69 66 79 5C 73 70 6F 74 69 66 79 20 63 6C 69 63 6B 65 72 5C 6F 62 6A 5C 44 65..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 416,
+  "sha256": "d720958833dfaa9aa4e0217e9145059d27dd3bb139c478a029efd7ce625dce6c"
+ },
+ {
+  "index": 27,
+  "file": "27_LunarClicker__fc32a357.yar",
+  "uuid": "fc32a357-943f-477d-8051-5de9975986ae",
+  "rule_names": [
+   "LunarClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 4B 69 20 47 6F 6E 7A 61 6C 65 7A 5C 73 6F 75 72 63 65 5C 72 65 70 6F 73 5C 4C 75 6E 61 72 20 43 6C 69 65 6E 74 5C 4C 75 6E 61 72 20 43 6C 69 65 6E 74..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 458,
+  "sha256": "33f9d62b96b683b29bafb1fc47b40bdef121b717e06dcb87bc8da60d2187e69c"
+ },
+ {
+  "index": 28,
+  "file": "28_AxentaClicker__bd3863bf.yar",
+  "uuid": "bd3863bf-be91-4693-960d-75e96f7835be",
+  "rule_names": [
+   "AxentaClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 65 70 69 63 5C 73 6F 75 72 63 65 5C 72 65 70 6F 73 5C 61 75 74 6F 63 6C 69 63 6B 65 72 5C 78 36 34 5C 52 65 6C 65 61 73 65 5C 61 75 74 6F 63 6C 69 63..."
+   ],
+   [
+    "$c",
+    "{45 50 49 43 20 43 4C 49 43 4B 45 52 00 00 00 00 41 75 74 6F 63 6C 69 63 6B 65 72 00 4D 69 73 63}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 496,
+  "sha256": "94dd31b4b61c400d4bfce9afa8768f94ada9a9e0779afc29994801a1c7b82000"
+ },
+ {
+  "index": 29,
+  "file": "29_VapeV3__44febc3b.yar",
+  "uuid": "44febc3b-63f6-42de-b6db-a4435b481269",
+  "rule_names": [
+   "VapeV3"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$b",
+    "{56 61 70 65 33 49 6E 6A 65 63 74 6F 72 2E 65 78 65}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 237,
+  "sha256": "a9dd259f3e619cf5435b0e51280f35f27e8f6148e7fcf3e3091dda958c2063a9"
+ },
+ {
+  "index": 30,
+  "file": "30_CrackedDream__5dfe0647.yar",
+  "uuid": "5dfe0647-3367-444c-9e87-06e9b8f17ccb",
+  "rule_names": [
+   "CrackedDream"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$crackeddream",
+    "{43 3A 5C 55 73 65 72 73 5C 47 65 62 72 75 69 6B 65 72 2E 45 47 4F 4E 5C 73 6F 75 72 63 65 5C 72 65 70 6F 73 5C 49 6E 6A 65 63 74 6F 72 5C 78 36 34 5C 52 65 6C 65 61 73 65 5C 49..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 306,
+  "sha256": "aaaa98a49e6d91fd6b6ab3ef4017bcfe489d6071a291d6c03430f62131d0ae8c"
+ },
+ {
+  "index": 31,
+  "file": "31_dreamy__a05cbd57.yar",
+  "uuid": "a05cbd57-5cac-46c0-8188-bfc662ef5dde",
+  "rule_names": [
+   "dreamy"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$stringEXE",
+    "\"This program cannot be run in DOS mode\""
+   ],
+   [
+    "$string1",
+    "{44 00 69 00 65 00 67 00 6F 00 5C 00 44 00 65 00 73 00 6B 00 74 00 6F 00 70 00 5C 00 77 00 6F 00 72 00 6B 00 5C 00 63 00 6C 00 69 00 65 00 6E 00 74}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 293,
+  "sha256": "acc17161245009bc2c44e81f49bcaba21b5d71e441798a32a5148548dbc00cf4"
+ },
+ {
+  "index": 32,
+  "file": "32_drip__f574d2ff.yar",
+  "uuid": "f574d2ff-4ac8-42eb-a65d-c0beb86178fd",
+  "rule_names": [
+   "drip"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$stringEXE",
+    "\"This program cannot be run in DOS mode\""
+   ],
+   [
+    "$string1",
+    "{44 3A 5C 6C 6F 63 61 6C 5C 63 72 79 70 74 6F 70 70 2D 43 52 59 50 54 4F 50 50 5F 38 5F 32 5F 30 5C 72 69 6A 6E 64 61 65 6C 5F 73 69 6D 64 2E 63 70 70}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 294,
+  "sha256": "c7f9c15c5e98bc82ba05e3450eb49276dee4d00488655ba7f0e17b4edfb14a77"
+ },
+ {
+  "index": 33,
+  "file": "33_CrimDLL__74276f6f.yar",
+  "uuid": "74276f6f-bcb3-4fc8-ac62-6409539d4221",
+  "rule_names": [
+   "CrimDLL"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "\"sugma-cheat.pdb\""
+   ]
+  ],
+  "condition": "$a",
+  "bytes": 86,
+  "sha256": "2934398053499aeec36f3d8e91ab49dca00acce1efd1416d292e30538fd6ce1c"
+ },
+ {
+  "index": 34,
+  "file": "34_CrimDLL__c50dbf55.yar",
+  "uuid": "c50dbf55-6209-46ec-bd6c-ae6694276962",
+  "rule_names": [
+   "CrimDLL"
+  ],
+  "enabled": true,
+  "warning": true,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "\"Echoless.dll\""
+   ]
+  ],
+  "condition": "$a",
+  "bytes": 83,
+  "sha256": "e78620fa4510526f979c2510d506c560e5a5770604056756460fb9602128c540"
+ },
+ {
+  "index": 35,
+  "file": "35_HaruJar__f520de8f.yar",
+  "uuid": "f520de8f-29ba-4145-8676-89d222454186",
+  "rule_names": [
+   "HaruJar"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$string1",
+    "\"assets/minecraft/blockstates/yellow_stained_glass_pane.json\""
+   ],
+   [
+    "$string2",
+    "\"assets/minecraft/haru/PK\""
+   ],
+   [
+    "$string3",
+    "\"assets/minecraft/haru/img/clickgui/astolfo.png\""
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 259,
+  "sha256": "a22bf14672d2e251ebce036a991ad6a7d467d3c9617f3a1b1c3400cdf1474967"
+ },
+ {
+  "index": 36,
+  "file": "36_Crim5__f0899e64.yar",
+  "uuid": "f0899e64-8882-4043-bbef-7f56beef6afe",
+  "rule_names": [
+   "Crim5"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$b",
+    "\"Crim v1.01\" nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 95,
+  "sha256": "96fbe03cbfd4a26f7a7585c4a92c5b380dd40e4414f6557b2a4b990ed725a201"
+ },
+ {
+  "index": 37,
+  "file": "37_Clumsy__7efab4b8.yar",
+  "uuid": "7efab4b8-2938-4355-a13f-722c1ce14fd6",
+  "rule_names": [
+   "Clumsy"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a1",
+    "{44 3A 5C 44 65 76 5C 4E 65 77 44 65 76 5C 63 6C 75 6D 73 79 5C 63 6C 75 6D 73 79 2D 6D 61 73 74 65 72 5C 62 75 69 6C 64}"
+   ],
+   [
+    "$a2",
+    "{63 3A 5C 63 72 6F 73 73 64 65 76 5C 67 63 63 6D 61 73 74 65 72 5C 62 75 69 6C 64 2D 74 64 6D 36 34 5C 67 63 63 5C 78 38 36 5F 36 34 2D 77 36 34 2D 6D 69 6E 67 77 33 32 5C 6C 69..."
+   ],
+   [
+    "$a3",
+    "{54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 537,
+  "sha256": "f975e82adce2f4c56b659e4739d5b6f78dbf1b865b57719fa5a5b1d994417163"
+ },
+ {
+  "index": 38,
+  "file": "38_GenericC__369903b0.yar",
+  "uuid": "369903b0-9c7a-44d4-bc35-2e446420f413",
+  "rule_names": [
+   "GenericC"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$dos",
+    "{54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E}"
+   ],
+   [
+    "$a",
+    "\"AutoClicker.pdb\" nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 237,
+  "sha256": "133c7d17bcf5533c3ea9d9ec45d639d7fc16be1797c091e8521f27b5adeabe0d"
+ },
+ {
+  "index": 39,
+  "file": "39_GenericB__b2b8cc71.yar",
+  "uuid": "b2b8cc71-7523-487b-8e05-c77f7b746aed",
+  "rule_names": [
+   "GenericB"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$dos",
+    "{54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E}"
+   ],
+   [
+    "$a",
+    "\"Auto Clicker \" nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 235,
+  "sha256": "5ec41d53618ad7dee0eadb362000581a83781b25da4a1ff8c537716347dc5bde"
+ },
+ {
+  "index": 40,
+  "file": "40_GenericA__a9f210af.yar",
+  "uuid": "a9f210af-5838-4d9a-9f45-3cea21ade399",
+  "rule_names": [
+   "GenericA"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$dos",
+    "{54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E}"
+   ],
+   [
+    "$a1",
+    "\"AutoClicker \" nocase"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 236,
+  "sha256": "c62c2aa35f6f8080f7ef3e30c5afeba51d06485a910881aec83a616965451aa3"
+ },
+ {
+  "index": 41,
+  "file": "41_DopeAC__6884116d.yar",
+  "uuid": "6884116d-e415-4d32-af40-9ca29e8a125f",
+  "rule_names": [
+   "DopeAC"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a1",
+    "{21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65}"
+   ],
+   [
+    "$a2",
+    "{73 65 74 5F 50 6F 73 69 74 69 6F 6E}"
+   ],
+   [
+    "$a3",
+    "{67 65 74 5F 43 75 72 72 65 6E 74 44 6F 6D 61 69 6E}"
+   ],
+   [
+    "$a5",
+    "{36 37 65 63 38 61 38 63 2D 65 37 38 61 2D 34 61 61 39 2D 38 34 37 39 2D 38 34 65 66 64 35 62 36 39 38 34 36}"
+   ],
+   [
+    "$a6",
+    "{4E 00 6F 00 74 00 68 00 69 00 6E 00 67 00 2E 00 65 00 78 00 65 00}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 524,
+  "sha256": "d7ae1ba25f22324923fa7bbdc67ea4afe7cecf6eda15837d77bdbf275442ee86"
+ },
+ {
+  "index": 42,
+  "file": "42_StringlessCleaner__01690e06.yar",
+  "uuid": "01690e06-e60d-455d-85d0-53f9721ff198",
+  "rule_names": [
+   "StringlessCleaner"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E}"
+   ],
+   [
+    "$a1",
+    "{73 74 72 69 6E 67 6C 65 73 73 4C 6F 67 6F 53 63 61 6E 6E 69 6E 67 5F 4D 6F 75 73 65 4D 6F 76 65}"
+   ],
+   [
+    "$a2",
+    "{20 00 5B 00 20 00 43 00 4C 00 4F 00 53 00 49 00 4E 00 47 00 20 00 20 00 53 00 74 00 72 00 69 00 6E 00 67 00 6C 00 65 00 73 00 73 00 20 00 69 00 6E 00 20 00 38 00 20 00 73 00 65..."
+   ],
+   [
+    "$a3",
+    "{23 53 74 72 69 6E 67 6C 65 73 73 2E 46 6F 72 6D 31 2B 3C 67 65 74 54 61 67 41 73 79 6E 63 3E 64 5F 5F 31 39}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 656,
+  "sha256": "f11a2e78319322c61535242440f7a0ee93ffa8f2db3e27da3b6aa40495fac180"
+ },
+ {
+  "index": 43,
+  "file": "43_MoonDLL__0e301172.yar",
+  "uuid": "0e301172-6745-47cb-b280-85ca78dc71a2",
+  "rule_names": [
+   "MoonDLL"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "{43 3A 5C 55 73 65 72 73 5C 44 65 61 74 68 5A 5C 73 6F 75 72 63 65 5C 72 65 70 6F 73 5C 53 74 61 72 44 4C 4C 5C 78 36 34 5C 52 65 6C 65 61 73 65 5C 4D 6F 6F 6E 44 4C 4C 2E 70 64..."
+   ],
+   [
+    "$a1",
+    "{63 64 20 22 43 3A 5C 57 69 6E 64 6F 77 73 22 2D 63 64 20 22 43 3A 5C 57 69 6E 64 6F 77 73 22 4A 63 64 20 22 43 3A 5C 57 69 6E 64 6F 77 73 22 4F 63 64 20 22 43 3A 5C 57 69 6E 64..."
+   ],
+   [
+    "$dos",
+    "{54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 628,
+  "sha256": "8ff8633dff07d6d724dfa27d1b0728383e4ae5dbff0f68ecd3813ee09d96e6a8"
+ },
+ {
+  "index": 44,
+  "file": "44_VapeV4__0c2b1fce.yar",
+  "uuid": "0c2b1fce-66d7-48d2-8527-3b1c319c17cf",
+  "rule_names": [
+   "VapeV4"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$string1",
+    "\"Vape has finished loading\""
+   ],
+   [
+    "$string2",
+    "\"online.vape.gg\""
+   ],
+   [
+    "$string3",
+    "\"This program cannot be run in DOS mode\""
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 206,
+  "sha256": "90b604c4dff31d4cf674245f5d01d7a03dccf6ea4f04cc613a10e48a3ba08705"
+ },
+ {
+  "index": 45,
+  "file": "45_vapev4__ca7a8496.yar",
+  "uuid": "ca7a8496-f8e1-4349-9283-0642337cbc6f",
+  "rule_names": [
+   "vapev4"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$b",
+    "{43 3A 5C 55 73 65 72 73 5C 69 73 74 65 6E 5C 44 65 73 6B 74 6F 70 5C 41 64 69 64 61 73 2D 4B 61 74 74 69 6E 74 6F 5C 78 36 34 5C 44 65 62 75 67 5C 41 64 69 64 61 73 43 6C 69 63..."
+   ]
+  ],
+  "condition": "$b",
+  "bytes": 267,
+  "sha256": "f4888d9b303fdc49da3808dc6bf4b94a7d77711484add96d4cd215f49f1270b2"
+ },
+ {
+  "index": 46,
+  "file": "46_vapev4__01d31556.yar",
+  "uuid": "01d31556-21ef-4b9e-b403-ac16939db406",
+  "rule_names": [
+   "vapev4"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$b",
+    "{41 6C 6C 6F 77 73 20 74 68 65 20 61 75 74 6F 63 6C 69 63 6B 65 72 20 74 6F 20 77 6F 72 6B 20 77 69 74 68 69 6E 20 74 68 65 20 69 6E 76 65 6E 74 6F 72 79}"
+   ]
+  ],
+  "condition": "$b",
+  "bytes": 222,
+  "sha256": "6aa60ec1d2798dfabd9a4127dd3c5926863a9b96c78e674f0ecaddd144984af9"
+ },
+ {
+  "index": 47,
+  "file": "47_vapev4__656fd0e7.yar",
+  "uuid": "656fd0e7-7d4d-4337-a8b0-5199c5c7d6d7",
+  "rule_names": [
+   "vapev4"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$b",
+    "{48 6F 77 20 6D 61 6E 79 20 6A 69 74 74 65 72 20 65 76 65 6E 74 73 20 73 68 6F 75 6C 64 20 49 20 63 61 6C 6C 20 70 65 72 20 74 69 63 6B 20 20 20 53 6D 6F 6F 74 68 6E 65 73 73 20..."
+   ]
+  ],
+  "condition": "$b",
+  "bytes": 264,
+  "sha256": "8d69d56a2f6186bbc0fc2491efa53860718b24905a115c160536c4485d46c34a"
+ },
+ {
+  "index": 48,
+  "file": "48_vapev4__41a307a5.yar",
+  "uuid": "41a307a5-b8a3-4a4f-9dd8-2c0da47c765c",
+  "rule_names": [
+   "vapev4"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$b",
+    "{45 6E 61 62 6C 65 73 20 74 68 65 20 75 73 65 20 6F 66 20 61 20 64 69 66 66 65 72 65 6E 74 20 61 75 74 6F 63 6C 69 63 6B 65 72 20 72 61 6E 64 6F 6D 69 7A 61 74 69 6F 6E}"
+   ]
+  ],
+  "condition": "$b",
+  "bytes": 237,
+  "sha256": "cbacbde311f9a3c123643f2a00e2813ea718333f67c1a744a135d5cb8cbe4c37"
+ },
+ {
+  "index": 49,
+  "file": "49_DreamClient__eba5cf2c.yar",
+  "uuid": "eba5cf2c-7d7d-4784-be01-d28962bb6caf",
+  "rule_names": [
+   "DreamClient"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$string1",
+    "\"!This program cannot be run in DOS mode.\""
+   ],
+   [
+    "$string2",
+    "{43 00 3A 00 5C 00 55 00 73 00 65 00 72 00 73 00 5C 00 44 00 69 00 65 00 67 00 6F 00 5C 00 44 00 65 00 73 00 6B 00 74 00 6F 00 70 00 5C 00 77 00 6F 00 72 00 6B 00 5C 00 63 00 6C..."
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 724,
+  "sha256": "c282a9cad942801922199cb09dfdfeacc5c2685d93af8925351bba05281e97ff"
+ },
+ {
+  "index": 50,
+  "file": "50_KarmaClient__fc269618.yar",
+  "uuid": "fc269618-723a-4dc8-9755-f5eba76f6712",
+  "rule_names": [
+   "KarmaClient"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$stringEXE",
+    "\"This program cannot be run in DOS mode\""
+   ],
+   [
+    "$string1",
+    "\"d3d10.dll\""
+   ],
+   [
+    "$string2",
+    "\"ADVAPI32.dll\""
+   ],
+   [
+    "$string3",
+    "\"D3DCOMPILER_47.dll\""
+   ],
+   [
+    "$string4",
+    "\"WS2_32.dll\""
+   ],
+   [
+    "$string5",
+    "\"OIMM32.dll\""
+   ],
+   [
+    "$string6",
+    "\"D3D10CreateDeviceAndSwapChain\""
+   ],
+   [
+    "$string7",
+    "\"D3DCompile\""
+   ],
+   [
+    "$string8",
+    "\".UPX2\""
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 409,
+  "sha256": "a389af8459bb615e8b9c118c3d524a8bc052dfb655f851fc03e7adc8cba3d5f8"
+ },
+ {
+  "index": 51,
+  "file": "51_SlappIN__924e26aa.yar",
+  "uuid": "924e26aa-2f6f-467a-9240-b65003fe557e",
+  "rule_names": [
+   "SlappIN"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$stringEXE",
+    "\"This program cannot be run in DOS mode\""
+   ],
+   [
+    "$string1",
+    "\"B.imports\""
+   ]
+  ],
+  "condition": "all of them and pe.imphash() == \"7128bf252743e0e9188f872770448e38\"",
+  "bytes": 212,
+  "sha256": "b47a65793e46d85bc8f4a62355da74145b8d7104d91ad16080d3bb1cee26d49a"
+ },
+ {
+  "index": 52,
+  "file": "52_VoidBatchClicker__1263b96b.yar",
+  "uuid": "1263b96b-fb11-4b42-8866-27114fcb0472",
+  "rule_names": [
+   "VoidBatchClicker"
+  ],
+  "enabled": true,
+  "warning": false,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$string1",
+    "{4F 6C 64 56 6F 69 64 41 22 20 22 56 6F 69 64 20 76 31 2E 34 2E 32 20 72 61 6E 64 6F 6D 69 7A 61 74 69 6F 6E}"
+   ]
+  ],
+  "condition": "all of them",
+  "bytes": 202,
+  "sha256": "a56ab206db997d16befbc74bbd6d977b70d6bca1dd2eea35f86a63790bb8b3a0"
+ },
+ {
+  "index": 53,
+  "file": "53_themida_detection__1b5a7271.yar",
+  "uuid": "1b5a7271-15ba-4b72-bdd3-d00028bec3cb",
+  "rule_names": [
+   "themida_detection"
+  ],
+  "enabled": true,
+  "warning": true,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$string1",
+    "\"@.themida\""
+   ],
+   [
+    "$echo",
+    "\"github.com/josheyr/echo-imgui-go\""
+   ]
+  ],
+  "condition": "$string1 and not $echo",
+  "bytes": 167,
+  "sha256": "c21b8e8975440621fdce987cb62a74a3f73974858c804399d44af266cbd0bc97"
+ },
+ {
+  "index": 54,
+  "file": "54_SeedCrackerX__57c99da3.yar",
+  "uuid": "57c99da3-18c7-4128-aedb-77617a826eea",
+  "rule_names": [
+   "SeedCrackerX"
+  ],
+  "enabled": false,
+  "warning": true,
+  "hide_file_name": false,
+  "process": "",
+  "imports": [],
+  "strings": [
+   [
+    "$a",
+    "\"kaptainwutax/seedcrackerX\""
+   ],
+   [
+    "$b",
+    "\"SeedCracker.class\""
+   ]
+  ],
+  "condition": "$a and $b",
+  "bytes": 117,
+  "sha256": "1cebaf93860a8daa3afe00c59eb4a49a73bef4c8d113a0e2c06a9bf0dd16cdd8"
+ }
+]

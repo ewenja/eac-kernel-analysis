@@ -1,341 +1,102 @@
-# EAC 總報告（新手也看得懂版）
+# EAC 新手導讀：它到底在檢查什麼
 
-> 這份是給第一次碰 Easy Anti-Cheat 的人看的總整理。  
-> 不走論文口氣，盡量講人話，但內容還是以這個 repo 的靜態分析，加上近期官方資料與社群研究交叉整理而成。
-
----
-
-## 一句話先講完
-
-EAC 厲害的地方，不是只有某一招很猛，而是它把很多檢查疊成一整片安全網。
-
-它會看：
-
-- 你的遊戲有沒有被改
-- 有沒有奇怪的 process 在碰遊戲
-- 有沒有可疑 driver 載進 kernel
-- 記憶體長得正不正常
-- hardware ID 是不是怪怪的
-- user-mode 跟 kernel-mode 之間講的話可不可信
-- 回傳到後端的遙測資料夠不夠完整
-
-所以對新手來說，最容易搞錯的一點就是：  
-**EAC 不是只靠掃記憶體在做事。**
+這份筆記寫給第一次接觸 **Easy Anti-Cheat (EAC)** 的讀者。目標是用白話把整套系統的邏輯講清楚，同時不省略核心名詞和具體機制。看完這篇，你再去翻各章節的表格和位址就不會迷路。
 
 ---
 
-## 1. EAC 到底是什麼
+## 1. 先建立正確的直覺
 
-Easy Anti-Cheat 是 Epic 旗下的一套反作弊系統，現在算是 Epic Online Services（EOS）生態的一部分。  
-它不只是「抓到作弊就 ban」，比較像是：
+很多初學者以為反作弊就是「一直掃記憶體，看到作弊特徵就封號」。EAC 的做法不是這樣，它把很多層普通檢查疊在一起：
 
-1. 先把作弊變得很難做
-2. 再把可疑訊號持續收集起來
-3. 最後交給本地規則或後端一起判斷
+1. **防堵**：先讓別的程式很難碰遊戲（例如用 `ObRegisterCallbacks` 把 handle 權限拔掉）。
+2. **蒐證**：持續記錄系統狀態、驅動名單、硬體身分、行程行為與異常訊號。
+3. **交叉比對與回報**：把資料壓縮加密後送到伺服器，由伺服器決定哪些項目要檢查（`check_bitmask`）、哪些組合構成違規。
 
-官方講法也很保守，他們不會說自己一定擋得住所有作弊。這反而是正常的，因為反作弊本來就是攻防，不是裝上去就天下無敵。
-
----
-
-## 2. 它大概怎麼運作
-
-你可以把 EAC 想成兩層：
-
-### 第一層：使用者模式（Ring 3）
-
-也就是 `EasyAntiCheat.exe` 或 `EasyAntiCheat_EOS.exe` 這類程式。
-
-它主要做的事有：
-
-- 啟動或協助啟動 driver
-- 跟遊戲、EAC SDK、driver 當中介
-- 收集使用者模式能看見的資訊
-- 把一些資料送去 EAC 後端
-- 定期送 heartbeat，證明自己還活著
-
-### 第二層：核心模式（Ring 0）
-
-也就是 `EasyAntiCheat.sys`。
-
-這層才是整個系統最硬的地方，因為它跟 Windows kernel 同權限，很多 user-mode 的攔截、hook、偽裝，在這層都沒那麼好用。
-
-它會去碰的範圍大概包括：
-
-- `EPROCESS`
-- VAD tree
-- handle table
-- driver / module 列表
-- 硬體資訊
-- 憑證與簽章
-- 遙測封包組裝
+所以它不是靠單一絕招，而是靠多層訊號疊加。
 
 ---
 
-## 3. 為什麼大家一直說它很難逆
+## 2. 兩層權限：Ring-3 與 Ring-0
 
-簡單講，因為它不只藏資料，連自己怎麼叫 API 都藏。
+Windows 把執行權限分成使用者模式（Ring-3）和核心模式（Ring-0）。
 
-這份 repo 裡很明顯可以看到幾件事：
+- **Ring-3（`EasyAntiCheat.exe` / `EasyAntiCheat_EOS.exe`）**：負責啟動遊戲、檢查檔案、維持 heartbeat、接收後端指令並傳送遙測。一般程式都跑在這一層，所以容易被 hook 或干擾。
+- **Ring-0（`EasyAntiCheat.sys` / `EasyAntiCheat_EOS.sys`）**：跟 Windows 核心同一層權限。它可以註冊全系統的 callback、直接讀 `EPROCESS`、檢查 VAD tree、掃描 `PsLoadedModuleList` 與 `PiDDB`、讀取韌體表和 TPM。使用者模式的 hook 攔不到它。
 
-- 沒有正常 import table
-- 函式位址是執行時解出來的
-- 字串是混淆過的
-- 很多邏輯用 SIMD、虛擬化或拆碎控制流包起來
-
-對分析的人來說，最煩的不是單一函式多長，而是你常常連「這段到底在叫哪個 Windows API」都要先解謎。
-
-而且近年的社群文章也提到，**runtime dump 跟硬碟上的靜態檔案可能差很多**。  
-也就是說，你看到的 `.sys` 檔，未必就是它跑起來的完整樣子。
+詳細架構圖在 [README.md](README.md)，使用者模式細節在 [usermode_eac_app.md](usermode_eac_app.md)。
 
 ---
 
-## 4. EAC 最核心的幾種偵測思路
+## 3. 為什麼逆向 EAC 這麼麻煩
 
-### 4-1. 看誰在碰遊戲
+如果你第一次把 `.sys` 檔拖進 IDA，通常會遇到四個障礙：
 
-這是最直覺的一層。
-
-如果有別的 process：
-
-- 對遊戲開可疑 handle
-- 讀寫遊戲記憶體
-- 有奇怪的父子 process 關係
-- 做出很像 overlay 的視窗
-
-那 EAC 就會開始盯。
-
-### 4-2. 看遊戲記憶體裡有沒有怪東西
-
-這邊重點是：
-
-- VAD tree 掃描
-- 可執行記憶體區域
-- 手動映射 DLL
-- RWX 頁面
-- shellcode 類型的痕跡
-
-也就是說，就算你不走傳統 `LoadLibrary`，EAC 也不是完全沒東西看。
-
-### 4-3. 看 kernel 裡有沒有奇怪 driver
-
-這層是很多人覺得它麻煩的地方。
-
-因為一旦可疑程式跑到 kernel，EAC 也會盡量去看：
-
-- 模組有沒有正常列在清單上
-- code section 有沒有被 patch
-- driver 有沒有簽章問題
-- dispatch table / SSDT / inline hook 有沒有異常
-
-簡單講，它不只是在抓 user-mode 外掛，也在防有人直接下去 kernel 搞事。
-
-### 4-4. 看硬體身分是不是有問題
-
-如果帳號被 ban，有些人會去改硬體識別，想假裝自己是另一台電腦。
-
-EAC 這邊不是只讀一個值，而是會交叉看很多來源，像是：
-
-- 磁碟序號
-- volume 資訊
-- MAC 位址
-- GPU 裝置資訊
-- SMBIOS / 韌體資訊
-
-所以 spoofing 難搞的點，不是改一個值，而是你得讓很多來源一起看起來合理。
-
-### 4-5. 看回報資料本身是不是可信
-
-這邊很多新手比較少注意到。
-
-EAC 不只是「掃完就算了」，它還會組裝遙測資料、壓縮、簽名，再交給 user-mode 或後端。
-
-重點不是它有沒有用某個特定演算法，而是：
-**它很在意資料是不是被中途改過。**
+1. **Import table 被藏起來**：早期主樣本幾乎沒有 import table，呼叫 Windows API 前要先經過加密分派表解析。較新的 `2026-03-11` EOS 樣本則保留了極小 import（如 `FltRegisterFilter`、`__chkstk`），詳見 [eos_sys_2026_05_static_revalidation.md](eos_sys_2026_05_static_revalidation.md)。
+2. **字串加密與混淆**：驅動名稱、路徑、常數常在執行時用滾動 XOR 或算術重建。
+3. **龐大的虛擬化區段（VM）**：在 `h1.sys`（46.18 MB）裡，`seg006` 區段占了絕大部分體積，把 416 個核心 API 指標藏在 `eac_decrypt_import_powmod` 後面；反虛擬化移除 `seg006` 後，檔案縮減 91.8% 到 3.78 MB（見 [hwid_and_manual_map_h1_zh_tw.md](hwid_and_manual_map_h1_zh_tw.md)）。
+4. **靜態檔案不等於執行時樣貌**：有些資料要等驅動真正跑起來、初始化完畢、甚至收到模擬回應後才會展開。這也是為什麼本 repo 同時收錄靜態分析、反虛擬化結果和模擬執行時追蹤（[eos_driver_analysis_zh_tw.md](eos_driver_analysis_zh_tw.md)）。
 
 ---
 
-## 5. 它最強的地方在哪
+## 4. EAC 檢查的六個主要方向
 
-如果要我用最白話的方式講：
+### 4.1 誰在碰遊戲（Process、Handle 與 Overlay）
 
-### 最強的不是單點，是交叉驗證
+- 透過 `ObRegisterCallbacks` 攔截 `NtOpenProcess`、`NtOpenThread`、`NtDuplicateObject`，剝奪 `VM_READ`、`VM_WRITE`、`VM_OPERATION`、`SET_CONTEXT`、`GET_CONTEXT`、`SUSPEND_RESUME` 等權限。
+- 直接讀取 `EPROCESS`、走訪 handle table、檢查異常的父子行程關係。
+- 檢查視窗屬性與 overlay 行為。
+- 細節：[detection_methods.md](detection_methods.md)、[external_cheat_detection.md](external_cheat_detection.md)。
 
-例如同一件事，它可能不只看一條線：
+### 4.2 遊戲記憶體裡有沒有不該出現的東西
 
-- 你說這個 process 正常  
-  它可能去看 image 名稱、父 process、簽章、handle 行為
+- 遍歷 **VAD tree**（Virtual Address Descriptor），找可執行但沒有對應檔案的私有記憶體（`PAGE_EXECUTE_READWRITE` / `VadNone`）。
+- 檢查已載入模組的磁碟 vs 記憶體 PE header 與區段雜湊（抓取 module stomping 或 inline hook）。
+- 用 SIMD（SSE2/AVX/AVX2/AVX-512）掃描特徵與 AOB。
+- 針對 `LoadLibrary`、Reflective DLL、APC 注入、Thread hijack、Process hollowing 等手法分別對應不同的 notify routine。
+- 細節：[internal_cheats_and_injectors.md](internal_cheats_and_injectors.md)、[eac_hwid_and_traces_zh_tw.md](eac_hwid_and_traces_zh_tw.md)。
 
-- 你說這個 driver 沒問題  
-  它可能去看模組列舉、section 權限、hash、憑證
+### 4.3 核心裡有沒有可疑驅動或手動映射程式碼
 
-- 你說這台機器是新的  
-  它可能去對多個硬體來源
+正常的 Windows 驅動會出現在 `PsLoadedModuleList` 裡，也有 `.pdata` 展開資訊。手動映射（manual map）就是繞過系統載入器把程式碼塞進核心記憶體。EAC 靠多層檢查對付它：
 
-這種設計的麻煩點就在於：
-你繞掉一層，不代表你真的過關。
+- **簽章與黑名單**：`SeRegisterImageVerificationCallback` 在載入前檢查簽章；比對 SHA-1 黑名單（42 筆已知 BYOVD）與模組名稱；掃描 `PiDDB` 歷史載入紀錄。
+- **堆疊回溯（Stack walking）**：使用 `RtlLookupFunctionEntry` 驗證執行緒返回位址是否落在合法模組內。（註：`h1.sys` 有直接觀察到呼叫 `RtlLookupFunctionEntry`，而 Fortnite `eos.sys` 主追蹤 run C317 內則未見到呼叫紀錄，顯示不同 build 或觸發條件會有差異。）
+- **Pool 掃描**：檢查 `PoolBigPageTable` 與 `NonPagedPool` 中沒有檔案背書的可執行配置與殘留 PE header。
+- **Driver / IRP 完整性**：檢查 `\Driver\disk`、`\Driver\pci`、`\Driver\cdrom`、`Beep.sys` 等物件的 `MajorFunction` 是否被替換。
+- 細節：[hwid_and_manual_map_h1_zh_tw.md](hwid_and_manual_map_h1_zh_tw.md)、[ioctl_and_driver_tracking.md](ioctl_and_driver_tracking.md)。
 
----
+### 4.4 你是不是在虛擬機或 Hypervisor 裡
 
-## 6. 近年的外部觀察，哪些值得信
+- 檢查 `CPUID` leaf `0x1` bit 31、`0x40000000` 廠商字串、`NtQuerySystemInformation(0xC5)`。
+- 跑 `RDTSC` 搭配 `CPUID` 的基準時序對照迴圈。
+- 測試 `TF`/`BTF`/`MOV SS` 搭配 `CPUID` 的單步例外行為、`RDMSR` 掃描 `0x40000000..0x400000FF`、`VMREAD` 行為。
+- 在 `eos.sys` 原始程式碼中還有一段替代 CR3 頁表根實驗，前後會暫時屏蔽 Local APIC 的 LVT PMI（xAPIC offset `0x340` / x2APIC MSR `0x834` bit 16）。
+- 完整指令與 RVA：[eos_driver_probes_and_sites_zh_tw.md](eos_driver_probes_and_sites_zh_tw.md)。
 
-這次我另外補查了近一兩年的資料後，覺得下面幾點值得收：
+### 4.5 硬體身分（HWID）與 TPM
 
-### 6-1. 不同遊戲、不同 build，可能真的差很多
+磁碟序號、MAC、SMBIOS 序號都可以分別偽裝，所以 EAC 把重心放在**跨來源一致性**與**難以偽造的硬體層**：
 
-這點很重要。
+- **SMBIOS / 磁碟 / 網卡 / 螢幕 / PCI**：蒐集 Type 1/2/3/4/17、MBR 簽章、SCSI/SMART 序號、永久 MAC（`OID_802_3_PERMANENT_ADDRESS`）、螢幕 EDID、PCI 設定空間。並且驗證 SMBIOS `CsIc`/`CrIc` 標籤、以及不同 API 讀到的序號是否一致。
+- **TPM 2.0**：執行 Rust 時攔截到的流程包含 `Tbsi_GetDeviceInfo`（`0x0022C01C`）兩次、`TPM2_ReadPublic(0x81000001)` 讀 SRK、背靠背兩次 `TPM2_ReadPublic(0x810EAC00)` 驗證一致性，再用 `TPM2_GetCapability(TPM_CAP_HANDLES, 0x810EAC00, 1)` 檢查該永久 handle 是否存在。細節見 [eac_tpm_usage_zh_tw.md](eac_tpm_usage_zh_tw.md)。
+- **Server 端比對**：在 `FUN_140149b2d` 中，伺服器下發 `check_bitmask`，驅動解密封禁值做不分大小寫比對（`& 0xDF`），確認後立即把解密緩衝區歸零。細節見 [eac_hwid_and_traces_zh_tw.md](eac_hwid_and_traces_zh_tw.md)、[spoofer_detection.md](spoofer_detection.md)。
 
-不要以為：
+### 4.6 遙測與系統痕跡
 
-- A 遊戲看到的常數
-- B 遊戲看到的 IOCTL
-- C 遊戲看到的混淆參數
-
-一定都一樣。
-
-比較合理的理解是：
-EAC 有一套共同架構，但實際落地時可能會依遊戲、版本、風險等級做調整。
-
-### 6-2. 靜態檔案不一定代表全部
-
-近年的 runtime 研究有提到：
-
-- 載入後體積可能變大
-- 虛擬化區段可能展開
-- 匯入解析參數可能跟靜態樣本不同
-
-這代表如果只看檔案本身，很可能會低估它實際跑起來的複雜度。
-
-### 6-3. 它可能不只看記憶體，也開始往輸出層看
-
-這點現在還不能講死，但很值得注意。
-
-有些近年的分析看到 EAC 解析到跟 Win32k / GDI 有關的函式，像是：
-
-- `GetDC`
-- `CreateCompatibleDC`
-- `CreateCompatibleBitmap`
-- `BitBlt`
-- `GetDIBits`
-
-這些函式如果單看用途，確實會讓人懷疑它跟：
-
-- 畫面擷取
-- 畫面比對
-- overlay 檢查
-
-有關。
-
-但目前比較穩的寫法應該是：
-
-> EAC 有往輸出層看的線索，但還不能直接斷言每款遊戲都在實際截圖，也不能斷言一定會上傳。
-
-這樣比較準。
+- 核心蒐集到的結果會經過編碼、加密（例如 `eos.sys` 中觀察到的 XXTEA 紀錄、早期樣本中的 ECC/NTT 與 Zstd/Huffman、以及回報時的 PRNG stream cipher + Oodle + TLS TLV）送到後端。
+- 執行期間也會在 Windows 留下常見痕跡：EAC 服務機碼、Prefetch、Amcache、ShimCache、SRUM、BAM/DAM、Event Log；若觸發 `INT 0x29` / bugcheck `0xEAC`，還會產生 `MEMORY.DMP` 或 `Minidump`。
+- 細節：[telemetry.md](telemetry.md)、[crypto_and_obfuscation.md](crypto_and_obfuscation.md)、[eac_hwid_and_traces_zh_tw.md](eac_hwid_and_traces_zh_tw.md)。
 
 ---
 
-## 7. 哪些地方不要太快下結論
+## 5. 初學者最容易踩的三個誤區
 
-### 7-1. 不要看到單篇原站文就當成全部真相
-
-原站文很有用，但也很常出現這幾種問題：
-
-- 只針對單一 build
-- 只看靜態沒做動態
-- 作者自己也說還沒驗完
-- 留言區混了很多嘴砲和腦補
-
-所以比較好的讀法是：
-
-- 把它當線索
-- 跟 repo 裡的靜態分析互相比
-- 再拿官方或 Windows 文件去校正
-
-### 7-2. 不要把「看到 GDI 路徑」直接寫成「EAC 一定天天截圖」
-
-這樣太滿。
-
-合理說法是：
-
-- 看起來有這個方向
-- 用到的 API 很像畫面擷取鏈
-- 但啟用條件、涵蓋遊戲、是否上傳、是否只是備用路徑，都還不能下死結論
-
-### 7-3. 不要把固定 key、固定常數當通則
-
-如果某篇分析抽出某個 AES key、某個 resolver modulus、某組 IOCTL code，那比較像：
-
-- 某個時間點
-- 某個樣本
-- 某個 build
-
-看到就知道「這個樣本曾經長這樣」就好，不適合直接寫成 EAC 的永遠定義。
+1. **以為某款遊戲沒擋到 = EAC 沒這功能。** 不同遊戲的設定與啟用狀態不同，有時甚至裝了檔案但服務根本沒啟動。先看 [eac_tiers_and_community_signal_zh_tw.md](eac_tiers_and_community_signal_zh_tw.md)。
+2. **把單一樣本的位址或常數當成永久真相。** EAC 每次更新 build 都會改變 RVA、混淆參數，甚至連 import table 有無都會變。
+3. **混用「靜態存在」、「模擬觀察到」與「真機必然觸發」。** 看到一段程式碼存在，不代表它在每次遊戲執行時都會走到。
 
 ---
 
-## 8. EAC 的弱點是不是很多
+## 6. 補充閱讀：非 EAC 的偵測工具怎麼做
 
-要老實講，**有弱點，但不代表好打。**
-
-這份 repo 的弱點章節列了不少缺口，可是很多都屬於：
-
-- 需要高權限
-- 需要很熟 Windows kernel
-- 需要多層技巧配合
-- 稍微做錯就直接藍屏
-
-所以不能用「有缺口」直接推論成「很好繞」。
-
-比較準的講法是：
-
-> EAC 不是完美，但它把攻擊門檻墊得很高，尤其對只會做單點技巧的人很不友善。
-
----
-
-## 9. 如果你完全是新手，最推薦先讀哪幾份
-
-照順序我會建議這樣讀：
-
-1. [README.md](README.md)  
-   先看全貌
-
-2. [usermode_eac_app.md](usermode_eac_app.md)  
-   先理解它怎麼啟動、怎麼跟 driver 講話
-
-3. [detection_methods.md](detection_methods.md)  
-   再看它核心到底在掃什麼
-
-4. [external_cheat_detection.md](external_cheat_detection.md)  
-   這份最容易把外部作弊的邏輯看懂
-
-5. [internal_cheats_and_injectors.md](internal_cheats_and_injectors.md)  
-   接著再進 DLL 注入與內部手法
-
-6. [telemetry.md](telemetry.md)  
-   最後看資料怎麼被組起來送出去
-
-7. [crypto_and_obfuscation.md](crypto_and_obfuscation.md)  
-   這份比較硬，建議等前面有概念再讀
-
----
-
-## 10. 最後一句總結
-
-如果你問我，這份分析讀完後，對 EAC 最準的一句話是什麼？
-
-我會說：
-
-> EAC 真正難纏的地方，不是它知道所有事，而是它會把很多你以為不重要的小訊號，慢慢拼成一張足夠有用的作弊地圖。
-
-也因為這樣，研究 EAC 最重要的不是只盯著某個 hook、某個頁面、某個 IOCTL，而是要一直問：
-
-**它這一層資料，最後會不會跟別層資料連起來？**
-
-只要這個問題你開始有感覺了，你就真的進入這份 repo 想帶你看到的世界了。
-
----
-
-## 導航
-
-- 上一篇：[EAC Kernel Driver 靜態分析筆記](README.md)
-- 下一篇：[EAC 偵測機制 — 技術分析](detection_methods.md)
-- 回主索引：[README.md](README.md)
+這個 repo 另外收錄了 [echo-detections/README.md](echo-detections/README.md)（Echo Tool `v7.6.8` 的規則分析）。它不是核心常駐反作弊，而是使用者端的掃描工具，透過簽章規則 JSON、YARA、YARA-X 與 JS 腳本去比對行程字串、DPS 紀錄和檔案特徵。拿來跟 EAC 並排閱讀，更容易看懂不同類型的反作弊各自在解決什麼問題。

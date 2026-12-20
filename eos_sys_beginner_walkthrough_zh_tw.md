@@ -1,7 +1,7 @@
-# `EasyAntiCheat_EOS.sys` 白話導讀
+﻿# `EasyAntiCheat_EOS.sys` 白話導讀
 
 更新日期: `2026-05-10`  
-對應樣本: `C:\Users\<user>\Desktop\EAC\EasyAntiCheat_EOS.sys`
+對應樣本: `<sample_dir>\EasyAntiCheat_EOS.sys`
 
 > 這篇是給新手、一般程式開發者，還有想快速理解樣本重點的人看的。  
 > 不走太重的逆向術語，盡量講人話。  

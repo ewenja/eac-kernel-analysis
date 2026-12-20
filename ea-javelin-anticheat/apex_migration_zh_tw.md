@@ -12,9 +12,7 @@
 | 主題 | Apex 會用 EA Javelin 取代 Easy Anti-Cheat |
 | 性質 | 消息轉述，**不是技術分析** |
 | 發表 | 2026-09-25 |
-| 篇幅 | 1 篇（發文當下還沒有人回） |
-| 原始出處 | <https://www.unknowncheats.me/forum/apex-legends/773650-apex-switch-ea-javelin-anticheat.html> |
-| 來源 | [SOURCES.md](SOURCES.md) |
+| 性質 | 公告整理 |
 
 ---
 
@@ -75,7 +73,7 @@ Griffin 虛擬化器、E111 錯誤表、Secure Boot 的兩次檢查，都在
 
 | 主題 | 說明 |
 |---|---|
-| Javelin Journey | 前置研究，已封存：[SOURCES.md](SOURCES.md) |
+| Javelin 前置研究 | 載入器手動映射與字串解密背景 |
 | bypassing EA Javelin Anticheat | 只有提問、沒有內容，**這裡不收** |
 
 ---
