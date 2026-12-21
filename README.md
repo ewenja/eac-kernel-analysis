@@ -21,6 +21,7 @@
 | 檔案 | 內容重點 |
 |---|---|
 | [eac_tpm_usage_zh_tw.md](eac_tpm_usage_zh_tw.md) | 執行 Rust 時攔截到的 TPM 呼叫流程：`IOCTL 0x0022C00C` 封包格式、`tbs.sys`/`tpm.sys` byte 0 改寫、SRK 與 `0x810EAC00` 雙重讀取一致性檢查、`TPM2_GetCapability` 存在性檢查 |
+| [eac_crypto_protocol_zh_tw.md](eac_crypto_protocol_zh_tw.md) | `EasyAntiCheat_EOS.sys` 密碼學與 IOCTL 分析：AES-256-CBC 金鑰還原、ECDSA-P256 驗章、`EAC::SelectHashAlgorithm`、44-byte `0x0022E023` challenge-response、816-byte `0x0022E017` 明文憑證指紋通道 |
 | [hwid_and_manual_map_h1_zh_tw.md](hwid_and_manual_map_h1_zh_tw.md) | `h1.sys`（46.18 MB -> `h1_devirt.sys` 3.78 MB）反虛擬化結果：9 大類 HWID 蒐集面、7 層手動映射偵測、合法 pool tag 過濾表、10 條核心 AOB 特徵碼、49 個重建 import |
 | [eac_hwid_and_traces_zh_tw.md](eac_hwid_and_traces_zh_tw.md) | 偵測項目總表（注入、驅動、Hypervisor、DMA、通訊管道、執行頻率）、19 項 HWID 識別碼與交叉驗證規則、`FUN_140149b2d` 伺服器比對流程、本機與 OS 鑑識痕跡、TLV 回報欄位 |
 | [eos_driver_probes_and_sites_zh_tw.md](eos_driver_probes_and_sites_zh_tw.md) | Fortnite `eos.sys`（C317）平台與 CPU 探針附錄：PCI `offset 0x04` 全 1 判斷、ACPI 表格、HPET/APIC、CPUID 時序、TF/BTF/`MOV SS`、synthetic MSR、VMREAD、替代 CR3 實驗與 LVT PMI 屏蔽、`win32kbase.sys + 0x28E058` 暫時 callback slot、完整呼叫點 RVA 表 |

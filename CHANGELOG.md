@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-21
+
+### 新增
+
+- 新增 [eac_crypto_protocol_zh_tw.md](eac_crypto_protocol_zh_tw.md)：`EasyAntiCheat_EOS.sys` 的 AES-256-CBC / ECDSA-P256 密碼學協定、PRNG XOR 字串去混淆、`0x0022E023` challenge-response 與 `0x0022E017` 明文憑證指紋通道分析。
+
+---
+
 ## 2026-12-20
 
 ### 新增
