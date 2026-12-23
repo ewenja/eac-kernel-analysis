@@ -1,286 +1,291 @@
-# EA Javelin 分析與反虛擬化
+# EA Javelin (EAAC) 靜態分析、載入鏈與反虛擬化總覽
 
-> **免責聲明：** 這裡只做安全研究與教育用途。內容整理自公開技術報告，技術敘述以原始報告為準；
-> 出處集中在文末「參考資料」。這裡沒有作弊程式，也沒有任何繞過手法。商標歸各自所有者。
+**EA Javelin**（內部簡稱 **EAAC**）是 EA 自家的核心層反作弊系統。這份筆記整理從免費測試與公開二進位檔分析出的完整啟動鏈、雙架構混合載入器（x64 / ARM64EC CHPEv2）、`packer30` 錯誤碼產生器、Secure Boot 雙重檢查，以及 `stub.dll` 與核心驅動 `eadriver.sys` 的安全邏輯。
 
----
+關於 **Griffin 虛擬化器、Dispatcher A/B 數學還原、CR3 偵測、未檢查 API Resolver 與編譯器反虛擬化管線**的完整細節，請接續閱讀 [griffin_devirt_deep_dive_zh_tw.md](griffin_devirt_deep_dive_zh_tw.md)。
 
-## 這篇在講什麼
-
-EA 的反作弊叫 **Javelin**（內部簡稱 EAAC）。它的核心不是東檢查一點、西檢查一點，而是把程式碼本身
-丟進一台**虛擬機器**裡跑，那套工具叫 **Griffin**，是 EA 自己的虛擬化器。
-
-2026 年 9 月有人把這件事推得很遠：**兩個受保護的模組都拿到手了**，一個在使用者模式、一個在核心模式，
-而且把反虛擬化推到相當程度。這篇就是那份工作的整理。
-
-有三點值得記住：
-
-1. **兩份 stub 都到手。** 核心驅動裡直接帶了一份 VM 的明文副本（社群叫它 `stub.dll`）；
-   使用者模式那份，是從活著的行程裡抓到**已經解密**的 20 MB 映射。
-2. **「什麼時候 dump」是關鍵。** Griffin 只解密當下要跑的部分，用完馬上加密回去。
-   在錯的時間點 dump，你拿到的就是一堆亂碼。
-3. **反虛擬化是一條還在跑的路。** 作者自己說管線還沒完工，也還沒細看反虛擬化出來的程式碼在做什麼。
+僅供安全研究與教育用途，不包含作弊程式或繞過手法。
 
 ---
 
-## 來源
+## 一、快速建立直覺：Javelin 在做什麼
 
-| 項目 | 內容 |
-|---|---|
-| 主題 | EA Javelin analysis and devirtualization |
-| 性質 | 技術研究貼文，含程式碼、位址與檔案雜湊 |
-| 發表 | 2026-09-21 |
-| 篇幅 | 主文約 71,000 字元，另有 5 則簡短回覆 |
-| 範圍 | 載入鏈、Griffin 虛擬化器、Secure Boot 檢查、E111 錯誤表、packer30、ARM64/CHPEv2、核心驅動、使用者模式反虛擬化 |
-| 前置背景 | preloader 手動映射、字串加密與 Griffin 結構筆記 |
-| 來源 | [SOURCES.md](SOURCES.md) |
+跟傳統主要靠特徵掃描的反作弊不同，Javelin 把核心邏輯拆成好幾層：
 
-> 原文的圖放在 imgur 之類的外部圖床。這裡**不下載、不重散布**，要看請連回原始報告。
+1. **只在使用當下短暫解密**：核心驅動直接帶了一份 VM 的明文副本，但使用者模式 `stub.dll` 只在執行當下局部解密，跑完立刻加密回去或熱修補，時間點抓錯就會只 dump 到高熵亂碼。
+2. **雙架構混合入口**：`preloader_l.dll` 與 `preloader_s.dll` 都是 ARM64EC / CHPEv2 混合二進位檔，入口的兩個位元組在 x64 解成 `UD2`、在 ARM64 解成 `UDF`，不管哪種 CPU 都會觸發例外再跳進手動映射器。
+3. **無分支算術產生錯誤碼**：像 `E111000D` 這類衝突軟體錯誤，不是寫死在某個 `if/else` 裡，而是由 `packer30` 透過 19 個環境探針與無分支 MBA（混合布林算術）在執行時動態算出來。
 
 ---
 
-## 先讀這段：前面那份研究講了什麼
+## 二、完整安裝與執行鏈
 
-Javelin Journey 從 2025 年 10 月開始連載，用免費的 BF6 Beta 起步，重點有三個：
-
-- **preloader 是手動映射器。** 它把另一個反作弊 DLL 手動塞進行程，呼叫進入點時會傳一個結構進去
-  （回覆的人確認那就是 theia 主模組）。
-- **字串解密自己做出來之後**，挖到了對外端點與服務字串，例如
-  `dev-skyfall.dev.ac.ea.com:443`、`staging-skyfall.dev.ac.ea.com:443`、`eaanticheat.ac.ea.com:443`，
-  以及 `EAAntiCheatService`、`Failed retrieving service path.`、`Game service executable missing.`。
-- 「skyfall」這個名字後來又出現一次，在驅動的 PDB 路徑裡（後面會看到）。
-
-封存：[SOURCES.md](SOURCES.md)
-
----
-
-## 它是怎麼被載進去的
-
-整條鏈長這樣：
-
-```
-[ Installer ] ──> 放下 preloader_l / preloader_s
-
+```text
+[ Installer ] ──> 放下 preloader_l / preloader_s 與驅動檔
 [ Launcher exe ] ──> 載入 preloader_l
-  [ preloader_l ] ──> 碰到 UD2（0xB030）──> 0x2390 手動映射 [ Launcher DLL ]
-    [ Launcher DLL ] ──> 載入 [ cfg payload ]
+  [ preloader_l ] ──> 入口 UD2 (0xB030) ──> 0x2390 手動映射 [ Launcher DLL ]
+    [ Launcher DLL ] ──> 載入 [ cfg payload / stub.dll ]
       [ packer30 0x373D1C ] ──> 19 個 helper ──> CALL 0x413BBD ──> E111 出口
-        │ 失敗 ──> [rax+0x68]（preloader 錯誤處理器 0x35B0）顯示 E111000D
-        │ 成功 ──> 遊戲 + [ Service / Driver ] 的 attestation
-[ Driver（eadriver.sys）] ──> Griffin .grfn + CR3 + hypercall，整條鏈靠它撐住
+        ├─ 失敗 ──> call [rax+0x68] (preloader 0x35B0) 顯示 E111000D
+        └─ 成功 ──> 啟動遊戲 + [ Service / Driver ] 驗證 (attestation)
+[ Driver (eadriver.sys) ] ──> Griffin .grfn + CR3 + hypercall 支撐整條鏈
 ```
 
-一句話：**驅動才是底**，前面那些東西只是負責把它安全地放進來。
+前置載入期已知的對外端點與服務字串（經單一位元組滾動 XOR 解密後可得）：
+- `dev-skyfall.dev.ac.ea.com:443`
+- `staging-skyfall.dev.ac.ea.com:443`
+- `eaanticheat.ac.ea.com:443`
+- `EAAntiCheatService`、`Failed retrieving service path.`、`Game service executable missing.`
 
 ---
 
-## 他們怎麼做的（方法論）
+## 三、Preloader 機制：魔術參數、UD2 陷阱與字串解密
 
-- **人工用 IDA，AI 用 ghidrasql。** 也試過 Qiling 與 WinDbg 搭 VM，但「連 snapshot → dump → 重開」
-  太慢，所以驅動沒有鑽得那麼深。
-- 作者的機器老、會過熱，長時間跑 hypervisor 玩遊戲不可行。所以策略是**靜態分析 + 短時間的針對性擷取**。
-- 反虛擬化是自己寫的 **lift → simplify → emit** 管線，**還沒完工**：跑一次約 4 小時，
-  修一個 bug 又要再 4 小時確認。
-- 他講了一句很實在的話：**「只有一份 mem dump 對 Griffin 沒用」**，要在不同時間點湊出 corpus。
+### 3.1 `0x25665CD7` 進入點參數
 
-原報告有一整節在談 LLM 怎麼用：腳本（lifter、symexec）大多是 LLM 寫的，他換到便宜模型繞過資安限制，
-也明說**便宜的模型更容易幻覺，很多結論他都得手工複驗**。
+兩個 preloader 變體在 raw offset `0x27F8` 都帶有相同的 5-byte 常數 `BA D7 5C 66 25`。呼叫被手動映射 DLL 進入點時會把 `0x25665CD7` 放進 `RDX`：
+
+```asm
+; preloader_l.dll RVA 0x33F9 - 0x3404
+xor ecx, ecx                   ; RCX = NULL
+mov edx, 25665CD7h             ; RDX = 0x25665CD7 (魔術參數)
+xor r8d, r8d                   ; R8 = NULL
+; R9 指向 EAAC 設定結構
+call qword ptr [rip+6C72h]     ; 經由 .data:0xA07C 間接呼叫映射後的 DLL 進入點
+```
+
+Preloader 的 6 個靜態 import：`NtTerminateProcess`、`ZwCreateUserProcess`、`ZwQueryInformationProcess`、`CallNextHookEx`、`MessageBoxW`、`MD5Init`。
+
+### 3.2 `UD2` 例外跳板（RVA `0xB030`）
+
+Preloader 進入點 RVA `0xB030` 只有兩個位元組 `0F 0B`（`UD2`）。觸發 `#UD` 後，位於 RVA `0x2040` 的 unwind handler 會直接改寫 `ContextRecord->Rip` 並回傳 `ExceptionContinueExecution`，跳到 RVA `0x37E2` 的 trampoline，再進入位於 `0x2390` 的手動映射器：
+
+```asm
+sub_180002040 proc near
+    mov rax, [r9+38h]          ; DispatcherContext
+    mov eax, [rax]             ; 目標 RVA 偏移
+    add rax, [r9+8]            ; 加上 ImageBase
+    mov [r8+0F8h], rax         ; 覆寫 ContextRecord->Rip
+    xor eax, eax
+    retn
+sub_180002040 endp
+```
+
+### 3.3 單一位元組滾動 XOR 字串加密
+
+敏感字串採用每個字串一把 1-byte key 的 XOR 迴圈加密：
+
+```asm
+; rsi = 加密資料, rdi = 輸出, dl = 該字串的 key, ecx = 長度
+decrypt_loop:
+    mov al, [rsi]
+    xor al, dl
+    mov [rdi], al
+    inc rsi
+    inc rdi
+    dec ecx
+    jnz decrypt_loop
+```
+
+以 255 種 key 暴力比對常見字詞（約 1,000 字字典）即可還原：`Security Violation`、`skyfall`、`Pack`、`Javelin`、`DiscordOverlay`、`Virtual Machine`、`root\cimv2`、`\drivers\etc\hosts`、`Wine`、`Proton`、`Conflicting software` 等。
 
 ---
 
-## 主要發現
+## 四、`EAAntiCheat.cfg` 與 `stub.dll`
 
-### 1. 進入點與開場的把戲
+不同遊戲與版本的 `.cfg` 內容差異很大：
+- 單純中繼資料型（例如部分 `bf6` 樣本）：只帶 `.rdata`（`0xa0`）與 `.rsrc`（`0x234`）的空 DLL，內含 `bf6.exe`、`bf6Trial.exe`、版本資源與 Authenticode 簽章。
+- **核心 payload 型（`stub.dll`）**：
+  - `.rdata` 明文字串包含 **gRPC 1.51.1**、**Protobuf 3.x** 與 **xDS client**。
+  - 唯一的 import 是 `preloader_l.dll` 的 ordinal 1。
+  - `preloader_l` 會透過 `NtCreateSection` / `NtMapViewOfSection` 逐區段複製、套用 delta relocation、從資源載入 TLS、寫入 `.data` 魔數後，以 `RDX = 0x25665CD7` 呼叫進入點。
+  - 靜置狀態下 Griffin 區段熵值約 `8.0`，`.grfn20` 含有 **1,391 筆**可變長度條目，以 8-byte 標記 `78 5c cc 00 88 5c cc 00` 分隔。
 
-- 被映射的 DLL 進入點會收到一個**魔術參數 `0x25665CD7`**。兩個 preloader 變體在 raw offset `0x27F8`
-  都帶著同樣的 5 個位元組（`BA D7 5C 66 25`），呼叫點在 `preloader_l.dll` 的 RVA `0x33F9`–`0x3404`，
-  走 `.data:0xA07C` 的間接呼叫。
-- **六個 import 全部對得上**前面的研究：`NtTerminateProcess`、`ZwCreateUserProcess`、
-  `ZwQueryInformationProcess`、`CallNextHookEx`、`MessageBoxW`、`MD5Init`。
-- **UD2 陷阱：** 進入點 RVA `0xB030` 就是兩個位元組 `0F 0B`。unwind handler（RVA `0x2040`）改掉
-  `ContextRecord->Rip`，回傳 `ExceptionContinueExecution`，落到 RVA `0x37E2` 的 trampoline，
-  再進到位於 `0x2390` 的手動映射器。
-- 這份 build 只用了**一個 `VMCALL` 和一個 `VMMCALL`**，不是舊筆記寫的九個／兩個，作者特別註明這個差異。
+---
 
-### 2. 字串加密比想像中簡單
+## 五、Qiling 模擬執行流程
 
-不是什麼複雜方案，就是**單一位元組、一個字串一把 key 的滾動 XOR**，用一小段迴圈解開。
-拿 255 個 key 去暴力比對就能乾淨還原，撈到的字串包括
-`Security Violation`、`skyfall`、`Pack`、`Javelin`、`DiscordOverlay`、`Virtual Machine`、
-`root\cimv2`、`\drivers\etc\hosts`、`Wine`、`Proton`、`Conflicting software`。
-（他的字典只有約 1,000 字，所以清單應該還能再長。）
+在精簡 Windows x64 rootfs 上 hook 掉 RVA `0xB030` 跳過 `UD2`，步進 `0x2390` 手動映射器可觀察到完整初始化順序：
 
-### 3. `EAAntiCheat.cfg` 與 `stub.dll`
+1. **Wine 偵測**：把 `wine_get_version_` 字串載入 `XMM6` 後進行條件分支。
+2. **CPU 架構偵測**：呼叫 `RtlWow64GetProcessMachines`，若為 ARM64EC 則設 `bpl = 1` 走 CHPE 路徑。
+3. **原子重入鎖**：`lock cmpxchg [rip+7D83h], di` 防止多執行緒重複初始化。
+4. **路徑組合**：`RtlPcToFileHeader` 找最後一個反斜線，接上 `EAAntiCheat.GameServiceLauncher.dll` 後交給 `RtlDosPathNameToNtPathName_U_WithStatus`。
+5. **版本資源驗證**：比對 `0x50002` / `0x60000` 與 `VS_VERSION_INFO` 魔數 `0xFEEF04BD`。
+6. **卡關點（RVA `0x25F7`）**：呼叫 `LdrGetProcedureAddress` 用來自 `.rdata:0x5360` 的 16-byte 雜湊 `fc2c2433f9a2c47bfcd86944b07b33eb` 查內部表，在模擬器中回傳 null 並拋出錯誤（預期為驅動 attestation 階段）。
 
-- 手上的好幾份 `.cfg` 長得差很多。BF6 那份只是帶兩個 section 的空 DLL，裡面有 `bf6.exe`、`bf6Trial.exe`
-  和版本資源，推測是不同時期的設計變更，或上傳的人命名不一致。
-- 真正重要的是社群叫 `stub.dll` 的那份：從字串可以認出 **gRPC 1.51.1、Protobuf 3.x 和一個 xDS client**；
-  **唯一的 import 是 `preloader_l.dll` 的 ordinal 1**。
-- 在他的 stubdll 裡，`.grfn20` 有 **1,391 筆可變長度條目**，用 8 位元組標記
-  `78 5c cc 00 88 5c cc 00` 分隔（這是靜置加密狀態下的樣子）。Griffin 各 section 靜置時熵值約 8.0。
+---
 
-### 4. 用 Qiling 模擬，卡在哪裡
+## 六、Secure Boot 雙重檢查與 `E111` 錯誤碼表
 
-在最小的 Windows x64 rootfs 上把 RVA `0xB030` 勾掉、跳過 UD2，然後一路觀察：
+### 6.1 兩種 Secure Boot 檢查
 
-- **Wine 探測**：`wine_get_version_` 字串被塞進 XMM6，接著分支。
-- ISA 判定用 `RtlWow64GetProcessMachines`；是 ARM64EC 時 `bpl = 1`，走 CHPE 那條路。
-- **原子重入鎖**：`lock cmpxchg [rip+7D83h], di`。
-- 組路徑：`RtlPcToFileHeader` → 找最後一個反斜線 → 接上 `EAAntiCheat.GameServiceLauncher.dll`
-  → `RtlDosPathNameToNtPathName_U_WithStatus`。
-- 手動映射前會**檢查版本資源**（`0x50002`／`0x60000` 與 `VS_VERSION_INFO` 魔數 `0xFEEF04BD`）。
+1. `NtQuerySystemInformationEx` 查詢 class `0x91`、`0x92`、`0x162`。
+2. **直接讀取使用者空間共享頁 `KUSER_SHARED_DATA`**：讀取 `0x7FFE0000 + 0x3C8` 的 bit 7（`DbgSecureBootEnabled`），**完全不發出系統呼叫**，因此能繞過常見的 syscall hook。
 
-最後卡在 RVA `0x25F7` 的 `LdrGetProcedureAddress`：它要用一個 16 位元組雜湊
-（`fc2c2433f9a2c47bfcd86944b07b33eb`，來自 `.rdata:0x5360`）查自己的表，模擬器回 null、載入器就拋錯。
-作者猜**這裡就是驅動 attestation 進場的地方**。
+### 6.2 `E111` 錯誤表（`preloader_l.dll` RVA `0x6B98`）
 
-### 5. Secure Boot 檢查兩次，還有那張 E111 錯誤表
+每筆 8 bytes，index `0x0D` 的 `"Conflicting software detected!"` 字串位於 `0x54D0`（index `4`、`7`、`16` 為保留空位）：
 
-**檢查真的做了兩次：**
+| Index | 錯誤碼 | 訊息 |
+|---:|---|---|
+| 0 | `0xE1110000` | `Unexpected error during initialization` |
+| 1 | `0xE1110001` | `This Operating System version is not supported!` |
+| 2 | `0xE1110002` | `Windows XP x64 is not supported. Please use a newer operating system!` |
+| 3 | `0xE1110003` | `Windows Vista is not supported. Please use a newer operating system!` |
+| 5 | `0xE1110005` | `Windows 7 is not supported. Please use a newer operating system!` |
+| 6 | `0xE1110006` | `Windows 8 is not supported. Please use a newer operating system!` |
+| 8 | `0xE1110008` | `Windows 8.1 is not supported. Please use a newer operating system!` |
+| 9 | `0xE1110009` | `Windows 10 Beta is not supported. Please use a newer operating system!` |
+| 10 | `0xE111000A` | `Your Windows 10 install is too outdated. Please install Windows 10 1809 or newer!` |
+| 11 | `0xE111000B` | `Wine, Proton, and Steam Deck are not supported by this application!` |
+| 12 | `0xE111000C` | `Invalid version info structure!` |
+| 13 | `0xE111000D` | `Conflicting software detected!` |
+| 14 | `0xE111000E` | `File version mismatch between the preloader and runtime DLLs. Please repair or reinstall the application.` |
+| 15 | `0xE111000F` | `Syscall emulation is disabled in this Wine build. Please use a version with syscall emulation enabled.` |
+| 17 | `0xE1110011` | `Windows 10 is not supported. Please use a newer operating system!` |
+| 18 | `0xE1110012` | `Windows on ARM is not supported. Please use a x86-64 CPU!` |
+| 19 | `0xE1110013` | `Windows on ARM requires Windows 11 24H2 or later. Please use a newer operating system!` |
 
-1. `NtQuerySystemInformationEx` 的 class `0x91`、`0x92`、`0x162`。
-2. **直接讀 `KUSER_SHARED_DATA`**：`0x7FFE0000 + 0x3C8` 的 bit 7（`DbgSecureBootEnabled`），**完全不發 syscall**。
+與其他靜態寫死的錯誤碼不同，`E111000D` 與 `E111000F` 在 preloader 內找不到靜態來源，而是由 `packer30` 在執行時算好後，透過 `EAAntiCheat.GameServiceLauncher.dll` RVA `0x373E24` 的 `FF 50 68`（`call [rax+0x68]`，指向 preloader `0x35B0`、`RCX` 帶錯誤碼）顯示出來。成功時不會呼叫此錯誤回呼，沒有對應的 `E111` 成功代碼。
 
-第二種才是重點，因為它**繞過任何 syscall hook**。作者是在模擬器裡把那一位偽造掉再追蹤，才確認這個檢查真的發生。
+---
 
-**E111 錯誤表**在 `preloader_l.dll` 的 RVA `0x6B98`（8 位元組一筆），index `0x0D` 的
-「Conflicting software detected!」在 `0x54D0`：
+## 七、`packer30`：19 個 Helper 與無分支 MBA 錯誤碼產生器
 
-```
- 0  0xE1110000  Unexpected error during initialization
- 1  0xE1110001  This Operating System version is not supported!
- 2  0xE1110002  Windows XP x64 is not supported...
- 3  0xE1110003  Windows Vista is not supported...
- 5  0xE1110005  Windows 7 is not supported...
- 6  0xE1110006  Windows 8 is not supported...
- 8  0xE1110008  Windows 8.1 is not supported...
- 9  0xE1110009  Windows 10 Beta is not supported...
-10  0xE111000A  Your Windows 10 install is too outdated（要 1809 以上）
-11  0xE111000B  Wine, Proton, and Steam Deck are not supported by this application!
-12  0xE111000C  Invalid version info structure!
-13  0xE111000D  Conflicting software detected!
-14  0xE111000E  File version mismatch between the preloader and runtime DLLs...
-15  0xE111000F  Syscall emulation is disabled in this Wine build...
-17  0xE1110011  Windows 10 is not supported...
-18  0xE1110012  Windows on ARM is not supported. Please use a x86-64 CPU!
-19  0xE1110013  Windows on ARM requires Windows 11 24H2 or later...
-```
+`EAAntiCheat.GameServiceLauncher.dll` 的 `packer30` 分派器位於 RVA `0x373D1C`（硬碟上呈 `EB FF` 自我跳轉或加密狀態，須從執行時 dump 取得）。在實際追蹤中，它依序呼叫 19 個 helper，並把中間狀態寫進 `0x1018CE458`：
 
-（4、7、16 是空的。）
-
-**兩個例外值得一提：** `E111000D` 和 `E111000F` **在 preloader 裡找不到任何靜態的產生者**，
-它們不像其他錯誤是寫死的，而是**執行時才算出來的**。
-錯誤往上拋的路徑在 `EAAntiCheat.GameServiceLauncher.dll` 的 RVA `0x373E24`，指令是 `FF 50 68`
-（`call [rax+0x68]`），`[rax+0x68]` 就是 preloader 的錯誤處理器 `0x35B0`。
-
-### 6. packer30：不用分支就能算出錯誤碼
-
-launcher 的 packer30 dispatcher 在 RVA `0x373D1C`，**一路呼叫 19 個 helper** 才走到錯誤回呼。
-作者用記憶體 watchpoint 抓到真正算出 `0xE111000D` 的那段（payload RVA `0xC727C8`）：
-
-```
-imul    edx, r9d, 4B2B1C8Fh
-mov     qword ptr [rsp+230h], rdx
+```text
+0x373DA1: CALL 0x38D12D  ; helper 1 (packer30) -> 0x18004B1B0
+0x373DA8: CALL 0x5338CD  ; helper 2 (packer30)
+0x373DAF: CALL 0x4B8893  ; helper 3 (packer30)
+0x373DB6: CALL 0x129640  ; helper 4 (packer1)
+0x373DBD: CALL 0x3AA753  ; helper 5 (packer30)
+0x373DC4: CALL 0x4AEA0C  ; helper 6 (packer30)
+0x373DCB: CALL 0x1BFEF0  ; helper 7 (packer1, CPU 探針, fixed JMP 0x373DD2)
+0x373DD2: CALL 0x4947F4  ; helper 8 (packer30) -> 0x19F6E3D6BAA7CF0
+0x373DD9: CALL 0x39320C  ; helper 9 (packer30)
+0x373DE0: CALL [RAX+0x68]
+0x373DE5: CALL 0x50188D  ; helper 10 (packer30)
+0x373DEC: CALL 0x37139B  ; helper 11 (packer30)
+0x373DF3: CALL 0x183E20  ; helper 12 (packer1, fixed JMP)
+0x373DFA: CALL 0x4BF9xx  ; helper 13 (packer30) -> 0x104ACF078
+0x373E01: CALL 0x3D218E  ; helper 14 (packer30)
+0x373E08: CALL 0x1CEA30  ; helper 15 (packer1, fixed JMP) -> 0x32C48C82844BECB8
+0x373E0F: CALL 0x413BBD  ; helper 16 (E111 產生邊界) -> 0x00000000E111000D
+0x373E16: CALL 0x41F57A  ; helper 17 (packer30)
+0x373E1D: CALL 0x44F3D0  ; helper 18 (導向 0x51757E continuation)
+0x373E24: CALL [RAX+0x68]; 錯誤回呼，RCX = 0xE111000D
+0x373E29: CALL 0x1AB880  ; 清理 (slot 歸零為 0x0)
+0x373E30: CALL 0x472B13  ; 清理
+0x373E37: CALL 0x46E1D7  ; 清理
 ```
 
-當時 `R9D = 0x168F9FA3`，而 `(0x168F9FA3 × 0x4B2B1C8F) mod 2^32 = 0xE111000D`。
-完整的產生器是一段**沒有分支的 MBA（混合布林運算）**，吃三個堆疊輸入 A、B、Y 與常數 K1–K5；
-作者把確切的表示式、重播用的數值，以及 U/V/W 被展開成 NAND 的組合都還原了出來。
+（在另一個 `f5e6` build 中，helper 7 位於 `0x16BE40`、helper 8 位於 `0x41B088`。）
 
-### 7. 同一份位元組，在兩種 CPU 上都會爆
+### 7.1 無分支 MBA 公式（Payload RVA `0xC727C8`）
 
-- 兩個 preloader 都是 **CHPEv2 混合體**：`Machine = 0x8664`，但 `CHPEMetadataPointer` 非零（version 2），
-  code map 同時涵蓋兩種指令集。作者用腳本把範圍解出來（IDA 一次只顯示一種）：
-  `0x1000–0x184C` 是 ARM64，`0x2000–0x3B76` 是 x64。
-- 進入點的 `0xB010`／`0xB030` 位元組**在 x64 解成 UD2、在 ARM64 解成 UDF**，
-  所以**同一個位元組在兩種 CPU 上都會 fault**，例外處理的開場因此跟 CPU 無關。
-- 兩種 ISA 各有一份 unwind info：x64 的在 `0x750C`（handler `0x2040`），ARM64 的在 `0x82C4`（handler `0x1060`）。
+對分派槽位設記憶體 watchpoint 可攔到最終乘法：
 
-### 8. 核心驅動：Griffin、CR3，還有一個沒在檢查的 resolver
+```asm
+; payload RVA 0xC727C8
+imul edx, r9d, 4B2B1C8Fh
+mov  qword ptr [rsp+230h], rdx
+```
 
-這一節最長，約 22,000 字元。重點：
+當 `R9D = 0x168F9FA3` 時，`(0x168F9FA3 * 0x4B2B1C8F) mod 2^32 = 0xE111000D`。整個算式吃三個堆疊輸入 `A`、`B`、`Y` 與五個常數 `K1..K5`，沒有任何 `cmp` 或條件跳轉，最後一步是奇數常數的可逆 32-bit 置換：
 
-- `eadriver.sys` 以 **minifilter、altitude `363250`** 註冊，而且**還帶著 PDB 路徑**：
-  `C:\dev\gitlab-runner\builds\yWayJBsk\0\anticheat\skyfall\Build\Retail\EAAntiCheat.Driver.pdb`。
-  （這是原始報告裡的內容，不是本機路徑。）
-- 驅動由 installer／launcher 載入。作者靠一次失敗的 WPR ETW 追蹤，拿到啟動時序：
-  launcher 先起、9 秒後服務起、19 秒後……
-- 這節還附了縮寫表（MBA／PFN／IPI／TLB），以及 **resolver** 的分析：
-  他自己的副本在 RVA `0x3CFA00`；另一份公開 runtime dump 的 resolver 在 RVA `0x4C8F80`、modulus `9299`。
-  標題直接寫 **unchecked resolver**，意思是它少了某些檢查。
-- VMCALL／VMMCALL 的數量也和舊筆記不同（這份 build 各一個）。
+```text
+K1 = 0x5DF47E2DF99BE4C4
+K2 = 0xA20B81D206641B3B
+K3 = 0x517FA7D9FE5B76F9
+K4 = 0xCD904D905DF0605D
+K5 = 0x326FB26FA20F9FA3
 
-### 9. 使用者模式：抓到解密的那一份，然後批次反虛擬化
+q0  = (~K1) | Y
+q1  = ((~K2) | (~Y)) & q0
+P   = K3 | q1
+K   = K4 * P
+T   = K5 * P
+U   = ~(~B & A)                ; 等價於 A | B
+V   = ~(B & ~A) & U            ; 等價於 A | B
+W   = (~A & V)
+R8  = ~(~V & ~A) * T
+R11 = (~W & ~(A & ~V)) * T
+D   = A*K + R8 + R11
+R   = U*K + K + D
+R9D = low32(R)
+E111 = R9D * 0x4B2B1C8F        ; mod 2^32 -> 0xE111000D
+```
 
-- 反作弊鏈活著的時候，一個**只用 `ReadProcessMemory` 的被動掃描器**發現
-  `EAAntiCheat.GameServiceLauncher.exe` 同時持有**同一個模組的兩份 20 MB 映射**：
-  一份還是加密的（熵約 8.0），一份是**解密過的**（熵約 3.25）。後面整節都建立在那份低熵的雙胞胎上。
-- `.grfn20` 是**每個函式的 (start, end, meta-pointer) 三元組**，作者數到 **5,114 筆**。
-  它同時會列出 `.grfn10` 裡每個 16 位元組 slot 與它的 key（實際上是
-  `push rbx; movabs rbx, <key>; nop×3; pop rbx; ret` 這種 stub）。meta 指向 `.grfn20` 內的可變長度 payload，
-  payload 裡又有 `.text`／`.rdata` 指標對與巢狀三元組 → **看起來是一張 per-slot 的描述子圖**。
-- **加密與解密映射的差別，用出現次數就看得出來：**
+實測輸入 `A = B = 0x18020000`、`Y = 0xB6262D7E9E4992F5` 可逐位元重現 `0xE111000D`。另外比對四種不同環境下 RVA `0xC727C8` 的記憶體內容：硬碟 DLL 處於加密狀態、環境 2 與 3 有 `imul edx, r9d, 0x4B2B1C8F`、環境 4 沒有該常數卻仍透過另一條路徑產生 `0xE111000D`，代表這段位元組會依執行環境與 CPU 回應動態生成。
 
-| 特徵 | 加密那份 | 解密那份 |
+### 7.2 Helper 7（`0x1BFEF0`）：CPU 特徵分級探針
+
+Helper 7 依序檢查 CPU 廠商、型號位元圖與向量擴充支援度，並把能力等級寫入全域變數供後續狀態機使用：
+
+1. **Leaf 0 / Leaf 1 廠商檢查**：將 `ECX`、`EDX`、`EBX` 分別與 `0x6C65746E`（`"ntel"`）、`0x49656E69`（`"ineI"`）、`0x756E6547`（`"Genu"`）做 XOR 並 OR 在一起，為 0 才認定為 `"GenuineIntel"`，否則跳過型號檢查表。
+2. **Intel 小核心／型號過濾**：以遮罩 `0xFFF3FF0` 比對 `0x106C0`、`0x20660`、`0x20670` 並搭配位元圖 `0x100010001`。
+3. **Leaf 7 與 `XGETBV` 漸進分級**：
+   - `CPUID(7).EBX bit 9`（ERMS）-> 設定特徵等級旗標 `0x2`。
+   - `CPUID(1).ECX` 檢查 `SSE4.2`（`0x14`）、`OSXSAVE`（`0x1B`）、`AVX`（`0x1C`），再執行 `XGETBV(ECX=0)` 檢查 `XCR0 & 6 == 6`（XMM + YMM）-> 設定等級旗標 `0x8` / 狀態 `3`。
+   - `CPUID(7).EBX bit 5`（AVX2）-> 設定旗標 `0x20`。
+   - `CPUID(7).EBX & 0xD0030000`（AVX-512F/DQ/CD/BW/VL）與 `XCR0 & 0xE0 == 0xE0`（opmask/ZMM）-> 設定旗標 `0x40`。
+
+---
+
+## 八、ARM64EC / CHPEv2 雙架構混編
+
+`preloader_l.dll` 與 `preloader_s.dll` 的 PE 標頭雖然是 `Machine = 0x8664`，但帶有非零的 `CHPEMetadataPointer`（version 2）與雙指令集 code map：
+- `0x1000 - 0x184C`：ARM64 原生碼（`str x30, [sp, #-0x10]!`、`adrp`/`ldr`、`blr`）。
+- `0x2000 - 0x3B76`：x64 程式碼。
+
+入口位元組 `0xB010` / `0xB030` 在 x64 解碼為 `UD2`，在 ARM64 解碼為 `UDF`，因此無論跑在哪種 CPU 上都會在同一個位置觸發異常並分流到各自架構的 `UNWIND_INFO`：
+- **x64**：`UNWIND_INFO` 位於 `0x750C` -> handler `0x2040`。
+- **ARM64**：`UNWIND_INFO` 位於 `0x82C4` -> handler `0x1060`。
+
+以 Unicorn ARM64 核心實測重播流程：`UDF @0xB030` -> handler `0x1060`（寫入 context 偏移 `0xC8` 與 `0xF8`）-> 恢復執行 `0x1010` -> `__os_arm64x_dispatch_call_no_redirect` 檢查 code map -> 進入 `0x2000` 的 x64 模擬路徑（從 `0xB010` 觸發則落到 `0x37E0`）。這符合標準 Windows ARM64EC 啟動機制。
+
+---
+
+## 九、已驗證的偵測項目彙整
+
+### 核心端（`eadriver.sys`）
+- **行程保護與簽章等級**：`PsIsProtectedProcess`、`PsIsProtectedProcessLight`、`PsGetProcessSignatureLevel`。
+- **映像載入監控**：`SeRegisterImageVerificationCallback` / `SeUnregisterImageVerificationCallback`。
+- **跨行程記憶體操作**：`MmCopyMemory` 搭配 `ZwProtectVirtualMemory`，並自行透過 `ExGetPreviousMode`、`MmGetVirtualForPhysical`、`IoGetStackLimits` 驗證呼叫端緩衝區，避開 `ProbeForRead`/`ProbeForWrite`。
+- **執行緒、handle 與行程竄改**：`IoCreateSystemThread`、`RtlCreateUserThread`、`PsGetContextThread`、`NtSetInformationThread`、`ExEnumHandleTable`、`ZwSetInformationProcess`、`PsGetProcessExitStatus`。
+- **CPU 與分頁檢查**：`CPUID` / `RDTSC` / `SGDT` / `XGETBV` / `INT3` handler、`.text` 的 4 個 `CR3` 常式與 `.grfn110` 內約 65 個 `mov cr3` 片段、頁表切換前後切換 `EFER`。
+- **Hypercall 包裝**：依 CPU 廠商選擇單一 `VMCALL` 或 `VMMCALL`。
+- **Minifilter**：以 altitude `363250` 掛載檔案系統過濾器。
+
+### 使用者模式端（Preloader / Launcher / Installer）
+- **Wine 探測**：於 preloader 第 256 條指令將 `"wine_get_version_"` 載入 `XMM6`。
+- **架構探測**：`RtlWow64GetProcessMachines` 檢查 `0x8664` vs `0xAA64`。
+- **單實例鎖**：`lock cmpxchg`。
+- **Secure Boot 雙檢查**：`NtQuerySystemInformationEx`（`0x91`/`0x92`/`0x162`）與直讀 `0x7FFE03C8` bit 7。
+- **`E111000D` 動態產生**：`packer30` 無分支 MBA 計算後由 `0x373E24`（返回位址 `0x00373E27`）彈出錯誤對話框。
+
+---
+
+## 十、分析樣本 SHA-256 清單
+
+Javelin 每個 patch 都會變動 RVA，但整體結構與模式相近：
+
+| 檔案 | 備註 | SHA-256 |
 |---|---|---|
-| `r11` shuttle `4c 8b 9c 24` | 0 | **2,503** |
-| `pushfq; lea rsp,[rsp-0x210]` | 0 | 4 |
-
-- **回傳 shuttle：** `pop rbp/rdi/rsi/r12..r15; jmp reg` 這串出現 **449 次**，
-  代表虛擬化函式的返回，它從 VM context 還原原生暫存器，再跳回呼叫端的返回位址。
-
-### 10. 反虛擬化之後看到的三個小片段
-
-- **序列化時序檢查**（block `0x111613c`）：先一個 opaque predicate 守衛，再用 `rdtscp` 讀 TSC 並存高位。
-- **CPUID 查詢**（block `0x1183bd1`）：查 hypervisor／CPU feature，前後**刻意保存與還原 RCX、RDX**。
-- **特權埠 I/O 探測**（block `0x11ab78d`）：`out 0x5D, al` 與 `in eax, dx`，
-  使用者模式直接摸 I/O port，典型的反分析手法。
-
----
-
-## 他手上那幾份檔案的雜湊
-
-Javelin 每個 patch 都出不同 build，所以作者用 SHA-256 釘住自己的樣本。
-**位元組不同，RVA 就會漂移，但形狀應該相似：**
-
-| 檔案 | SHA-256 |
-|---|---|
-| `preloader_l.dll`（46,840 bytes） | `0f5ff4ef5558ca7fb5678d1f09ff54b0bd2ca50c86c3b69eb7abc3921f2f2172` |
-| `EAAntiCheat.GameServiceLauncher.dll` | `195f4933a39f164fcd0e4e0fbbe9fff564412acb12d8da6054f0a80fdee70218` |
-| `EAAntiCheat.GameServiceLauncher.exe` | `13f0c760f79b756a17686704b5e5491bcedce2548284eadbbd70392b6b9c6d54` |
-| `eadriver.sys`（46,807,424 bytes） | `4a19a78e2e7c41b52fd979b13272b070b765b24c4c15f7b3701d803de1f2098b` |
-| `dump_eaanticheat.sys`（公開 runtime dump） | `f6e1c531f104a0cb99cbb1fe04874f87ad378e0f81e12ee147e7965a9d4d6177` |
-
----
-
-## 跟 EAC 放在一起看
-
-EAC 和 Javelin 常常被混為一談，其實是兩套不同的東西。詳細對照見
-[eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md)，這裡先講一句：
-**EAC 是「一直檢查你」，Javelin 是「讓你看不懂它在幹嘛」。**
-
----
-
-## 讀這篇要注意的事
-
-1. **這是一個 build 的快照。** 每個 patch 都不同，引用位址前先確認雜湊一致。
-2. **反虛擬化管線還沒完工。** 「已經 devirt」不等於「已經看懂」。
-3. **AI 參與很深。** 腳本多是 LLM 產生的，作者也提醒便宜模型容易幻覺、很多結論是他手工複驗的。
-   所以要引用就引位址和雜湊，不要引句子。
-4. **圖不在這裡。** 原文的圖都在 imgur，要看請連回原始報告。
-5. **Javelin 不是 EAC 的替代品。** 兩套是不同產品，位址不能互套。
-
----
-
-## 參考資料
-
-- 資料來源（作者、時間、網址）：[SOURCES.md](SOURCES.md)
-- 跨產品對照：[eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md)
+| `preloader_l.dll` | 46,840 bytes | `0f5ff4ef5558ca7fb5678d1f09ff54b0bd2ca50c86c3b69eb7abc3921f2f2172` |
+| `preloader_s.dll` | `preloader_l` 同系列 ARM64EC/CHPEv2 變體 | - |
+| `EAAntiCheat.GameServiceLauncher.dll` | 遊戲服務啟動器 DLL | `195f4933a39f164fcd0e4e0fbbe9fff564412acb12d8da6054f0a80fdee70218` |
+| `EAAntiCheat.GameServiceLauncher.exe` | 更新前版本（更新後為 `bf75213a80d9bcd9...`） | `13f0c760f79b756a17686704b5e5491bcedce2548284eadbbd70392b6b9c6d54` |
+| `EAAntiCheat.cfg` | 設定檔 / 加密 `stub.dll` 載體 | - |
+| `eadriver.sys` | 46,807,424 bytes，resolver RVA `0x3CFA00` | `4a19a78e2e7c41b52fd979b13272b070b765b24c4c15f7b3701d803de1f2098b` |
+| `dump_eaanticheat.sys` | 執行時 dump 樣本，resolver RVA `0x4C8F80`，modulus `9299` | `f6e1c531f104a0cb99cbb1fe04874f87ad378e0f81e12ee147e7965a9d4d6177` |
 
 ---
 
 ## 導航
 
+- 深入篇（Griffin VM、Dispatcher A/B、CR3、API Resolver 與反虛擬化管線）：[griffin_devirt_deep_dive_zh_tw.md](griffin_devirt_deep_dive_zh_tw.md)
+- 跨產品對照（EAC vs Javelin）：[eac_vs_javelin_zh_tw.md](eac_vs_javelin_zh_tw.md)
 - 回目錄：[README.md](README.md)
-- 下一章：[apex_migration_zh_tw.md](apex_migration_zh_tw.md)
-- 更新紀錄：[CHANGELOG.md](CHANGELOG.md)

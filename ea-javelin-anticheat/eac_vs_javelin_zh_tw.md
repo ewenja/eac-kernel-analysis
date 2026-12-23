@@ -108,10 +108,8 @@ Griffin 把原生程式碼換成 VM bytecode，你就算把檔案拿到手，看
 
 ## 參考資料
 
-- EAC 側：`eac-kernel-analysis` 資料夾內的技術章節與外部研究導讀、原文封存
-- Javelin 側：[javelin_analysis_zh_tw.md](javelin_analysis_zh_tw.md)（若你在另一個資料夾，請至 `ea-javelin-anticheat`）
-  與 [SOURCES.md](SOURCES.md)
-- 前置研究：[SOURCES.md](SOURCES.md)
+- EAC 側：`eac-kernel-analysis` 資料夾內的技術章節與 EOS 執行時追蹤筆記
+- Javelin 側：[javelin_analysis_zh_tw.md](javelin_analysis_zh_tw.md) 與 [griffin_devirt_deep_dive_zh_tw.md](griffin_devirt_deep_dive_zh_tw.md)
 
 ---
 

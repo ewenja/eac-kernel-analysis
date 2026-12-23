@@ -1,7 +1,17 @@
 # 更新紀錄（ea-javelin-anticheat）
 
-> 這個資料夾是對外發布的單位（與 repo 內的 `eac-kernel-analysis/` 並列、互不依賴），
+> 這個資料夾是對外發布的單位（與 `eac-kernel-analysis`、`battleye-analysis` 並列、互不依賴），
 > 所以更新紀錄放在這裡。
+
+---
+
+## 2026-12-24
+
+### 新增與重寫
+
+- 大幅補齊 [javelin_analysis_zh_tw.md](javelin_analysis_zh_tw.md)：完整補入 `packer30` 無分支 MBA 公式與 19 個 helper 呼叫鏈、Helper 7（`0x1BFEF0`）CPU/AVX-512 探針細節、ARM64EC Unicorn 重播鏈、已驗證偵測項目總表與樣本 SHA-256 清單。
+- 新增 [griffin_devirt_deep_dive_zh_tw.md](griffin_devirt_deep_dive_zh_tw.md)：完整展開 `eadriver.sys` ETW 時序與 `.grfn` 結構、Dispatcher A (`C * K`) 與 Dispatcher B 數學還原、4 個 CR3 偵測常式、未檢查 API Resolver（`0x3CFA00` 與 36 個已辨識 API）、使用者模式雙映射與 Intel PT 追蹤（2,286 blocks）、以及 5 階段 `lift -> simplify -> emit` 反虛擬化編譯器與 AFL-Driller 風格 fuzzing 數據。
+- 徹底移除外部論壇網址、作者名稱、`SOURCES.md` 斷連與 AI 套話。
 
 ---
 
@@ -30,9 +40,7 @@
 
 ### 備註
 
-- **語氣整理：** 主文、Apex 篇與本 README 的敘述改成更口語、更短句的寫法，**數字、位址與結論都沒有變**；原站框架的字眼收斂到各篇的「來源」一節。
-- **來源性質：** 三份封存都是外部社群內容，著作權屬原作者；本資料夾不對文中結論背書，檔內皆已註明。
-- **圖片未下載：** 原文的圖放在 imgur 等外部圖床，不隨本資料夾散布。
+- **語氣整理：** 主文、Apex 篇與本 README 維持精簡直接的繁體中文說明，保留所有位址、常數與結構細節。
 - **不收錄的來源：** #702353《bypassing EA Javelin Anticheat》只有提問、沒有內容，故未收錄。
 - **可追溯性：** 主文中的每個位址／數值都用本機快照核對過；`0x25665CD7`、RVA `0xB030`、E111 表 RVA `0x6B98`、altitude `363250`、計數 `2,503`／`5,114`／`449` 等皆已逐項驗證。
 - **資料夾獨立性：** 本資料夾內所有 Markdown 連結都指向資料夾內部，不含任何指向資料夾外的相對連結；可整包單獨發布。

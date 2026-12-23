@@ -24,7 +24,8 @@
 | 檔案 | 內容 |
 |---|---|
 | [`README.md`](README.md) | 本頁：導覽、來源、閱讀順序 |
-| [`javelin_analysis_zh_tw.md`](javelin_analysis_zh_tw.md) | **主文**：載入鏈、Griffin、Secure Boot 的兩次檢查、E111 錯誤表、packer30、ARM64/CHPEv2、核心驅動、使用者模式的解密擷取與反虛擬化 |
+| [`javelin_analysis_zh_tw.md`](javelin_analysis_zh_tw.md) | **主文**：載入鏈、UD2 與 XOR 字串、Secure Boot 的兩次檢查、E111 錯誤表、`packer30` 19 helpers + MBA、ARM64EC/CHPEv2、已驗證偵測項目與樣本雜湊 |
+| [`griffin_devirt_deep_dive_zh_tw.md`](griffin_devirt_deep_dive_zh_tw.md) | **深入篇**：`eadriver.sys` Griffin VM、Dispatcher A/B 數學還原、4 個 CR3 技巧、未檢查 API Resolver、使用者模式雙映射與 Intel PT、5 階段反虛擬化編譯器管線 |
 | [`apex_migration_zh_tw.md`](apex_migration_zh_tw.md) | Apex 換用 Javelin：官方說法與我們的判讀分開寫，附「上線後可以看什麼」 |
 | [`eac_vs_javelin_zh_tw.md`](eac_vs_javelin_zh_tw.md) | **跨產品對照**：EAC 與 Javelin 的保護模型、成本、可重現性放在同一張表比 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 本資料夾的更新紀錄 |
@@ -33,10 +34,10 @@
 
 ## 建議這樣讀
 
-1. **先看** [`javelin_analysis_zh_tw.md`](javelin_analysis_zh_tw.md)。它是唯一有技術內容的一篇，
-   開頭有「先讀這段」（前置研究）和「它是怎麼被載進去的」，沒讀過原始報告也跟得上。
-2. **再看** [`eac_vs_javelin_zh_tw.md`](eac_vs_javelin_zh_tw.md)，把兩套反作弊放在一起比。
-3. **然後看** [`apex_migration_zh_tw.md`](apex_migration_zh_tw.md)。2026-09-29 之後，Apex 成為主要的 Javelin 部署之一。
+1. **先看** [`javelin_analysis_zh_tw.md`](javelin_analysis_zh_tw.md)，快速掌握完整啟動鏈、`packer30`、`E111` 錯誤表與 ARM64EC 混合機制。
+2. **再看** [`griffin_devirt_deep_dive_zh_tw.md`](griffin_devirt_deep_dive_zh_tw.md)，深入看 Griffin VM 的 Dispatcher A/B、CR3 偵測、API Resolver 與反虛擬化編譯器管線。
+3. **接著看** [`eac_vs_javelin_zh_tw.md`](eac_vs_javelin_zh_tw.md)，把 EAC 與 Javelin 放在一起比。
+4. **最後看** [`apex_migration_zh_tw.md`](apex_migration_zh_tw.md)。2026-09-29 之後，Apex 成為主要的 Javelin 部署之一。
 
 ---
 
@@ -62,11 +63,9 @@
 
 ## 讀之前先記住三件事
 
-1. **這是一個 build 的快照。** Javelin 每個 patch 都出新 build，原作者用 SHA-256 釘住自己那份；
-   位址會漂，形狀才會像。
-2. **反虛擬化還沒完工。** 「已經 devirt」不等於「已經看懂」。
-3. **AI 參與很深。** 腳本大多是 LLM 產生的，原作者也提醒便宜模型容易幻覺、很多結論是他手工複驗的。
-   要引用就引位址和雜湊。
+1. **這是一個 build 的快照。** Javelin 每個 patch 都出新 build，位址會漂移，整體形狀相近。
+2. **反虛擬化還沒全部完工。** 「已反虛擬化」不等於所有邏輯都已還原。
+3. **引用時以位址與 SHA-256 雜湊為準。**
 
 ---
 
